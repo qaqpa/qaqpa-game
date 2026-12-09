@@ -375,3 +375,111 @@ button { font-family: var(--font); }
 .hall-plaque.exit { color: #9ad0ff; border-top-color: #4a8acc; }
 .hall-plaque.exit::before, .hall-plaque.exit::after { display: none; }
 .hall-banner.under-card { opacity: 0 !important; }
+
+/* ═════ Телефоны и планшеты ═════ */
+html { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+#game, .touch-zone, .touch-btn { touch-action: none; }
+html, body { height: 100dvh; }
+
+/* сенсорное управление (ui/touchControls.ts): под интерфейсом (#ui = 10), над игрой */
+.touch { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+.touch.hidden { display: none; }
+.touch-zone { position: absolute; left: 0; top: 16%; bottom: 0; width: 42%; pointer-events: auto; }
+.touch-base {
+  --size: clamp(84px, 26vh, 140px);
+  position: absolute; left: max(calc(var(--size) / 2 + 18px), 10vw); top: 70%; width: var(--size); height: var(--size); margin: calc(var(--size) / -2);
+  border-radius: 50%; border: 2px solid rgba(242, 193, 78, 0.5); background: radial-gradient(circle, rgba(27, 18, 64, 0.35), rgba(27, 18, 64, 0.6));
+  opacity: 0.45; transition: opacity 0.15s;
+}
+.touch-base.active { opacity: 0.95; }
+.touch-knob { position: absolute; left: 50%; top: 50%; width: 44%; height: 44%; margin: -22%; border-radius: 50%; background: linear-gradient(180deg, #ffe08a, #c48a22); box-shadow: 0 0 18px rgba(242, 193, 78, 0.55); }
+.touch-btns { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 7vh; display: flex; gap: 3vw; align-items: flex-end; }
+.touch-btn {
+  pointer-events: auto; display: none; width: clamp(66px, 21vh, 112px); aspect-ratio: 1; border-radius: 50%;
+  font: 800 clamp(26px, 9vh, 48px) / 1 var(--display); color: #2a1404; border: 3px solid #fff0b8;
+  background: radial-gradient(circle at 50% 35%, #ffe08a, #c48a22); box-shadow: 0 5px 0 #6a3a0a, 0 0 24px rgba(242, 193, 78, 0.4); opacity: 0.88;
+}
+.touch-btn.dash { width: clamp(52px, 15vh, 82px); color: var(--text); border-color: var(--sky); background: radial-gradient(circle at 50% 35%, #3a6ab0, #1a2a60); box-shadow: 0 5px 0 #0a1430, 0 0 20px rgba(95, 246, 255, 0.35); }
+.touch-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #6a3a0a; }
+.touch[data-scene='duel'] .attack, .touch[data-scene='dungeon'] .dash { display: block; }
+
+/* кнопка полного экрана (ui/fullscreen.ts) */
+.fs-btn {
+  position: fixed; z-index: 60; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+  width: 40px; height: 40px; padding: 8px; border-radius: 10px; cursor: pointer; opacity: 0.6;
+  background: rgba(13, 7, 32, 0.6); border: 1px solid rgba(242, 193, 78, 0.45); transition: opacity 0.15s;
+}
+.fs-btn:hover { opacity: 1; }
+.fs-btn svg { width: 100%; height: 100%; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ios-tip { position: fixed; z-index: 60; left: 50%; top: 12px; transform: translateX(-50%); max-width: 90vw; padding: 10px 18px; border-radius: 12px; text-align: center;
+  background: rgba(13, 7, 32, 0.92); border: 1px solid var(--gold); color: var(--text); font-size: 16px; }
+
+/* просьба повернуть устройство (только в портретной ориентации на сенсорных экранах) */
+.rotate-hint { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  background: var(--night); color: var(--gold-2); font: 600 24px var(--font); text-align: center; padding: 0 10vw; }
+.rotate-phone { width: 54px; height: 92px; border: 4px solid var(--gold); border-radius: 12px; animation: rotatePhone 2s ease-in-out infinite; }
+@keyframes rotatePhone { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { .rotate-hint { display: flex; } }
+
+/* низкие экраны (телефон горизонтально): всё компактнее, по высоте экрана */
+@media (max-height: 540px) {
+  .btn { font-size: 15px; padding: 0.45em 1.2em; min-height: 2.5em; border-radius: 11px; }
+  .btn-big { font-size: 17px; }
+  .btn-chip { font-size: 13px; min-height: 2.2em; padding: 0.3em 0.9em; }
+  .screen { padding: 2vh 3vw; gap: 1.6vh; }
+  .screen-title { font-size: 7vh; margin: 0; }
+  .screen-title::after { height: 10px; margin-top: 4px; background-size: auto 10px; }
+  .menu { gap: 1.6vh; }
+  .logo-q { font-size: 19vh; }
+  .logo-sub { font-size: 4.4vh; margin-top: 0; }
+  .tagline { font-size: 4vh; }
+  .menu-buttons { gap: 1.4vh; }
+  .menu-buttons .btn { min-width: 14em; }
+  .beta { display: none; }
+  .settings-grid { max-height: 68vh; gap: 1vh; }
+  .set-row { padding: 4px 10px; gap: 10px; }
+  .set-label { font-size: 14px; }
+  .btn-opt { font-size: 13px; min-height: 2.3em; padding: 0.3em 0.6em; min-width: 6.5em; }
+  .calib-stage { width: min(80vw, 72vh); }
+  .calib-status { font-size: 15px; min-height: 2em; }
+  .shz-list { max-height: 62vh; }
+  .star { font-size: 11vh; }
+  .res-stat { padding: 4px 14px; }
+  .res-stat b { font-size: 20px; }
+  .res-learned { max-height: 28vh; padding: 6px 14px; }
+  .cam-mini { width: 110px; height: 82px; left: 8px; bottom: 8px; }
+
+  .hud-top { top: 8px; left: 12px; gap: 10px; }
+  .heart { width: 20px; height: 17px; }
+  .hud-rukh, .hud-room { font-size: 13px; }
+  .hud-boss { top: 8px; }
+  .hud-boss-bar { height: 9px; }
+  .hud-hint { bottom: 8px; font-size: 13px; padding: 5px 12px; white-space: normal; width: max-content; max-width: 56vw; text-align: center; }
+  .death-title { font-size: 12vh; }
+  .death-text { font-size: 15px; }
+
+  .cs-letterbox { height: 4vh; }
+  .cs-dialog { bottom: 4vh; min-height: 25vh; padding: 3.4vh 2.4vw 2vh; border-radius: 14px; }
+  .cs-dialog::before { top: 3px; height: 9px; background-size: auto 9px; }
+  .cs-name { top: -15px; left: 20px; padding: 2px 12px; font-size: 14px; }
+  .cs-name[data-side='right'] { right: 20px; }
+  .cs-text { font-size: clamp(15px, 5.2vh, 28px); min-height: 2.6em; padding-right: 40px; }
+  .cs-next { width: 40px; height: 40px; right: 8px; bottom: 8px; font-size: 16px; }
+  .cs-options { top: 4vh; bottom: calc(4vh + 25vh + 3vh); gap: 1.6vh 1.2vw; }
+  .cs-opt { font-size: clamp(14px, 5vh, 28px); padding: 1vh 1.4vw; border-radius: 12px; }
+  .cs-options.two { height: 22vh; bottom: calc(4vh + 25vh + 3vh); }
+  .cs-options.two .cs-opt { font-size: clamp(14px, 5vh, 26px); }
+  .cs-chip { bottom: calc(4vh + 25vh + 1.6vh); font-size: 14px; padding: 5px 14px; }
+  .tc-title { font-size: 15vh; }
+
+  .hall-banner { bottom: 2vh; }
+  .hall-title { font-size: 7vh; }
+  .hall-title::after { height: 10px; background-size: auto 10px; }
+  .hall-hint { font-size: 13px; }
+  .statue-card { bottom: 2vh; min-width: 0; width: min(48vw, 420px); padding: 1.4vh 1.6vw; }
+  .sc-name { font-size: 7vh; }
+  .sc-era { font-size: 4vh; margin: 2px 0 4px; }
+  .sc-stars { font-size: 5vh; }
+  .sc-enter { margin-top: 4px; min-width: 0; font-size: 15px; }
+  .sc-locked { font-size: 14px; }
+}

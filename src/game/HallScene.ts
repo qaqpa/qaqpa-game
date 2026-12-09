@@ -115,7 +115,7 @@ export class HallScene extends Phaser.Scene {
     this.standMs = 0;
     this.cameras.main.resetFX();
     this.cameras.main.fadeIn(500);
-    statueCard.showBanner(true, input.faceActive ? t('hall_hint_face') : t('hall_hint_kb'));
+    statueCard.showBanner(true, t(input.faceActive ? 'hall_hint_face' : input.touchActive ? 'hall_hint_touch' : 'hall_hint_kb'));
     return new Promise((resolve) => (this.resolve = resolve));
   }
 

@@ -4,12 +4,15 @@ import Phaser from 'phaser';
 export type SceneKey = 'dungeon' | 'hall' | 'herd' | 'duel' | 'press';
 const KEYS: SceneKey[] = ['dungeon', 'hall', 'herd', 'duel', 'press'];
 let game: Phaser.Game;
+/** Какая сцена сейчас на экране (по ней сенсорные кнопки решают, что показать) */
+export let currentScene: SceneKey | null = null;
 
 export function initStage(g: Phaser.Game) {
   game = g;
 }
 
 export function showScene(key: SceneKey) {
+  currentScene = key;
   for (const k of KEYS) {
     if (k === key) {
       if (game.scene.isSleeping(k)) game.scene.wake(k);

@@ -33,6 +33,8 @@ class HallPlaques {
     const r = canvas.getBoundingClientRect();
     const k = r.width / GAME_W;
     this.root.style.setProperty('--k', String(k));
+    // таблички не вылезают за край игрового поля (на широких экранах по бокам пустые поля)
+    this.root.style.clipPath = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px)`;
     for (const { p, node } of this.items) {
       const x = r.left + (p.x - scrollX) * k, y = r.top + p.y * k;
       node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;

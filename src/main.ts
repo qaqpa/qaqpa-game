@@ -14,6 +14,8 @@ import { hud } from './ui/hud';
 import { initDwell } from './ui/dwell';
 import { initScreens } from './ui/screens';
 import { initCamPreview } from './ui/camPreview';
+import { initTouchControls } from './ui/touchControls';
+import { initFullscreen, initRotateHint } from './ui/fullscreen';
 import { unlockAudioOnGesture } from './audio/engine';
 import { settings, onSettingsChange } from './save/state';
 import './content'; // проверка контента при старте
@@ -52,6 +54,9 @@ hallPlaques.mount(ui);
 initScreens(ui);
 initCamPreview(ui);
 initDwell();
+initTouchControls();
+initFullscreen();
+initRotateHint();
 
 void (async () => {
   await document.fonts.ready.catch(() => undefined);

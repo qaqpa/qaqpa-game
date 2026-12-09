@@ -233,7 +233,7 @@ export class DungeonScene extends Phaser.Scene {
     hud.setRoom(`${t('vanguard')} ${this.roomIdx + 1}/${ROOMS.length}`);
     hud.setBoss(null);
     hud.setRukh(this.rukh);
-    hud.setHint(input.faceActive ? t('hint_face') : t('hint_keyboard'));
+    hud.setHint(t(input.faceActive ? 'hint_face' : input.touchActive ? 'hint_touch' : 'hint_keyboard'));
     this.cameras.main.fadeIn(450);
     this.time.delayedCall(700, () => this.nextWave());
   }
@@ -256,7 +256,7 @@ export class DungeonScene extends Phaser.Scene {
     hud.setRukh(this.rukh);
     hud.setBoss(t('defense_hold'), 1);
     this.updateDefenseHud();
-    hud.setHint(input.faceActive ? t('hint_face') : t('hint_keyboard'));
+    hud.setHint(t(input.faceActive ? 'hint_face' : input.touchActive ? 'hint_touch' : 'hint_keyboard'));
     this.cameras.main.fadeIn(600);
   }
 

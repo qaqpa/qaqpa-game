@@ -1,4 +1,4 @@
-// Единый слой ввода: клавиатура/мышь и камера (FaceInput) дают одинаковые игровые команды.
+// Единый слой ввода: клавиатура/мышь, сенсорный экран и камера (FaceInput) дают одинаковые игровые команды.
 // Сцены не читают клавиатуру или камеру напрямую — только через этот модуль.
 import { tracker } from '../face/FaceTracker';
 import { settings, usesCamera } from '../save/state';
@@ -12,6 +12,10 @@ class InputManager {
   private pauseQueued = false;
   /** Клики по игровому полю (не по кнопкам интерфейса) */
   private canvasClick = false;
+  /** Вектор экранного джойстика (ui/touchControls.ts), длина ≤ 1 */
+  private touchVec = { x: 0, y: 0 };
+  /** Игрок управляет касаниями: телефон, планшет или сенсорный ноутбук */
+  touchActive = window.matchMedia('(pointer: coarse)').matches;
 
   constructor() {
     window.addEventListener('keydown', (e) => {
@@ -36,6 +40,7 @@ class InputManager {
       this.mouse.y = e.clientY;
     });
     window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') this.touchActive = true;
       if (e.button !== 0) return;
       this.mouse.down = true;
       if ((e.target as HTMLElement | null)?.tagName === 'CANVAS') {
@@ -53,7 +58,7 @@ class InputManager {
 
   /** Авто-прицел и авто-огонь (всегда в режиме камеры) */
   get autoCombat() {
-    return this.faceActive || settings.autoAttack;
+    return this.faceActive || settings.autoAttack || this.touchActive;
   }
 
   /** Вектор движения, длина ≤ 1 */
@@ -64,6 +69,10 @@ class InputManager {
     if (k.has('d') || k.has('arrowright') || k.has('в')) x += 1;
     if (k.has('w') || k.has('arrowup') || k.has('ц')) y -= 1;
     if (k.has('s') || k.has('arrowdown') || k.has('ы')) y += 1;
+    if (x === 0 && y === 0) {
+      x = this.touchVec.x;
+      y = this.touchVec.y;
+    }
     if (x === 0 && y === 0 && this.faceActive) {
       const v = tracker.moveVector;
       x = v.x;
@@ -76,6 +85,22 @@ class InputManager {
   /** Ручная стрельба (мышь / J) */
   get manualFire() {
     return this.mouse.down || this.keys.has('j');
+  }
+
+  // ───── сенсорные кнопки (ui/touchControls.ts) ─────
+  setTouchMove(x: number, y: number) {
+    this.touchVec.x = x;
+    this.touchVec.y = y;
+  }
+
+  /** Кнопка «удар»: атака в поединке и подтверждение */
+  pressAttack() {
+    this.attackQueued = true;
+    this.confirmQueued = true;
+  }
+
+  pressDash() {
+    this.dashQueued = true;
   }
 
   consumeDash() {

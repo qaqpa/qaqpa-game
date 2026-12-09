@@ -97,7 +97,7 @@ export class DuelScene extends Phaser.Scene {
     hud.setRukh(this.rukh);
     hud.setRoom('');
     hud.setBoss(this.foeName, 1);
-    hud.setHint(input.faceActive ? t('duel_hint_face') : t('duel_hint_kb'));
+    hud.setHint(t(input.faceActive ? 'duel_hint_face' : input.touchActive ? 'duel_hint_touch' : 'duel_hint_kb'));
     this.cameras.main.resetFX();
     this.cameras.main.fadeIn(500);
   }

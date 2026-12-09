@@ -80,5 +80,14 @@
   "rukh_bonus": "+1 Rukh",
   "papers": "Papers",
   "press_hint": "Deliver the papers — walk up to each yurt",
-  "press_done": "Every aul got its paper!"
+  "press_done": "Every aul got its paper!",
+  "hint_touch": "Left joystick — move · shooting is automatic · » — dash",
+  "duel_hint_touch": "Joystick — dodge · ⚔ — attack",
+  "hall_hint_touch": "Walk up to a statue with the joystick and tap «Enter the era»",
+  "touch_attack": "Attack",
+  "touch_dash": "Dash",
+  "fs_enter": "Fullscreen",
+  "fs_exit": "Exit fullscreen",
+  "fs_ios": "To play fullscreen: Share → Add to Home Screen",
+  "rotate_hint": "Rotate your device to landscape"
 }
