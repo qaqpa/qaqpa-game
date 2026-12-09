@@ -87,5 +87,6 @@ export const SENSITIVITY: Record<'low' | 'mid' | 'high', number> = { low: 0.7, m
 
 export const DIALOGUE = {
   charsPerSecond: 42,
-  autoAdvanceDelayMs: 1700,
+  autoAdvanceDelayMs: 1500, // режим камеры: пауза после текста перед авто-листанием
+  readMsPerChar: 35, // + время на чтение за каждый символ
 };

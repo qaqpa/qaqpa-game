@@ -100,7 +100,6 @@ export function showSettings(back: () => void) {
   row<boolean>(t('auto_attack'), [[true, t('on')], [false, t('off')]], () => settings.autoAttack, (v) => saveSettings({ autoAttack: v }));
   row<number>(t('speed'), [[0.5, '50%'], [0.75, '75%'], [1, '100%']], () => settings.speed, (v) => saveSettings({ speed: v }));
   row<'low' | 'mid' | 'high'>(t('sensitivity'), [['low', t('low')], ['mid', t('mid')], ['high', t('high')]], () => settings.sensitivity, (v) => saveSettings({ sensitivity: v }));
-  row<boolean>(t('voice'), [[true, t('on')], [false, t('off')]], () => settings.voice, (v) => saveSettings({ voice: v }));
   row<boolean>(t('music'), [[true, t('on')], [false, t('off')]], () => settings.music, (v) => {
     saveSettings({ music: v });
     setMusic(v ? 'calm' : 'off');

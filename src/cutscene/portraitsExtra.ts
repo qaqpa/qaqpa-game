@@ -68,7 +68,83 @@ function body(id: string, s: Spec) {
        <path d="M96,590 l10,-14 l8,14 l10,-12 l8,12 M290,590 l8,-12 l8,12" fill="none" stroke="${LINE}" stroke-width="2"/>
        <path d="M110,500 Q200,512 290,500" stroke="#8a6a3a" stroke-width="6" fill="none"/>`
     : '';
-  return `${robe}${s.rags ? '' : lapels}${s.rags ? '' : orn + mirror(orn)}${armor}${rags}${fur}`;
+  return `${robe}${robeDetails(id, s)}${s.rags ? '' : lapels + lapelOrnament(s)}${s.rags ? '' : orn + mirror(orn)}${armor}${armorDetails(id, s)}${rags}${fur}${furTexture(s)}${belt(s)}`;
+}
+
+/** Складки ткани и тень под воротом */
+function robeDetails(_id: string, s: Spec) {
+  const fold = 'rgba(0,0,0,.28)', light = 'rgba(255,255,255,.14)';
+  return `
+    <path d="M70,600 Q86,520 104,480 M112,600 Q118,540 132,500 M290,600 Q282,530 268,488 M330,600 Q318,520 300,480" fill="none" stroke="${fold}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84,560 Q92,520 106,492 M318,560 Q308,520 294,492" fill="none" stroke="${light}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150,430 Q200,470 250,430 L250,446 Q200,488 150,446Z" fill="rgba(0,0,0,.25)"/>
+    ${s.rags ? '' : `<path d="M78,472 Q110,424 180,414" fill="none" stroke="${light}" stroke-width="5"/>`}`;
+}
+
+/** Орнамент «қошқар мүйіз» вдоль бортов халата */
+function lapelOrnament(s: Spec) {
+  let g = '';
+  for (let k = 0; k < 4; k++) {
+    const t = k / 4, x = 184 + t * 6, y = 470 + t * 120;
+    g += `<g transform="translate(${x - 14} ${y}) scale(.42)">${horn(s.trim, 3)}</g><g transform="translate(${414 - x} ${y}) scale(.42)">${horn(s.trim, 3)}</g>`;
+  }
+  return g;
+}
+
+/** Пояс с металлическими бляхами */
+function belt(s: Spec) {
+  if (s.rags) return '';
+  let plates = '';
+  for (let x = 96; x <= 304; x += 26) plates += `<rect x="${x - 6}" y="571" width="12" height="12" rx="2" fill="${s.trim}" stroke="#2a1608" stroke-width="2"/>`;
+  return `<path d="M70,566 Q200,590 330,566 L332,588 Q200,612 68,588Z" fill="#3a2414" stroke="#160a04" stroke-width="3"/>${plates}
+    <rect x="186" y="572" width="28" height="22" rx="4" fill="${s.trim}" stroke="#2a1608" stroke-width="3"/><rect x="194" y="578" width="12" height="10" fill="#2a1608"/>`;
+}
+
+/** Фактура меха: короткие штрихи */
+function furTexture(s: Spec) {
+  if (!s.fur) return '';
+  let g = '';
+  for (let i = 0; i < 26; i++) {
+    const t = i / 25, x = 104 + t * 192, y = 466 - Math.sin(t * Math.PI) * 44 + (i % 3) * 4;
+    g += `<path d="M${x},${y} l${(i % 2 ? 3 : -3)},-9" stroke="${i % 2 ? '#e0c494' : '#6a4a2a'}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }
+  return g;
+}
+
+/** Наплечники и заклёпки доспеха */
+function armorDetails(id: string, s: Spec) {
+  if (!s.armor) return '';
+  const pauldron = `<path d="M60,520 Q54,458 120,442 Q164,436 180,470 Q148,482 130,520 Q94,532 60,520Z" fill="url(#${id}-steel)" stroke="${LINE}" stroke-width="3"/>
+    <path d="M66,514 Q96,524 128,512 Q146,480 174,470" fill="none" stroke="${s.trim}" stroke-width="5"/>
+    <path d="M78,500 Q100,506 120,498 M86,484 Q104,488 124,482" fill="none" stroke="#1a1f2c" stroke-width="2"/>`;
+  let rivets = '';
+  for (let x = 120; x <= 280; x += 20) rivets += `<circle cx="${x}" cy="508" r="2.6" fill="#d0d6e2"/>`;
+  return `${pauldron}${mirror(pauldron)}${rivets}`;
+}
+
+/** Светотень лица: скулы, тень у линии волос, блик на носу, складки у старших */
+function faceDetails(s: Spec) {
+  const shade = 'rgba(120,50,30,.22)';
+  const old = s.age === 'old', young = s.age === 'young';
+  return `
+    <path d="M140,236 Q200,224 260,236 L262,252 Q200,240 138,252Z" fill="${shade}"/>
+    <path d="M148,300 Q156,330 176,346" fill="none" stroke="${shade}" stroke-width="6" stroke-linecap="round"/>
+    ${mirror(`<path d="M148,300 Q156,330 176,346" fill="none" stroke="${shade}" stroke-width="6" stroke-linecap="round"/>`)}
+    <path d="M200,300 L203,316" stroke="#fff3e0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    <path d="M194,322 Q197,326 201,324 M206,324 Q209,326 212,322" fill="none" stroke="#8a4a34" stroke-width="2" stroke-linecap="round"/>
+    <path d="M131,272 Q137,282 133,294" fill="none" stroke="#9a5a40" stroke-width="2"/>
+    ${mirror('<path d="M131,272 Q137,282 133,294" fill="none" stroke="#9a5a40" stroke-width="2"/>')}
+    ${young ? '' : `<path d="M154,292 Q170,298 186,292" fill="none" stroke="#9a5a40" stroke-width="1.8" opacity=".7"/>${mirror('<path d="M154,292 Q170,298 186,292" fill="none" stroke="#9a5a40" stroke-width="1.8" opacity=".7"/>')}`}
+    ${old ? `<path d="M176,334 Q170,350 176,362" fill="none" stroke="#9a5a40" stroke-width="2"/>${mirror('<path d="M176,334 Q170,350 176,362" fill="none" stroke="#9a5a40" stroke-width="2"/>')}` : ''}
+    <path d="M150,318 Q176,370 200,384" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="5"/>`;
+}
+
+/** Пряди лохматых волос */
+function hairStrands(s: Spec) {
+  if (s.hair !== 'shaggy') return '';
+  return `<g fill="none" stroke="#5a4a5a" stroke-width="2.5" stroke-linecap="round" opacity=".7">
+    <path d="M150,200 Q160,226 156,248"/><path d="M178,182 Q186,210 182,238"/><path d="M214,180 Q210,212 218,240"/><path d="M246,198 Q240,224 248,250"/>
+    <path d="M130,236 Q122,254 126,272"/><path d="M272,236 Q280,256 274,276"/></g>`;
 }
 
 function hairBack(s: Spec) {
@@ -178,7 +254,8 @@ function build(id: string, s: Spec) {
   <path d="M136,254 C136,320 160,364 200,388 C240,364 264,320 264,254 C264,194 237,166 200,166 C163,166 136,194 136,254Z" fill="url(#${id}-skin)" stroke="${LINE}" stroke-width="3"/>
   <path d="M264,254 C264,320 240,364 200,388 C228,356 240,320 240,266 C240,226 232,204 222,194 C248,204 264,226 264,254Z" fill="#b8785c" opacity=".45"/>
   ${blush}${wrinkles}
-  ${hairFront(s)}
+  ${faceDetails(s)}
+  ${hairFront(s)}${hairStrands(s)}
   ${brow}${mirror(brow)}
   ${eyes(id, EYES[s.age], s.skin)}
   <path d="M205,296 Q201,312 196,321 Q203,324 209,320" fill="none" stroke="#a0604a" stroke-width="2.2" stroke-linecap="round"/>

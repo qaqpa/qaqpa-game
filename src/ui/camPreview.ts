@@ -32,6 +32,8 @@ export function detachToMini() {
 function draw() {
   mini.classList.toggle('show', input.faceActive && host === mini);
   mini.classList.toggle('lost', !tracker.hasFace);
+  // без камеры рисовать нечего — не тратим кадры
+  if (!input.faceActive && host === mini) return void requestAnimationFrame(draw);
   const w = host.clientWidth, h = host.clientHeight;
   if (w && h) {
     if (canvas.width !== w) { canvas.width = w; canvas.height = h; }

@@ -70,8 +70,10 @@ export const sfx = {
     tone(310, 0.5, 'square', 0.06, 75);
     noise(0.4, 0.15, 400);
   },
+  /** Звук печати текста: щелчок «клавиши» + короткий тон (высота зависит от персонажа) */
   blip(pitch = 1) {
-    tone(600 * pitch + Math.random() * 40, 0.03, 'square', 0.03);
+    noise(0.018, 0.05, 3200, 0, 'highpass');
+    tone(420 * pitch + Math.random() * 30, 0.035, 'square', 0.022);
   },
   ui() {
     tone(880, 0.06, 'triangle', 0.08, 1320);

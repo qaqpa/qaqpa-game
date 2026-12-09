@@ -8,7 +8,6 @@ export interface Settings {
   control: ControlMode;
   autoAttack: boolean;
   speed: number; // 0.5 | 0.75 | 1
-  voice: boolean;
   music: boolean;
   sensitivity: 'low' | 'mid' | 'high';
 }
@@ -32,7 +31,6 @@ const defaultSettings: Settings = {
   control: 'keyboard',
   autoAttack: false,
   speed: 1,
-  voice: true,
   music: true,
   sensitivity: 'mid',
 };

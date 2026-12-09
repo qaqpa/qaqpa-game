@@ -5,7 +5,6 @@ import { DUEL, GAME_H, GAME_W, RUKH } from '../config';
 import { input } from '../input/InputManager';
 import { t } from '../i18n';
 import { sfx } from '../audio/sfx';
-import { speak } from '../audio/voice';
 import { hud } from '../ui/hud';
 import { Hero } from './hero';
 import { applyGameSpeed } from './speed';
@@ -155,7 +154,6 @@ export class DuelScene extends Phaser.Scene {
     this.shouts++;
     hud.shout(t('shout'));
     sfx.shout();
-    if (this.shouts % 3 === 1) void speak('aby_shout', t('shout'), 'sabalaq');
     if (dist > DUEL.attackRange + DUEL.lungeDist) {
       sfx.dash();
       return;

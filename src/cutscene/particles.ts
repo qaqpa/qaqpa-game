@@ -1,17 +1,23 @@
-// Частицы поверх фона катсцены: угольки (ущелье) и пылинки в луче света (юрта).
+// Пиксельные частицы поверх фона катсцены: угольки (ущелье) и пылинки (степь, юрта).
+// Рисуются на маленьком холсте (как фон, 384×216) и растягиваются без сглаживания — дёшево и в стиле пиксель-арта.
 type Mode = 'embers' | 'dust';
 
 interface P {
-  x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; hue: number;
+  x: number; y: number; vx: number; vy: number; life: number; max: number; big: boolean;
 }
+
+const W = 384, H = 216;
 
 export class Particles {
   private ctx: CanvasRenderingContext2D;
   private ps: P[] = [];
   private mode: Mode | null = null;
   private raf = 0;
+  private last = performance.now();
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement) {
+    canvas.width = W;
+    canvas.height = H;
     this.ctx = canvas.getContext('2d')!;
   }
 
@@ -25,46 +31,35 @@ export class Particles {
     this.mode = null;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.clearRect(0, 0, W, H);
   }
 
-  private spawn(w: number, h: number): P {
+  private spawn(): P {
     if (this.mode === 'embers')
-      return { x: Math.random() * w, y: h + 10, vx: (Math.random() - 0.5) * 30, vy: -40 - Math.random() * 70, r: 1 + Math.random() * 2.5, life: 0, max: 4 + Math.random() * 4, hue: 20 + Math.random() * 25 };
-    return { x: w * (0.3 + Math.random() * 0.4), y: Math.random() * h, vx: (Math.random() - 0.5) * 8, vy: -3 + Math.random() * 8, r: 0.8 + Math.random() * 1.8, life: 0, max: 6 + Math.random() * 6, hue: 40 };
+      return { x: Math.random() * W, y: H + 2, vx: (Math.random() - 0.5) * 8, vy: -10 - Math.random() * 18, life: 0, max: 4 + Math.random() * 4, big: Math.random() < 0.3 };
+    return { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 3, vy: -1 + Math.random() * 2.5, life: 0, max: 6 + Math.random() * 6, big: Math.random() < 0.2 };
   }
 
-  private last = performance.now();
   private tick = () => {
     const now = performance.now();
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
-    const c = this.canvas;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = c.clientWidth, h = c.clientHeight;
-    if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; }
     const ctx = this.ctx;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    const target = this.mode === 'embers' ? 70 : 90;
-    while (this.mode && this.ps.length < target) this.ps.push(this.spawn(w, h));
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.clearRect(0, 0, W, H);
+    const target = this.mode === 'embers' ? 40 : 34;
+    while (this.mode && this.ps.length < target) this.ps.push(this.spawn());
     this.ps = this.ps.filter((p) => {
       p.life += dt;
-      p.x += (p.vx + Math.sin(p.life * 2 + p.r) * 12) * dt;
+      p.x += (p.vx + Math.sin(p.life * 2) * 3) * dt;
       p.y += p.vy * dt;
       const k = Math.sin((p.life / p.max) * Math.PI);
-      const flick = this.mode === 'embers' ? 0.6 + Math.random() * 0.4 : 1;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `hsla(${p.hue},100%,75%,${0.9 * k * flick})`);
-      g.addColorStop(1, `hsla(${p.hue},100%,50%,0)`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-      ctx.fill();
-      return p.life < p.max && p.y > -20;
+      ctx.globalAlpha = Math.max(0, k);
+      ctx.fillStyle = this.mode === 'embers' ? (p.big ? '#ffb347' : '#ff7a2a') : '#fff2c8';
+      const s = p.big ? 2 : 1;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+      return p.life < p.max && p.y > -4;
     });
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
     this.raf = requestAnimationFrame(this.tick);
   };
 }

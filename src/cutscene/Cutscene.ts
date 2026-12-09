@@ -1,16 +1,15 @@
-// Движок аниме-катсцен в стиле визуальной новеллы (DOM поверх игры).
+// Движок пиксельных катсцен в стиле визуальной новеллы (DOM поверх игры).
+// Озвучки нет: при печати текста звучит «бип» печати, как во многих играх.
 import type { BgId, Chapter, Question, SpeakerId, Step } from '../content/types';
 import type { Localized } from '../i18n';
 import { L, t } from '../i18n';
 import { DIALOGUE } from '../config';
 import { sfx } from '../audio/sfx';
-import { speak, stopVoice } from '../audio/voice';
 import { input } from '../input/InputManager';
 import { setPointerUI } from '../ui/dwell';
 import { recordMistake } from '../save/state';
 import { el, escapeHtml, wait } from '../ui/dom';
-import { portraitSvg } from './portraits';
-import { backgroundSvg } from './backgrounds';
+import { backgroundImage, portraitFrames, type PortraitFrames } from './pixelArt';
 import { Particles } from './particles';
 
 export interface QuizStats {
@@ -63,6 +62,9 @@ export class Cutscene {
   private advanceResolve: (() => void) | null = null;
   private typing: { done: boolean; finish: () => void } | null = null;
   private currentBg: BgId | null = null;
+  /** Кадры портрета в каждом слоте (для анимации рта и моргания) */
+  private frames: Record<'left' | 'right', PortraitFrames | null> = { left: null, right: null };
+  private talkingSide: 'left' | 'right' | null = null;
 
   constructor(parent: HTMLElement) {
     const canvas = el('canvas', 'cs-particles');
@@ -75,6 +77,19 @@ export class Cutscene {
       this.dialog, this.optionsEl, this.chip, this.verdict, this.flash,
     );
     parent.appendChild(this.root);
+    // моргание: время от времени показываем кадр с закрытыми глазами
+    setInterval(() => {
+      for (const side of ['left', 'right'] as const) {
+        const f = this.frames[side];
+        if (!f || this.talkingSide === side || Math.random() < 0.4) continue;
+        const img = this.slots[side].querySelector<HTMLImageElement>('img.pp');
+        if (!img) continue;
+        img.src = f.blink;
+        setTimeout(() => {
+          if (this.talkingSide !== side) img.src = f.base;
+        }, 140);
+      }
+    }, 1900);
 
     const advance = () => this.advance();
     this.dialog.addEventListener('click', advance);
@@ -97,13 +112,13 @@ export class Cutscene {
     r?.();
   }
 
-  private waitAdvance(autoAfter?: Promise<void>): Promise<void> {
+  /** Ждать «далее». В режиме камеры реплика листается сама — чем длиннее текст, тем дольше пауза */
+  private waitAdvance(textLength = 0): Promise<void> {
     this.nextBtn.classList.add('ready');
     return new Promise<void>((resolve) => {
       this.advanceResolve = resolve;
-      // В режиме камеры реплики листаются сами — после окончания текста и озвучки
-      if (input.faceActive && autoAfter) {
-        void autoAfter.then(() => wait(DIALOGUE.autoAdvanceDelayMs)).then(() => {
+      if (input.faceActive) {
+        void wait(DIALOGUE.autoAdvanceDelayMs + textLength * DIALOGUE.readMsPerChar).then(() => {
           if (this.advanceResolve === resolve) this.advance();
         });
       }
@@ -117,6 +132,9 @@ export class Cutscene {
     this.root.classList.remove('leaving');
     this.slotSpeaker = { left: null, right: null };
     this.slots.left.innerHTML = this.slots.right.innerHTML = '';
+    this.frames = { left: null, right: null };
+    // заранее рисуем пиксель-арт всех персонажей главы, чтобы не было пауз
+    for (const id of Object.keys(ch.speakers) as SpeakerId[]) if (id !== 'narrator') void portraitFrames(id);
     this.slots.left.className = 'cs-portrait left';
     this.slots.right.className = 'cs-portrait right';
     this.dialog.classList.remove('show');
@@ -124,7 +142,6 @@ export class Cutscene {
 
     for (const step of ch.scenes[sceneId]) await this.runStep(ch, step, stats);
 
-    stopVoice();
     this.root.classList.add('leaving');
     await wait(700);
     this.root.classList.remove('active', 'leaving');
@@ -137,8 +154,8 @@ export class Cutscene {
   private async runStep(ch: Chapter, step: Step, stats: QuizStats) {
     switch (step.type) {
       case 'bg':
-        this.setBg(step.bg);
-        await wait(500);
+        await this.setBg(step.bg);
+        await wait(400);
         break;
       case 'fx':
         await this.fx(step.fx);
@@ -148,10 +165,8 @@ export class Cutscene {
         this.nameEl.textContent = '';
         this.dialog.classList.add('show', 'narration');
         const text = L(step.text);
-        const voice = speak(step.id, text, 'narrator');
         await this.type(text, 'narrator');
-        await this.waitAdvance(voice);
-        stopVoice();
+        await this.waitAdvance(text.length);
         this.dialog.classList.remove('narration');
         break;
       }
@@ -161,10 +176,8 @@ export class Cutscene {
       case 'line': {
         await this.showSpeaker(ch, step.speaker);
         const text = L(step.text);
-        const voice = speak(step.id, text, step.speaker);
         await this.type(text, step.speaker);
-        await this.waitAdvance(voice);
-        stopVoice();
+        await this.waitAdvance(text.length);
         break;
       }
       case 'question':
@@ -173,10 +186,11 @@ export class Cutscene {
     }
   }
 
-  private setBg(id: BgId) {
+  private async setBg(id: BgId) {
     if (this.currentBg === id) return;
     this.currentBg = id;
-    const layer = el('div', 'cs-bg-layer', backgroundSvg(id));
+    const src = await backgroundImage(id);
+    const layer = el('div', 'cs-bg-layer', `<img src="${src}" alt="">`);
     this.bgWrap.appendChild(layer);
     requestAnimationFrame(() => layer.classList.add('in'));
     const old = Array.from(this.bgWrap.children).slice(0, -1);
@@ -192,7 +206,14 @@ export class Cutscene {
       this.slotSpeaker[side] = id;
       slot.classList.remove('enter');
       const file = await portraitFile(id);
-      slot.innerHTML = file ? `<img class="framed" src="${BASE}assets/portraits/${file}" alt="">` : portraitSvg(id);
+      if (file) {
+        this.frames[side] = null;
+        slot.innerHTML = `<img class="framed" src="${BASE}assets/portraits/${file}" alt="">`;
+      } else {
+        const f = await portraitFrames(id);
+        this.frames[side] = f;
+        slot.innerHTML = `<img class="pp" src="${f.base}" alt="">`;
+      }
       void slot.offsetWidth;
       slot.classList.add('enter');
       sfx.whoosh();
@@ -212,7 +233,7 @@ export class Cutscene {
   private hidePortraits() {
     for (const side of ['left', 'right'] as const) {
       this.slots[side].classList.add('gone');
-      this.slots[side].classList.remove('active', 'talking');
+      this.slots[side].classList.remove('active');
     }
   }
 
@@ -222,14 +243,11 @@ export class Cutscene {
     let declined = false;
     for (;;) {
       const prompt = L(step.prompt);
-      const voice = speak(declined ? `${step.id}_again` : step.id, prompt, step.speaker);
       await this.type(prompt, step.speaker);
-      void voice;
       const pick = await this.showButtons([
         { text: step.accept, value: 'accept' },
         { text: step.decline, value: 'decline', disabled: declined },
       ]);
-      stopVoice();
       this.hideOptions();
       if (pick === 'accept') {
         sfx.correct();
@@ -279,8 +297,10 @@ export class Cutscene {
   }
 
   private type(text: string, speaker: SpeakerId): Promise<void> {
-    const slot = this.slots[SIDE[speaker]];
-    slot.classList.add('talking');
+    const side = SIDE[speaker];
+    const f = speaker === 'narrator' ? null : this.frames[side];
+    const img = this.slots[side].querySelector<HTMLImageElement>('img.pp');
+    this.talkingSide = f ? side : null;
     this.textEl.textContent = '';
     return new Promise((resolve) => {
       let i = 0;
@@ -290,7 +310,8 @@ export class Cutscene {
           clearInterval(timer);
           this.textEl.textContent = text;
           state.done = true;
-          slot.classList.remove('talking');
+          this.talkingSide = null;
+          if (f && img) img.src = f.base;
           resolve();
         },
       };
@@ -299,6 +320,8 @@ export class Cutscene {
         i += 1;
         this.textEl.textContent = text.slice(0, i);
         if (i % 2 === 0 && text[i] !== ' ') sfx.blip(BLIP[speaker]);
+        // рот открывается и закрывается в такт печати
+        if (f && img && i % 3 === 0) img.src = (i / 3) % 2 ? f.talk : f.base;
         if (i >= text.length) state.finish();
       }, 1000 / DIALOGUE.charsPerSecond);
     });
@@ -339,12 +362,9 @@ export class Cutscene {
 
     for (;;) {
       const promptText = attempts === 0 ? L(q.prompt) : `${t('try_again')}: ${L(q.prompt)}`;
-      const voice = speak(attempts === 0 ? qid : `${qid}_retry`, L(q.prompt), q.speaker);
       await this.type(promptText, q.speaker);
-      void voice;
       const choice = await this.showOptions(q, order, disabled);
       attempts++;
-      stopVoice();
       const card = this.optionsEl.querySelector<HTMLElement>(`[data-idx="${choice}"]`)!;
 
       if (choice === q.correct) {
@@ -380,10 +400,8 @@ export class Cutscene {
       this.hideOptions();
       await this.showSpeaker(ch, 'aksakal');
       const expl = L(q.explanation);
-      const v = speak(`${qid}_expl`, expl, 'aksakal');
       await this.type(expl, 'aksakal');
-      await this.waitAdvance(v);
-      stopVoice();
+      await this.waitAdvance(expl.length);
       await this.showSpeaker(ch, q.speaker);
     }
   }

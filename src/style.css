@@ -8,13 +8,17 @@
   --crimson: #d83a4a;
   --text: #fff8ec;
   --glass: rgba(16, 9, 36, 0.78);
-  --font: 'Rubik', system-ui, 'Segoe UI', sans-serif;
-  --display: 'Unbounded', 'Rubik', system-ui, sans-serif;
+  /* Handjet: пиксельный шрифт с полным казахским алфавитом (Ә Ғ Қ Ң Ө Ұ Ү Һ І) */
+  --font: 'Handjet', system-ui, 'Segoe UI', sans-serif;
+  --display: 'Handjet', system-ui, sans-serif;
   --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M24,13 C24,5 20,1 15,2 C11,3 11,8 15,8 C17,8 17,5 15,5 M24,13 C24,5 28,1 33,2 C37,3 37,8 33,8 C31,8 31,5 33,5' fill='none' stroke='%23f2c14e' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M0,14 H48' stroke='%23f2c14e' stroke-width='1'/%3E%3C/svg%3E");
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night); color: var(--text); font-family: var(--font); user-select: none; }
+/* Handjet узкий: выравниваем высоту строчных, чтобы текст был не мельче прежнего */
+html { font-size-adjust: 0.62; font-weight: 500; letter-spacing: 0.02em; }
+button { font-family: var(--font); }
 #game { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #24164a, #07040f 75%); }
 #game canvas { image-rendering: pixelated; box-shadow: 0 0 80px rgba(0, 0, 0, 0.6); }
 #ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
@@ -183,30 +187,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
 .cs-bg, .cs-bg-layer, .cs-particles { position: absolute; inset: 0; }
 .cs-bg-layer { opacity: 0; transition: opacity 1s; }
 .cs-bg-layer.in { opacity: 1; }
-.cs-bg-layer svg { width: 100%; height: 100%; animation: kenburns 30s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+.cs-bg-layer img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; animation: kenburns 30s ease-in-out infinite alternate; transform-origin: 50% 40%; will-change: transform; }
 @keyframes kenburns { from { transform: scale(1.04) translateX(-0.6%); } to { transform: scale(1.12) translateX(0.6%); } }
-.cs-particles { width: 100%; height: 100%; pointer-events: none; }
+.cs-particles { width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
 
-.cs-portrait { position: absolute; bottom: -2vh; height: 107vh; aspect-ratio: 2 / 3; opacity: 0; pointer-events: none; transition: filter 0.35s, transform 0.35s; filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.6)); }
+.cs-portrait { position: absolute; bottom: -2vh; height: 107vh; aspect-ratio: 2 / 3; opacity: 0; pointer-events: none; transition: filter 0.35s, transform 0.35s; }
 .cs-portrait.left { left: calc(23vw - 35.5vh); }
 .cs-portrait.right { right: calc(23vw - 35.5vh); }
-.cs-portrait svg, .cs-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.cs-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; image-rendering: pixelated; }
 .cs-portrait.enter.left { animation: slideL 0.55s cubic-bezier(0.2, 1.1, 0.3, 1) both; }
 .cs-portrait.enter.right { animation: slideR 0.55s cubic-bezier(0.2, 1.1, 0.3, 1) both; }
 @keyframes slideL { from { opacity: 0; transform: translateX(-30%); } to { opacity: 1; transform: none; } }
 @keyframes slideR { from { opacity: 0; transform: translateX(30%); } to { opacity: 1; transform: none; } }
-.cs-portrait.dim { filter: brightness(0.45) saturate(0.6) drop-shadow(0 0 12px rgba(0, 0, 0, 0.6)); transform: scale(0.96) translateY(1vh); }
-.cs-portrait.active { filter: drop-shadow(0 0 3px rgba(255, 230, 170, 0.5)) drop-shadow(0 0 30px rgba(255, 170, 80, 0.25)); }
-.cs-portrait svg { animation: breathe 4.2s ease-in-out infinite; transform-origin: 50% 100%; }
-@keyframes breathe { 50% { transform: scale(1.006, 1.012); } }
-.cs-portrait .lid { transform-box: fill-box; transform-origin: 50% 0%; transform: scaleY(0); animation: blink 5.2s infinite; }
-.cs-portrait.right .lid { animation-delay: 1.7s; }
-@keyframes blink { 0%, 93%, 100% { transform: scaleY(0); } 95.5% { transform: scaleY(1); } }
-.cs-portrait .mouth-open { opacity: 0; }
-.cs-portrait.talking .mouth-open { animation: talkA 0.24s steps(1) infinite; }
-.cs-portrait.talking .mouth-closed { animation: talkB 0.24s steps(1) infinite; }
-@keyframes talkA { 0% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes talkB { 0% { opacity: 0; } 50% { opacity: 1; } }
+.cs-portrait.dim { filter: brightness(0.5); transform: scale(0.97) translateY(1vh); }
 
 .cs-letterbox { position: absolute; left: 0; right: 0; height: 7vh; background: #000; z-index: 3; transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1); }
 .cs-letterbox.top { top: 0; transform: translateY(-100%); }
@@ -225,7 +218,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
   transform: translate(-50%, 30px); opacity: 0; transition: opacity 0.35s, transform 0.35s; cursor: pointer;
   padding: 3.2vh 3vw 2.6vh; border-radius: 18px; background: linear-gradient(180deg, rgba(22, 12, 52, 0.9), rgba(10, 5, 26, 0.94));
   border: 2px solid rgba(242, 193, 78, 0.6); box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(95, 246, 255, 0.06);
-  backdrop-filter: blur(6px);
 }
 .cs-dialog::before { content: ''; position: absolute; left: 20px; right: 20px; top: 6px; height: 14px; background: var(--orn) repeat-x center / auto 14px; opacity: 0.6; }
 .cs-dialog.show { opacity: 1; transform: translate(-50%, 0); }
@@ -235,7 +227,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
   background: linear-gradient(180deg, #ffe08a, #d39a2e); border: 2px solid #fff0b8; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 .cs-name[data-side='right'] { left: auto; right: 32px; }
-.cs-text { font-size: clamp(18px, 2.05vw, 30px); line-height: 1.45; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); min-height: 2.9em; }
+.cs-text { font-size: clamp(20px, 2.3vw, 34px); line-height: 1.45; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); min-height: 2.9em; }
 .cs-next { pointer-events: auto; position: absolute; right: 14px; bottom: 12px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold); background: rgba(40, 24, 80, 0.9); color: var(--gold); font-size: 22px; cursor: pointer; overflow: hidden; opacity: 0; transition: opacity 0.2s; }
 .cs-next.ready { opacity: 1; animation: nudge 1s ease-in-out infinite; }
 .cs-next .dwell-fill { transform-origin: bottom; transform: scaleY(var(--dwell, 0)); }
@@ -247,8 +239,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
 }
 .cs-opt {
   pointer-events: auto; position: relative; overflow: hidden; cursor: pointer; display: flex; align-items: center; gap: 1.2vw; text-align: left;
-  padding: 1.6vh 1.8vw; border-radius: 18px; color: var(--text); font: 600 clamp(17px, 1.9vw, 28px) var(--font);
-  background: linear-gradient(135deg, rgba(36, 20, 80, 0.72), rgba(14, 8, 34, 0.82)); border: 2px solid rgba(242, 193, 78, 0.5); backdrop-filter: blur(5px);
+  padding: 1.6vh 1.8vw; border-radius: 18px; color: var(--text); font: 600 clamp(22px, 2.6vw, 40px) var(--font);
+  background: linear-gradient(135deg, rgba(36, 20, 80, 0.72), rgba(14, 8, 34, 0.82)); border: 2px solid rgba(242, 193, 78, 0.5);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); opacity: 0; transform: scale(0.85) translateY(20px);
   transition: opacity 0.3s calc(var(--i) * 0.07s), transform 0.35s calc(var(--i) * 0.07s) cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.15s, box-shadow 0.15s, filter 0.3s;
 }
@@ -328,7 +320,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
 }
 
 /* ───── Зал славы ───── */
-.hall-banner { position: absolute; top: 2.2vh; left: 50%; transform: translate(-50%, -20px); text-align: center; opacity: 0; transition: opacity 0.4s, transform 0.4s; }
+.hall-banner { position: absolute; bottom: 3vh; left: 50%; transform: translate(-50%, -20px); text-align: center; opacity: 0; transition: opacity 0.4s, transform 0.4s; }
 .hall-banner.show { opacity: 1; transform: translate(-50%, 0); }
 .hall-title { font-family: var(--display); font-size: clamp(22px, 3vw, 42px); color: var(--gold-2); text-shadow: 0 0 24px rgba(242, 193, 78, 0.5), 0 3px 0 #000; letter-spacing: 0.08em; }
 .hall-title::after { content: ''; display: block; height: 14px; margin: 6px auto 0; width: min(320px, 60vw); background: var(--orn) repeat-x center / auto 14px; }
@@ -366,3 +358,17 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
 .cs-portrait img.framed { object-fit: cover; object-position: 50% 20%; height: 78%; margin-top: 18%; border-radius: 18px; border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(242, 193, 78, 0.35); }
 .cs-chip.bad { background: rgba(40, 6, 14, 0.92); border-color: var(--crimson); box-shadow: 0 0 30px rgba(255, 60, 90, 0.4); }
 .chip-rukh.bad { color: #ff8a9a; }
+
+/* ── Таблички под статуями (DOM поверх холста зала) ── */
+.hall-plaques { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; }
+.hall-plaques.show { opacity: 1; }
+.hall-plaque { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font-family: var(--display); font-weight: 700; font-size: calc(var(--k, 2.6) * 6.4px); line-height: 1; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #ffc46a; background: #17181f; border: calc(var(--k, 2.6) * 1px) solid #3e4150; border-top-color: #e8913a;
+  padding: calc(var(--k, 2.6) * 1.3px) calc(var(--k, 2.6) * 4px); display: flex; align-items: center; gap: calc(var(--k, 2.6) * 2px);
+  text-shadow: 0 calc(var(--k, 2.6) * 0.6px) 0 #000; }
+.hall-plaque::before, .hall-plaque::after { content: ''; width: calc(var(--k, 2.6) * 7px); height: calc(var(--k, 2.6) * 3.5px); background: var(--orn) center / 100% 100% no-repeat; opacity: 0.9; }
+.hall-plaque.locked { color: #8a8ea0; border-top-color: #5a5d6e; }
+.hall-plaque.exit { color: #9ad0ff; border-top-color: #4a8acc; }
+.hall-plaque.exit::before, .hall-plaque.exit::after { display: none; }
+.hall-banner.under-card { opacity: 0 !important; }

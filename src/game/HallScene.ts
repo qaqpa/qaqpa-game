@@ -12,14 +12,15 @@ import { Hero } from './hero';
 import { applyGameSpeed } from './speed';
 import { makeActorTextures } from './actorTextures';
 import { HALL, hallWidth, makeHallBackground, makeStatue, makeTorch, statueX } from './hallTextures';
+import { hallPlaques } from '../ui/hallPlaques';
 
-const NEAR_X = 30; // насколько близко подойти к статуе
-const NEAR_Y = 182; // и не дальше этой линии пола
+const NEAR_X = 34; // насколько близко подойти к статуе
+const NEAR_Y = 200; // и не дальше этой линии пола
+const START_Y = 214;
 const EXIT_X = 44;
 
 export class HallScene extends Phaser.Scene {
   private hero!: Hero;
-  private labels: Phaser.GameObjects.Text[] = [];
   private nearIdx = -1;
   private standMs = 0;
   private resolve: ((choice: string) => void) | null = null;
@@ -32,6 +33,11 @@ export class HallScene extends Phaser.Scene {
   }
 
   create() {
+    void this.build();
+  }
+
+  /** Статуи рисуются асинхронно (SVG → пиксель-арт), поэтому сборка сцены — async */
+  private async build() {
     makeActorTextures(this);
     makeTorch(this);
     const W = hallWidth(statues.length);
@@ -39,25 +45,25 @@ export class HallScene extends Phaser.Scene {
     this.add.image(0, 0, 'hall-bg').setOrigin(0).setDepth(-1000);
 
     this.anims.create({ key: 'torch', frames: [{ key: 'torch0' }, { key: 'torch1' }], frameRate: 6, repeat: -1 });
+    await Promise.all(statues.map((s) => makeStatue(this, `statue-${s.id}`, s.figure)));
     statues.forEach((s, i) => {
       const x = statueX(i);
-      makeStatue(this, `statue-${s.id}`, s.figure);
-      const img = this.add.image(x, HALL.wallBottom - 6, `statue-${s.id}`).setOrigin(0.5, 1).setDepth(-500);
-      if (!s.chapter) img.setTint(0x6a6a80);
+      const img = this.add.image(x, HALL.nicheBottom, `statue-${s.id}`).setOrigin(0.5, 1).setDepth(-500);
+      if (!s.chapter) img.setTint(0x7a7a90);
       // факелы между нишами
       const tx = x + HALL.step / 2;
       if (i < statues.length - 1) {
-        this.add.sprite(tx, 70, 'torch0').play('torch').setDepth(-400);
-        this.add.image(tx, 68, 'soft').setBlendMode(Phaser.BlendModes.ADD).setTint(0xff9a40).setAlpha(0.35).setScale(2.4).setDepth(-399);
+        this.add.sprite(tx, 64, 'torch0').play('torch').setDepth(-400);
+        this.add.image(tx, 62, 'soft').setBlendMode(Phaser.BlendModes.ADD).setTint(0xff9a40).setAlpha(0.35).setScale(2.6).setDepth(-399);
       }
     });
 
     // выход в меню (слева)
-    this.add.image(EXIT_X - 14, 168, 'gate').setDepth(150);
-    this.add.image(EXIT_X - 14, 172, 'portal').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDepth(149);
+    this.add.image(EXIT_X - 14, 205, 'gate').setDepth(150);
+    this.add.image(EXIT_X - 14, 209, 'portal').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.7).setDepth(149);
 
     this.physics.world.setBounds(18, HALL.wallBottom + 14, W - 36, HALL.floorBottom - HALL.wallBottom - 20);
-    this.hero = new Hero(this, this.lastX, 200, 'player');
+    this.hero = new Hero(this, this.lastX, START_Y, 'player');
     this.cameras.main.setBounds(0, 0, W, GAME_H);
     this.cameras.main.startFollow(this.hero.sprite, true, 0.12, 0.12);
     this.add.image(0, 0, 'vignette').setOrigin(0).setScrollFactor(0).setDepth(9700);
@@ -71,7 +77,7 @@ export class HallScene extends Phaser.Scene {
     input.flush();
     applyGameSpeed(this);
     this.buildLabels();
-    this.hero.place(this.lastX, 200);
+    this.hero.place(this.lastX, START_Y);
     this.nearIdx = -1;
     this.standMs = 0;
     this.cameras.main.resetFX();
@@ -82,16 +88,10 @@ export class HallScene extends Phaser.Scene {
 
   /** Подписи на табличках (на текущем языке) */
   private buildLabels() {
-    this.labels.forEach((l) => l.destroy());
-    this.labels = statues.map((s, i) =>
-      this.add
-        .text(statueX(i), HALL.wallBottom - 1, L(s.name), { fontFamily: 'Rubik', fontSize: '8px', fontStyle: 'bold', color: '#ffd27a', stroke: '#1a1b22', strokeThickness: 2 })
-        .setOrigin(0.5)
-        .setDepth(-300),
-    );
-    this.labels.push(
-      this.add.text(4, 146, t('hall_exit'), { fontFamily: 'Rubik', fontSize: '8px', fontStyle: 'bold', color: '#9ad0ff', stroke: '#0a0a10', strokeThickness: 2 }).setOrigin(0, 0.5).setDepth(200),
-    );
+    hallPlaques.set([
+      ...statues.map((s, i) => ({ text: L(s.name), x: statueX(i), y: HALL.nicheBottom + 8, kind: s.chapter ? ('name' as const) : ('locked' as const) })),
+      { text: `◀ ${t('hall_exit')}`, x: EXIT_X - 8, y: 186, kind: 'exit' as const },
+    ]);
   }
 
   private finish(choice: string) {
@@ -102,6 +102,7 @@ export class HallScene extends Phaser.Scene {
     this.hero.sprite.setVelocity(0);
     statueCard.hide();
     statueCard.showBanner(false);
+    hallPlaques.hide();
     sfx.whoosh();
     this.cameras.main.flash(250, 200, 230, 255);
     this.cameras.main.fadeOut(450, 10, 4, 20);
@@ -109,6 +110,8 @@ export class HallScene extends Phaser.Scene {
   }
 
   update(_t: number, deltaMs: number) {
+    if (!this.hero) return; // сцена ещё собирается (статуи рисуются асинхронно)
+    hallPlaques.update(this.game.canvas, this.cameras.main.scrollX);
     if (!this.resolve) {
       this.hero.sprite.setVelocity(0);
       return;
@@ -121,7 +124,7 @@ export class HallScene extends Phaser.Scene {
       const wx = this.cameras.main.scrollX + ((input.mouse.x - rect.left) / rect.width) * GAME_W;
       const wy = ((input.mouse.y - rect.top) / rect.height) * GAME_H;
       const i = statues.findIndex((_s, k) => Math.abs(statueX(k) - wx) < 30);
-      if (i >= 0 && wy < HALL.wallBottom + 10) this.hero.walkTarget = { x: statueX(i), y: 168 };
+      if (i >= 0 && wy < HALL.wallBottom + 10) this.hero.walkTarget = { x: statueX(i), y: HALL.wallBottom + 20 };
     }
 
     const mv = this.hero.update();

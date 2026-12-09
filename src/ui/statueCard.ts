@@ -23,6 +23,7 @@ class StatueCard {
   show(statue: Statue, stars: number, onEnter: () => void) {
     if (this.currentId === statue.id) return;
     this.currentId = statue.id;
+    this.banner.classList.add('under-card'); // заголовок зала не закрывает статую
     const starRow = statue.chapter ? `<div class="sc-stars">${[1, 2, 3].map((i) => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>` : '';
     this.root.innerHTML = `
       <div class="sc-name">${escapeHtml(L(statue.name))}</div>
@@ -48,6 +49,7 @@ class StatueCard {
   }
 
   hide() {
+    this.banner.classList.remove('under-card');
     this.currentId = null;
     this.btn = null;
     this.root.classList.remove('show');
