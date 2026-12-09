@@ -25,5 +25,5 @@ echo  QAQPA запускается. Браузер откроется сам: ht
 echo  Камера работает только по этому адресу ^(localhost^).
 echo  Чтобы остановить игру, закройте это окно.
 echo.
-call npm run dev -- --open --port 5173
+call npm run dev -- --open --port 5173 --bypass-lock
 pause
