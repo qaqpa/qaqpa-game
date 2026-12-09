@@ -17,9 +17,9 @@ export const HALL = {
   wallTop: 12,
   wallBottom: 160,
   floorBottom: 250,
-  firstX: 160, // центр первой ниши
-  step: 132, // расстояние между нишами
-  nicheW: 78,
+  firstX: 166, // центр первой ниши
+  step: 140, // расстояние между нишами
+  nicheW: 92,
   nicheTop: 18,
   nicheBottom: 146, // низ ниши = низ постамента статуи
 };
@@ -124,6 +124,38 @@ export async function makeStatue(scene: Phaser.Scene, key: string, figure: Statu
   const { canvas } = await pixelate(statueSvg(figure), STATUE.w, STATUE.h, { colors: 20, dither: 4, outline: '#16161c' });
   if (scene.textures.exists(key)) scene.textures.remove(key);
   scene.textures.addCanvas(key, canvas);
+}
+
+/** Свет для играбельных статуй: конус прожектора, пятно на полу, ореол за статуей */
+export function makeLightTextures(scene: Phaser.Scene) {
+  if (scene.textures.exists('spot-cone')) return;
+  // конус: узкий сверху, широкий снизу, яркость спадает вниз и к краям
+  canvasTex(scene, 'spot-cone', 96, 140, (c) => {
+    for (let y = 0; y < 140; y++) {
+      const t = y / 139, half = 8 + t * 40;
+      for (let x = 0; x < 96; x++) {
+        const d = Math.abs(x - 48) / half;
+        if (d > 1) continue;
+        const a = (1 - d * d) * (0.55 - t * 0.35);
+        c.fillStyle = `rgba(255,214,150,${a.toFixed(3)})`;
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+  });
+  // эллипс света на полу
+  canvasTex(scene, 'spot-floor', 96, 28, (c) => {
+    const g = c.createRadialGradient(48, 14, 0, 48, 14, 48);
+    g.addColorStop(0, 'rgba(255,210,140,0.55)');
+    g.addColorStop(1, 'rgba(255,210,140,0)');
+    c.setTransform(1, 0, 0, 0.3, 0, 9.8);
+    c.fillStyle = g;
+    c.fillRect(0, -40, 96, 96);
+  });
+  // пылинка
+  canvasTex(scene, 'mote', 2, 2, (c) => {
+    c.fillStyle = '#ffe6b0';
+    c.fillRect(0, 0, 1, 1);
+  });
 }
 
 /** Огонёк факела (2 кадра) */

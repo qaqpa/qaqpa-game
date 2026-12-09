@@ -25,7 +25,7 @@ export const emptyStats = (): QuizStats => ({ firstTry: 0, total: 0, learned: []
 
 const BASE = import.meta.env.BASE_URL;
 // Картинки-портреты (опционально) вместо SVG: public/assets/portraits/manifest.json,
-// формат { "abylai": "abylai.webp" } (старый формат — массив id, файл {id}.png)
+// формат { "abylai": "abylai.png" } — PNG с прозрачным фоном (старый формат — массив id, файл {id}.png)
 let imgList: Promise<Record<string, string>> | null = null;
 function portraitFile(id: SpeakerId): Promise<string | null> {
   imgList ??= fetch(`${BASE}assets/portraits/manifest.json`)
@@ -37,11 +37,11 @@ function portraitFile(id: SpeakerId): Promise<string | null> {
 
 /** Игроки слева, собеседники справа */
 const SIDE: Record<SpeakerId, 'left' | 'right'> = {
-  sarbaz: 'left', sabalaq: 'left', narrator: 'left',
+  sarbaz: 'left', sabalaq: 'left', narrator: 'left', bokeikhan: 'left', baitursynuly: 'right',
   aksakal: 'right', zhangir: 'right', zhalantos: 'right', tole: 'right', kaldan: 'right', sharysh: 'right', abylai: 'right',
 };
 const BLIP: Record<SpeakerId, number> = {
-  sarbaz: 1.15, sabalaq: 1.25, narrator: 0.8, aksakal: 0.7, zhangir: 0.85, zhalantos: 0.8, tole: 0.72, kaldan: 0.78, sharysh: 0.65, abylai: 0.82,
+  sarbaz: 1.15, sabalaq: 1.25, narrator: 0.8, aksakal: 0.7, zhangir: 0.85, zhalantos: 0.8, tole: 0.72, kaldan: 0.78, sharysh: 0.65, abylai: 0.82, bokeikhan: 0.9, baitursynuly: 0.86,
 };
 
 export class Cutscene {
@@ -134,7 +134,14 @@ export class Cutscene {
     this.slots.left.innerHTML = this.slots.right.innerHTML = '';
     this.frames = { left: null, right: null };
     // заранее рисуем пиксель-арт всех персонажей главы, чтобы не было пауз
-    for (const id of Object.keys(ch.speakers) as SpeakerId[]) if (id !== 'narrator') void portraitFrames(id);
+    // (у кого есть готовый арт — просто подгружаем картинку заранее)
+    for (const id of Object.keys(ch.speakers) as SpeakerId[]) {
+      if (id === 'narrator') continue;
+      void portraitFile(id).then((file) => {
+        if (file) new Image().src = `${BASE}assets/portraits/${file}`;
+        else void portraitFrames(id);
+      });
+    }
     this.slots.left.className = 'cs-portrait left';
     this.slots.right.className = 'cs-portrait right';
     this.dialog.classList.remove('show');
@@ -208,7 +215,7 @@ export class Cutscene {
       const file = await portraitFile(id);
       if (file) {
         this.frames[side] = null;
-        slot.innerHTML = `<img class="framed" src="${BASE}assets/portraits/${file}" alt="">`;
+        slot.innerHTML = `<img class="cutout" src="${BASE}assets/portraits/${file}" alt="">`;
       } else {
         const f = await portraitFrames(id);
         this.frames[side] = f;
@@ -301,6 +308,9 @@ export class Cutscene {
     const f = speaker === 'narrator' ? null : this.frames[side];
     const img = this.slots[side].querySelector<HTMLImageElement>('img.pp');
     this.talkingSide = f ? side : null;
+    // у готовых артов нет кадров рта — портрет слегка покачивается, пока идёт текст
+    const bob = speaker !== 'narrator' && !!this.slots[side].querySelector('img.cutout');
+    this.slots[side].classList.toggle('talking', bob);
     this.textEl.textContent = '';
     return new Promise((resolve) => {
       let i = 0;
@@ -311,6 +321,7 @@ export class Cutscene {
           this.textEl.textContent = text;
           state.done = true;
           this.talkingSide = null;
+          this.slots[side].classList.remove('talking');
           if (f && img) img.src = f.base;
           resolve();
         },

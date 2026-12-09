@@ -4,7 +4,7 @@ import type { SpeakerId } from '../content/types';
 import { LINE, eyes, horn, mirror, type EyeSpec } from './portraits';
 
 type Age = 'young' | 'adult' | 'old';
-type Hair = 'shaggy' | 'fringe' | 'none';
+type Hair = 'shaggy' | 'fringe' | 'short' | 'none';
 type Beard = 'none' | 'mustache' | 'goatee' | 'full' | 'white';
 type Hat = 'none' | 'borik' | 'helmet' | 'plumed' | 'oirat';
 
@@ -20,6 +20,7 @@ interface Spec {
   fur?: boolean; // меховой воротник
   armor?: boolean; // ламеллярный доспех поверх халата
   rags?: boolean; // заплаты (бедная одежда)
+  suit?: boolean; // костюм начала XX века: пиджак, белый воротник, галстук
   iris: [string, string];
   hatColor?: string;
 }
@@ -49,6 +50,7 @@ const EYES: Record<Age, EyeSpec> = {
 };
 
 function body(id: string, s: Spec) {
+  if (s.suit) return suit(s);
   const robe = `<path d="M56,600 L78,472 Q110,424 180,414 L200,452 L220,414 Q290,424 322,472 L344,600Z" fill="url(#${id}-robe)" stroke="${LINE}" stroke-width="3"/>`;
   const lapels = `<path d="M180,414 L200,452 L188,600 M220,414 L200,452 L212,600" fill="none" stroke="${s.trim}" stroke-width="8"/>`;
   const orn = `<g transform="translate(120 528) scale(1.5)" opacity=".85">${horn(s.trim, 2.5)}</g>`;
@@ -69,6 +71,22 @@ function body(id: string, s: Spec) {
        <path d="M110,500 Q200,512 290,500" stroke="#8a6a3a" stroke-width="6" fill="none"/>`
     : '';
   return `${robe}${robeDetails(id, s)}${s.rags ? '' : lapels + lapelOrnament(s)}${s.rags ? '' : orn + mirror(orn)}${armor}${armorDetails(id, s)}${rags}${fur}${furTexture(s)}${belt(s)}`;
+}
+
+/** Костюм начала XX века (Алаш): пиджак с лацканами, жилет, белая рубашка, галстук */
+function suit(s: Spec) {
+  const [top, bottom] = s.robe;
+  return `
+    <defs><linearGradient id="suit-g" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>
+    <path d="M52,600 L74,474 Q106,428 176,414 L224,414 Q294,428 326,474 L348,600Z" fill="url(#suit-g)" stroke="${LINE}" stroke-width="3"/>
+    <path d="M172,414 L200,470 L228,414 L222,404 Q200,412 178,404Z" fill="#f4f0e6" stroke="${LINE}" stroke-width="2.5"/>
+    <path d="M192,428 L208,428 L212,446 L204,520 L200,528 L196,520 L188,446Z" fill="#1c1a24" stroke="${LINE}" stroke-width="2"/>
+    <path d="M150,440 L196,600 L204,600 L250,440 L230,480 L200,560 L170,480Z" fill="${bottom}" stroke="${LINE}" stroke-width="2.5"/>
+    <path d="M176,414 L150,440 L176,470 L162,520 L196,600 M224,414 L250,440 L224,470 L238,520 L204,600" fill="none" stroke="${LINE}" stroke-width="3"/>
+    <path d="M176,416 L156,440 L178,468" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/>
+    <circle cx="206" cy="540" r="4" fill="${s.trim}" stroke="${LINE}" stroke-width="1.5"/><circle cx="208" cy="572" r="4" fill="${s.trim}" stroke="${LINE}" stroke-width="1.5"/>
+    <path d="M90,600 Q96,530 120,486 M310,600 Q304,530 280,486" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="5"/>
+    <path d="M262,500 L292,496" stroke="#f4f0e6" stroke-width="5" stroke-linecap="round"/>`;
 }
 
 /** Складки ткани и тень под воротом */
@@ -159,6 +177,10 @@ function hairFront(s: Spec) {
     return `
       <path d="M128,250 L112,214 L140,222 L126,176 L160,196 L156,150 L188,180 L200,136 L216,178 L246,146 L244,194 L278,174 L264,220 L292,216 L272,252 L262,230 L256,264 L240,226 L228,270 L214,228 L200,276 L188,228 L174,270 L162,228 L148,262 L140,232Z" fill="${s.hairColor}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>
       <path d="M170,190 Q200,178 236,192" fill="none" stroke="#7a6a5a" stroke-width="3" opacity=".5"/>`;
+  if (s.hair === 'short')
+    // аккуратная короткая стрижка с пробором
+    return `<path d="M132,256 Q124,188 200,180 Q276,188 268,256 Q262,222 236,212 Q214,206 186,212 L170,226 Q148,226 132,256Z" fill="${s.hairColor}" stroke="${LINE}" stroke-width="3"/>
+      <path d="M170,226 Q176,200 200,192" fill="none" stroke="#5a5060" stroke-width="2.5"/>`;
   if (s.hair === 'fringe')
     return `<path d="M136,226 L148,258 L160,236 L172,256 L184,238 L198,266 L212,238 L226,256 L240,236 L252,258 L264,226 Q240,200 200,198 Q160,200 136,226Z" fill="${s.hairColor}" stroke="${LINE}" stroke-width="2.5"/>`;
   return '';
@@ -291,6 +313,11 @@ const SPECS: Partial<Record<SpeakerId, Spec>> = {
   zhalantos: {
     age: 'adult', skin: '#ecb894', hair: 'none', hairColor: '#1a1014', beard: 'goatee', hat: 'plumed',
     robe: ['#c83a3a', '#5a0e14'], trim: '#f2c14e', armor: true, iris: ['#d8a050', '#6a3a14'],
+  },
+  // Ахмет Байтұрсынұлы — просветитель, редактор газеты «Қазақ»: костюм, усы
+  baitursynuly: {
+    age: 'adult', skin: '#e6b48e', hair: 'short', hairColor: '#1a1418', beard: 'mustache', hat: 'none',
+    robe: ['#3a3a48', '#14141c'], trim: '#c8c0b0', suit: true, iris: ['#8a5a32', '#3a2010'],
   },
   // Сарбаз — молодой воин Жәңгір хана
   sarbaz: {

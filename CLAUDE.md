@@ -35,7 +35,7 @@ npm run preview   # проверка прод-сборки
 src/
   main.ts                 # запуск Phaser + DOM-интерфейса
   flow.ts                 # маршрутизатор: меню → Зал славы → глава → результаты → Зал славы
-  flows/                  # сценарии глав: orbulak.ts, abylai.ts
+  flows/                  # сценарии глав: orbulak.ts, abylai.ts, bokeikhan.ts
   config.ts               # ВСЕ игровые константы (скорости, HP, dwell-время, мёртвая зона)
   game/DungeonScene.ts    # Орбұлақ: залы с воинами эпохи, қақпа, оборона ущелья (Phaser, 480×270, pixelArt)
   game/HallScene.ts       # лобби «Зал славы»; HerdScene.ts — пастух; DuelScene.ts — поединок
@@ -120,7 +120,9 @@ ASSETS.md                 # источник и лицензия КАЖДОГО 
 
 ## Пиксель-арт катсцен и статуй
 - Портреты и фоны катсцен рисуются вектором (`cutscene/portraits*.ts`, `backgrounds*.ts`) и переводятся в пиксель-арт при запуске (`cutscene/pixelate.ts`, `pixelArt.ts`): портрет 160×240 (3 кадра: обычный, говорит, моргает), фон 384×216.
-- Статуи Зала славы: `game/statueArt.ts` (SVG) → пиксель-арт 64×128. Подписи табличек — DOM (`ui/hallPlaques.ts`), чтобы текст был чётким.
+- Статуи Зала славы: готовые арты команды в `public/assets/statues/` (поле `image` в `hall.json`), остальные — `game/statueArt.ts` (SVG → пиксель-арт 64×128). Играбельные статуи подсвечены прожектором. Подписи табличек — DOM (`ui/hallPlaques.ts`).
+- Готовые портреты команды: `public/assets/portraits/*.png` + `manifest.json`. Фон срезает `python scripts/cutout.py` (Pillow, numpy, rembg).
+- Спрайты персонажей 24×24: `game/sprites.ts` (один параметрический рисовальщик).
 
 ## Графика и права
 - Жанр вдохновлён рогаликами вроде Soul Knight, но **ничего оттуда не копируем**: спрайты, UI, персонажи, названия, музыка — всё своё или свободное.

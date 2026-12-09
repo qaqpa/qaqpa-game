@@ -1,0 +1,479 @@
+{
+  "id": "bokeikhan",
+  "title": {
+    "kk": "Әлихан Бөкейхан: Алаш жолы",
+    "ru": "Алихан Букейхан: путь Алаша",
+    "en": "Alikhan Bokeikhan: the path of Alash"
+  },
+  "year": "XX",
+  "_history": [
+    "TODO(history): год рождения Әлихана Бөкейхана — 1866 (по школьному учебнику; в старых изданиях встречается 1869). Сверить.",
+    "TODO(history): даты съездов: I общеказахский — 21–26 июля 1917, II — 5–13 декабря 1917 (Оренбург). В игре названы только месяц и год.",
+    "TODO(history): формулировка роли в газете «Қазақ»: редактор — Ахмет Байтұрсынұлы; Бөкейхан и Дулатұлы — ближайшие соратники и авторы.",
+    "Мини-квест (развоз газет по аулам) — игровая условность: газету развозит молодой помощник редакции, а не сам Бөкейхан. Реплики — художественный текст, не подлинные цитаты."
+  ],
+  "speakers": {
+    "narrator": {
+      "kk": "",
+      "ru": "",
+      "en": ""
+    },
+    "aksakal": {
+      "kk": "Шежіреші ақсақал",
+      "ru": "Шежіреші-ақсақал",
+      "en": "Elder Chronicler"
+    },
+    "bokeikhan": {
+      "kk": "Әлихан Бөкейхан",
+      "ru": "Алихан Букейхан",
+      "en": "Alikhan Bokeikhan"
+    },
+    "baitursynuly": {
+      "kk": "Ахмет Байтұрсынұлы",
+      "ru": "Ахмет Байтурсынулы",
+      "en": "Akhmet Baitursynuly"
+    }
+  },
+  "scenes": {
+    "intro": [
+      {
+        "type": "bg",
+        "bg": "press"
+      },
+      {
+        "type": "narration",
+        "id": "bok_intro_01",
+        "text": {
+          "kk": "Әлихан Бөкейхан 1866 жылы Қарқаралы уезінде дүниеге келді. Ол Петербургтегі Орман институтын бітірді.",
+          "ru": "Алихан Букейхан родился в 1866 году в Каркаралинском уезде. Он окончил Лесной институт в Петербурге.",
+          "en": "Alikhan Bokeikhan was born in 1866 in the Karkaraly district. He graduated from the Forestry Institute in St. Petersburg."
+        }
+      },
+      {
+        "type": "narration",
+        "id": "bok_intro_02",
+        "text": {
+          "kk": "1906 жылы ол Ресей империясының І Мемлекеттік думасының депутаты болды.",
+          "ru": "В 1906 году он стал депутатом I Государственной думы Российской империи.",
+          "en": "In 1906 he became a deputy of the First State Duma of the Russian Empire."
+        }
+      },
+      {
+        "type": "narration",
+        "id": "bok_intro_03",
+        "text": {
+          "kk": "1913 жылы Орынборда «Қазақ» газеті шыға бастады. Оның редакторы Ахмет Байтұрсынұлы болды, ал Әлихан Бөкейхан мен Міржақып Дулатұлы газетке жиі жазды.",
+          "ru": "В 1913 году в Оренбурге начала выходить газета «Қазақ». Её редактором был Ахмет Байтурсынулы, а Алихан Букейхан и Миржакып Дулатулы часто писали для газеты.",
+          "en": "In 1913 the newspaper «Qazaq» began to appear in Orenburg. Its editor was Akhmet Baitursynuly, and Alikhan Bokeikhan and Mirzhakyp Dulatuly wrote for it often."
+        }
+      },
+      {
+        "type": "line",
+        "id": "bok_intro_04",
+        "speaker": "baitursynuly",
+        "text": {
+          "kk": "Жаңа нөмір басылып шықты. Енді газет қалада жатып қалмай, далаға жетуі керек.",
+          "ru": "Новый номер отпечатан. Теперь газета должна не лежать в городе, а дойти до степи.",
+          "en": "The new issue is printed. Now the paper mustn't sit in town — it has to reach the steppe."
+        }
+      },
+      {
+        "type": "line",
+        "id": "bok_intro_05",
+        "speaker": "bokeikhan",
+        "text": {
+          "kk": "Ауылдағы ағайын өз тілінде жазылған жаңалықты оқысын. Жас жігіт, газеттерді ауылдарға жеткіз.",
+          "ru": "Пусть люди в аулах читают новости на родном языке. Юноша, развези газеты по аулам.",
+          "en": "Let the people in the auls read the news in their own language. Young man, take the papers to the auls."
+        }
+      },
+      {
+        "type": "line",
+        "id": "bok_intro_06",
+        "speaker": "baitursynuly",
+        "text": {
+          "kk": "Бес ауыл күтіп отыр. Жолың болсын!",
+          "ru": "Пять аулов ждут. Доброго пути!",
+          "en": "Five auls are waiting. Safe travels!"
+        }
+      }
+    ],
+    "delivered": [
+      {
+        "type": "bg",
+        "bg": "press"
+      },
+      {
+        "type": "line",
+        "id": "bok_del_01",
+        "speaker": "bokeikhan",
+        "text": {
+          "kk": "Рақмет, бауырым. Газет оқыған адам елінің жағдайын біледі.",
+          "ru": "Спасибо, братишка. Кто читает газету, тот знает, как живёт его народ.",
+          "en": "Thank you, brother. Whoever reads the paper knows how their people live."
+        }
+      },
+      {
+        "type": "narration",
+        "id": "bok_del_02",
+        "text": {
+          "kk": "1917 жылы шілдеде Орынборда І жалпықазақ съезі өтті. Онда «Алаш» партиясы құрылды.",
+          "ru": "В июле 1917 года в Оренбурге прошёл I общеказахский съезд. На нём была создана партия «Алаш».",
+          "en": "In July 1917 the First All-Kazakh Congress took place in Orenburg. It founded the Alash party."
+        }
+      },
+      {
+        "type": "narration",
+        "id": "bok_del_03",
+        "text": {
+          "kk": "Сол жылы желтоқсанда ІІ жалпықазақ съезі Алаш автономиясын жариялап, Алашорда үкіметін құрды. Оның төрағасы болып Әлихан Бөкейхан сайланды.",
+          "ru": "В декабре того же года II общеказахский съезд провозгласил автономию Алаш и создал правительство Алашорда. Его председателем был избран Алихан Букейхан.",
+          "en": "In December of that year the Second All-Kazakh Congress proclaimed the Alash autonomy and formed the Alash Orda government. Alikhan Bokeikhan was elected its chairman."
+        }
+      },
+      {
+        "type": "narration",
+        "id": "bok_del_04",
+        "text": {
+          "kk": "1937 жылы Әлихан Бөкейхан саяси қуғын-сүргіннің құрбаны болды. 1989 жылы ол ақталды.",
+          "ru": "В 1937 году Алихан Букейхан стал жертвой политических репрессий. В 1989 году он был реабилитирован.",
+          "en": "In 1937 Alikhan Bokeikhan fell victim to political repression. In 1989 he was rehabilitated."
+        }
+      },
+      {
+        "type": "line",
+        "id": "bok_del_05",
+        "speaker": "aksakal",
+        "text": {
+          "kk": "Балам, Алаш туралы не білгеніңді тексерейік. Мұндай сұрақтар ҰБТ-да кездеседі.",
+          "ru": "Балам, проверим, что ты узнал об Алаше. Такие вопросы встречаются на ЕНТ.",
+          "en": "My child, let's check what you've learned about Alash. Questions like these appear on the UNT."
+        }
+      },
+      {
+        "type": "question",
+        "q": "bok_q_head"
+      },
+      {
+        "type": "question",
+        "q": "bok_q_year"
+      },
+      {
+        "type": "question",
+        "q": "bok_q_party"
+      },
+      {
+        "type": "question",
+        "q": "bok_q_paper"
+      },
+      {
+        "type": "question",
+        "q": "bok_q_city"
+      },
+      {
+        "type": "question",
+        "q": "bok_q_duma"
+      },
+      {
+        "type": "line",
+        "id": "bok_del_06",
+        "speaker": "aksakal",
+        "text": {
+          "kk": "Алаш қайраткерлерінің есімі мен еңбегін ұмытпа, балам.",
+          "ru": "Не забывай имена и труды деятелей Алаша, балам.",
+          "en": "Never forget the names and work of the Alash leaders, my child."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "bok_q_head": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "1917 жылы құрылған Алашорда үкіметінің төрағасы кім болды?",
+        "ru": "Кто был председателем правительства Алашорда, созданного в 1917 году?",
+        "en": "Who chaired the Alash Orda government formed in 1917?"
+      },
+      "options": [
+        {
+          "kk": "Әлихан Бөкейхан",
+          "ru": "Алихан Букейхан",
+          "en": "Alikhan Bokeikhan"
+        },
+        {
+          "kk": "Ахмет Байтұрсынұлы",
+          "ru": "Ахмет Байтурсынулы",
+          "en": "Akhmet Baitursynuly"
+        },
+        {
+          "kk": "Міржақып Дулатұлы",
+          "ru": "Миржакып Дулатулы",
+          "en": "Mirzhakyp Dulatuly"
+        },
+        {
+          "kk": "Мағжан Жұмабаев",
+          "ru": "Магжан Жумабаев",
+          "en": "Magzhan Zhumabayev"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "Алашорданың төрағасы — Әлихан Бөкейхан",
+        "ru": "Председатель Алашорды — Алихан Букейхан",
+        "en": "Alash Orda was chaired by Alikhan Bokeikhan"
+      },
+      "explanation": {
+        "kk": "ІІ жалпықазақ съезі (1917, желтоқсан) Алашорда төрағасы етіп Әлихан Бөкейханды сайлады. Ахмет Байтұрсынұлы — «Қазақ» газетінің редакторы, Міржақып Дулатұлы — «Оян, қазақ!» кітабының авторы, Мағжан Жұмабаев — ақын.",
+        "ru": "II общеказахский съезд (декабрь 1917) избрал председателем Алашорды Алихана Букейхана. Ахмет Байтурсынулы — редактор газеты «Қазақ», Миржакып Дулатулы — автор книги «Оян, қазақ!», Магжан Жумабаев — поэт.",
+        "en": "The Second All-Kazakh Congress (December 1917) elected Alikhan Bokeikhan chairman of Alash Orda. Akhmet Baitursynuly edited «Qazaq», Mirzhakyp Dulatuly wrote «Oyan, qazaq!», Magzhan Zhumabayev was a poet."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "bok_q_year": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "Алаш автономиясы қай жылы жарияланды?",
+        "ru": "В каком году была провозглашена автономия Алаш?",
+        "en": "In which year was the Alash autonomy proclaimed?"
+      },
+      "options": [
+        {
+          "kk": "1917",
+          "ru": "1917",
+          "en": "1917"
+        },
+        {
+          "kk": "1905",
+          "ru": "1905",
+          "en": "1905"
+        },
+        {
+          "kk": "1913",
+          "ru": "1913",
+          "en": "1913"
+        },
+        {
+          "kk": "1920",
+          "ru": "1920",
+          "en": "1920"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "Алаш автономиясы — 1917 жыл",
+        "ru": "Автономия Алаш — 1917 год",
+        "en": "Alash autonomy — 1917"
+      },
+      "explanation": {
+        "kk": "Алаш автономиясын 1917 жылы желтоқсанда ІІ жалпықазақ съезі жариялады. 1913 жылы «Қазақ» газеті шыға бастады.",
+        "ru": "Автономию Алаш провозгласил II общеказахский съезд в декабре 1917 года. В 1913 году начала выходить газета «Қазақ».",
+        "en": "The Alash autonomy was proclaimed by the Second All-Kazakh Congress in December 1917. The newspaper «Qazaq» began in 1913."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "bok_q_party": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "1917 жылы шілдеде І жалпықазақ съезінде қандай партия құрылды?",
+        "ru": "Какая партия была создана на I общеказахском съезде в июле 1917 года?",
+        "en": "Which party was founded at the First All-Kazakh Congress in July 1917?"
+      },
+      "options": [
+        {
+          "kk": "«Алаш»",
+          "ru": "«Алаш»",
+          "en": "Alash"
+        },
+        {
+          "kk": "«Үш жүз»",
+          "ru": "«Үш жүз»",
+          "en": "Ush Zhuz"
+        },
+        {
+          "kk": "«Айқап»",
+          "ru": "«Айқап»",
+          "en": "Aikap"
+        },
+        {
+          "kk": "«Жеті жарғы»",
+          "ru": "«Жеті жарғы»",
+          "en": "Zheti Zhargy"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "І жалпықазақ съезі «Алаш» партиясын құрды",
+        "ru": "I общеказахский съезд создал партию «Алаш»",
+        "en": "The First All-Kazakh Congress founded the Alash party"
+      },
+      "explanation": {
+        "kk": "1917 жылы шілдеде Орынборда өткен І жалпықазақ съезі «Алаш» партиясын құрды. «Айқап» — журнал, «Жеті жарғы» — Тәуке ханның заңдары.",
+        "ru": "I общеказахский съезд в Оренбурге в июле 1917 года создал партию «Алаш». «Айқап» — журнал, «Жеті жарғы» — законы Тауке хана.",
+        "en": "The First All-Kazakh Congress in Orenburg in July 1917 founded the Alash party. «Aikap» was a journal, «Zheti Zhargy» were Tauke Khan's laws."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "bok_q_paper": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "«Қазақ» газеті қай жылдары шықты?",
+        "ru": "В какие годы выходила газета «Қазақ»?",
+        "en": "In which years was the newspaper «Qazaq» published?"
+      },
+      "options": [
+        {
+          "kk": "1913–1918",
+          "ru": "1913–1918",
+          "en": "1913–1918"
+        },
+        {
+          "kk": "1911–1915",
+          "ru": "1911–1915",
+          "en": "1911–1915"
+        },
+        {
+          "kk": "1905–1907",
+          "ru": "1905–1907",
+          "en": "1905–1907"
+        },
+        {
+          "kk": "1920–1925",
+          "ru": "1920–1925",
+          "en": "1920–1925"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "«Қазақ» газеті 1913–1918 жылдары шықты",
+        "ru": "Газета «Қазақ» выходила в 1913–1918 годах",
+        "en": "«Qazaq» was published in 1913–1918"
+      },
+      "explanation": {
+        "kk": "«Қазақ» газеті 1913–1918 жылдары Орынборда шықты. 1911–1915 жылдары Троицкіде «Айқап» журналы шықты.",
+        "ru": "Газета «Қазақ» выходила в Оренбурге в 1913–1918 годах. В 1911–1915 годах в Троицке выходил журнал «Айқап».",
+        "en": "«Qazaq» was published in Orenburg in 1913–1918. In 1911–1915 the journal «Aikap» was published in Troitsk."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "bok_q_city": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "«Қазақ» газеті қай қалада шықты?",
+        "ru": "В каком городе выходила газета «Қазақ»?",
+        "en": "In which city was the newspaper «Qazaq» published?"
+      },
+      "options": [
+        {
+          "kk": "Орынбор",
+          "ru": "Оренбург",
+          "en": "Orenburg"
+        },
+        {
+          "kk": "Семей",
+          "ru": "Семей",
+          "en": "Semey"
+        },
+        {
+          "kk": "Верный",
+          "ru": "Верный",
+          "en": "Verny"
+        },
+        {
+          "kk": "Ташкент",
+          "ru": "Ташкент",
+          "en": "Tashkent"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "«Қазақ» газеті Орынборда шықты",
+        "ru": "Газета «Қазақ» выходила в Оренбурге",
+        "en": "«Qazaq» was published in Orenburg"
+      },
+      "explanation": {
+        "kk": "«Қазақ» газеті Орынборда шықты. Жалпықазақ съездері де 1917 жылы Орынборда өтті.",
+        "ru": "Газета «Қазақ» выходила в Оренбурге. Общеказахские съезды 1917 года тоже прошли в Оренбурге.",
+        "en": "«Qazaq» was published in Orenburg. The All-Kazakh congresses of 1917 were also held in Orenburg."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "bok_q_duma": {
+      "speaker": "aksakal",
+      "entTopic": {
+        "kk": "Алаш қозғалысы",
+        "ru": "Движение Алаш",
+        "en": "The Alash movement"
+      },
+      "prompt": {
+        "kk": "1906 жылы Әлихан Бөкейхан кім болып сайланды?",
+        "ru": "Кем был избран Алихан Букейхан в 1906 году?",
+        "en": "What was Alikhan Bokeikhan elected in 1906?"
+      },
+      "options": [
+        {
+          "kk": "І Мемлекеттік думаның депутаты",
+          "ru": "Депутатом I Государственной думы",
+          "en": "A deputy of the First State Duma"
+        },
+        {
+          "kk": "Алашорда төрағасы",
+          "ru": "Председателем Алашорды",
+          "en": "Chairman of Alash Orda"
+        },
+        {
+          "kk": "«Қазақ» газетінің редакторы",
+          "ru": "Редактором газеты «Қазақ»",
+          "en": "Editor of «Qazaq»"
+        },
+        {
+          "kk": "Орта жүз ханы",
+          "ru": "Ханом Среднего жуза",
+          "en": "Khan of the Middle Zhuz"
+        }
+      ],
+      "correct": 0,
+      "fact": {
+        "kk": "1906 жылы Бөкейхан І Мемлекеттік думаның депутаты болды",
+        "ru": "В 1906 году Букейхан стал депутатом I Государственной думы",
+        "en": "In 1906 Bokeikhan became a deputy of the First State Duma"
+      },
+      "explanation": {
+        "kk": "1906 жылы Әлихан Бөкейхан І Мемлекеттік думаның депутаты болды. Алашорда төрағасы ол 1917 жылы болды, ал «Қазақ» газетінің редакторы — Ахмет Байтұрсынұлы.",
+        "ru": "В 1906 году Алихан Букейхан стал депутатом I Государственной думы. Председателем Алашорды он стал в 1917 году, а редактором «Қазақ» был Ахмет Байтурсынулы.",
+        "en": "In 1906 Alikhan Bokeikhan became a deputy of the First State Duma. He became chairman of Alash Orda in 1917; the editor of «Qazaq» was Akhmet Baitursynuly."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Алаш қозғалысы» — TODO(history): указать класс и §",
+      "verified": false
+    }
+  }
+}

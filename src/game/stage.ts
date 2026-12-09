@@ -1,8 +1,8 @@
 // Переключение Phaser-сцен: активна одна, остальные «спят» (не обновляются и не рисуются).
 import Phaser from 'phaser';
 
-export type SceneKey = 'dungeon' | 'hall' | 'herd' | 'duel';
-const KEYS: SceneKey[] = ['dungeon', 'hall', 'herd', 'duel'];
+export type SceneKey = 'dungeon' | 'hall' | 'herd' | 'duel' | 'press';
+const KEYS: SceneKey[] = ['dungeon', 'hall', 'herd', 'duel', 'press'];
 let game: Phaser.Game;
 
 export function initStage(g: Phaser.Game) {

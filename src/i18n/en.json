@@ -77,5 +77,8 @@
   "defense_done": "Help is near!",
   "vanguard": "Vanguard",
   "to_hall": "Hall of Fame",
-  "rukh_bonus": "+1 Rukh"
+  "rukh_bonus": "+1 Rukh",
+  "papers": "Papers",
+  "press_hint": "Deliver the papers — walk up to each yurt",
+  "press_done": "Every aul got its paper!"
 }

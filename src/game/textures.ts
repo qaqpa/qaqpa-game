@@ -1,6 +1,7 @@
 // Процедурный пиксель-арт: персонажи по пиксельным картам, тайлы и декор — генерацией.
 import Phaser from 'phaser';
 import { GAME_H, GAME_W } from '../config';
+import { drawCharacter, LOOKS } from './sprites';
 
 export type Pal = Record<string, string>;
 
@@ -34,33 +35,6 @@ export function rng(seed: number) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-// ───── Герой: лучник в калпаке и синем чапане (16×16) ─────
-const PLAYER_TOP = [
-  '......kkkk......',
-  '.....kwwwwk.....',
-  '....kwwwwwwk....',
-  '...kWwwwwwwWk...',
-  '...kgggggggggk..',
-  '...khhssssssk...',
-  '...khssssesk....',
-  '...kSssssssssk..',
-  '....kSsssssk....',
-  '...kbbgbbbbbk...',
-  '..kbbbgbbbbbbk..',
-  '..ksbbgbbbbbsk..',
-  '...krrrrrrrrk...',
-  '...kbbbbBBBBk...',
-];
-const PLAYER_LEGS = [
-  ['...kppk..kppk...', '...kook..kook...'],
-  ['..kppk....kppk..', '..kook....kook..'],
-  ['....kppkkppk....', '....kookkook....'],
-];
-const PLAYER_PAL: Pal = {
-  k: '#1a1020', w: '#f4efe6', W: '#c9c1b4', g: '#f2c14e', h: '#2a1e2a', s: '#f2c29b', S: '#c98a6b',
-  e: '#1a1020', b: '#2f6fb3', B: '#1f4a80', r: '#c0392b', p: '#3a2b3f', o: '#5b3a29',
-};
-
 const BOW = [
   '.kk....', '.wkk...', '.w.kk..', '.w..ko.', '.w...ko', '.w...ko', '.w...ko',
   '.w...ko', '.w...ko', '.w..ko.', '.w.kk..', '.wkk...', '.kk....',
@@ -68,7 +42,7 @@ const BOW = [
 const HEART = ['.kk.kk.', 'krrkrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'];
 
 export function makeTextures(scene: Phaser.Scene) {
-  PLAYER_LEGS.forEach((legs, i) => fromMap(scene, `player${i}`, [...PLAYER_TOP, ...legs], PLAYER_PAL));
+  drawCharacter(scene, 'player', LOOKS.player); // 24×24, см. sprites.ts
   fromMap(scene, 'bow', BOW, { k: '#2a1408', o: '#8b5a2b', w: '#e8e0d0' });
   fromMap(scene, 'heart', HEART, { k: '#2a0810', r: '#ff4a5a' });
 

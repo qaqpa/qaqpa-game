@@ -5,6 +5,7 @@ import { DungeonScene } from './game/DungeonScene';
 import { HallScene } from './game/HallScene';
 import { HerdScene } from './game/HerdScene';
 import { DuelScene } from './game/DuelScene';
+import { PressScene } from './game/PressScene';
 import { initStage } from './game/stage';
 import { statueCard } from './ui/statueCard';
 import { hallPlaques } from './ui/hallPlaques';
@@ -22,8 +23,9 @@ const dungeon = new DungeonScene();
 const hall = new HallScene();
 const herd = new HerdScene();
 const duel = new DuelScene();
+const press = new PressScene();
 // Только в режиме разработки: доступ к сценам из консоли для отладки и автотестов
-if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__qaqpa = { dungeon, hall, herd, duel };
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__qaqpa = { dungeon, hall, herd, duel, press };
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -35,7 +37,7 @@ const game = new Phaser.Game({
   physics: { default: 'arcade', arcade: { debug: false } },
   audio: { noAudio: true }, // звук — свой (src/audio), Phaser-аудио не нужно
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [dungeon, hall, herd, duel],
+  scene: [dungeon, hall, herd, duel, press],
 });
 initStage(game);
 
@@ -53,7 +55,7 @@ initDwell();
 
 void (async () => {
   await document.fonts.ready.catch(() => undefined);
-  await Promise.all([dungeon.ready, hall.ready, herd.ready, duel.ready]);
+  await Promise.all([dungeon.ready, hall.ready, herd.ready, duel.ready, press.ready]);
   document.getElementById('boot')?.classList.add('done');
-  initFlow({ dungeon, hall, herd, duel }, ui);
+  initFlow({ dungeon, hall, herd, duel, press }, ui);
 })();

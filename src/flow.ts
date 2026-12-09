@@ -4,6 +4,7 @@ import type { DungeonScene } from './game/DungeonScene';
 import type { HallScene } from './game/HallScene';
 import type { HerdScene } from './game/HerdScene';
 import type { DuelScene } from './game/DuelScene';
+import type { PressScene } from './game/PressScene';
 import { Cutscene } from './cutscene/Cutscene';
 import { chapters } from './content';
 import { setMusic } from './audio/music';
@@ -14,6 +15,7 @@ import { hideScreens, showCalibration, showMenu, showResults } from './ui/screen
 import { showScene } from './game/stage';
 import { playOrbulak } from './flows/orbulak';
 import { playAbylai } from './flows/abylai';
+import { playBokeikhan } from './flows/bokeikhan';
 import type { ChapterResult, FlowCtx } from './flows/types';
 
 export interface Scenes {
@@ -21,11 +23,13 @@ export interface Scenes {
   hall: HallScene;
   herd: HerdScene;
   duel: DuelScene;
+  press: PressScene;
 }
 
 const PLAY: Record<string, (ctx: FlowCtx) => Promise<ChapterResult>> = {
   orbulak: playOrbulak,
   abylai: playAbylai,
+  bokeikhan: playBokeikhan,
 };
 
 let scenes: Scenes;
@@ -34,7 +38,7 @@ let busy = false;
 
 export function initFlow(s: Scenes, ui: HTMLElement) {
   scenes = s;
-  ctx = { dungeon: s.dungeon, herd: s.herd, duel: s.duel, cutscene: new Cutscene(ui), overlay: ui };
+  ctx = { dungeon: s.dungeon, herd: s.herd, duel: s.duel, press: s.press, cutscene: new Cutscene(ui), overlay: ui };
   toMenu();
 }
 

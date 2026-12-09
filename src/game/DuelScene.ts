@@ -57,7 +57,7 @@ export class DuelScene extends Phaser.Scene {
     this.physics.world.setBounds(40, 44, GAME_W - 80, GAME_H - 60);
     this.hero = new Hero(this, 120, GAME_H / 2, 'sabalaq');
     this.foeShadow = this.add.image(0, 0, 'shadow').setScale(2.2, 1.6);
-    this.foe = this.add.sprite(GAME_W - 120, GAME_H / 2, 'sharysh0').setScale(1.8);
+    this.foe = this.add.sprite(GAME_W - 120, GAME_H / 2, 'sharysh0').setScale(1.35);
     this.spear = this.add.image(0, 0, 'spear').setOrigin(0.15, 0.5).setScale(1.3);
     this.alert = this.add.image(0, 0, 'alert').setScale(1.5).setVisible(false);
     this.ring = this.add.image(0, 0, 'ring').setVisible(false);
@@ -90,7 +90,7 @@ export class DuelScene extends Phaser.Scene {
     this.attackCd = 0;
     this.shouts = 0;
     this.hero.place(120, GAME_H / 2);
-    this.foe.setPosition(GAME_W - 120, GAME_H / 2).setAlpha(1).setAngle(0).clearTint().setScale(1.8);
+    this.foe.setPosition(GAME_W - 120, GAME_H / 2).setAlpha(1).setAngle(0).clearTint().setScale(1.35);
     this.setState('approach');
     hud.show(true);
     hud.setHp(this.hp, this.maxHp);

@@ -1,13 +1,15 @@
 import orbulakRaw from './orbulak.json';
 import abylaiRaw from './abylai.json';
+import bokeikhanRaw from './bokeikhan.json';
 import hallRaw from './hall.json';
 import type { Chapter, Statue } from './types';
 
 export const orbulak = orbulakRaw as unknown as Chapter;
 export const abylai = abylaiRaw as unknown as Chapter;
+export const bokeikhan = bokeikhanRaw as unknown as Chapter;
 
 /** Все главы по id */
-export const chapters: Record<string, Chapter> = { orbulak, abylai };
+export const chapters: Record<string, Chapter> = { orbulak, abylai, bokeikhan };
 
 /** Статуи Зала славы в хронологическом порядке */
 export const statues = hallRaw.statues as Statue[];

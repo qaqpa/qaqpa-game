@@ -10,9 +10,11 @@ export type SpeakerId =
   | 'sabalaq' // игрок в главе «Абылай» (юный Әбілмансұр)
   | 'kaldan'
   | 'sharysh'
-  | 'abylai'; // взрослый Абылай хан (финал главы)
+  | 'abylai' // взрослый Абылай хан (финал главы)
+  | 'bokeikhan' // Әлихан Бөкейхан (глава «Алаш»)
+  | 'baitursynuly'; // Ахмет Байтұрсынұлы, редактор газеты «Қазақ»
 
-export type BgId = 'yurt' | 'gorge' | 'pasture' | 'duel';
+export type BgId = 'yurt' | 'gorge' | 'pasture' | 'duel' | 'press';
 
 export type Step =
   | { type: 'line'; id: string; speaker: SpeakerId; text: Localized }
@@ -52,4 +54,6 @@ export interface Statue {
   name: Localized;
   era: Localized;
   chapter: string | null;
+  /** Готовый пиксель-арт статуи в public/assets/statues/ (иначе рисуется процедурно) */
+  image?: string;
 }

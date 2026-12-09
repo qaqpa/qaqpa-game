@@ -1,77 +1,14 @@
-// Пиксель-арт персонажей новых глав: Сабалақ, верблюд, Шарыш, воины эпохи (жоңғарские сарбазы).
+// Текстуры глав: люди (из sprites.ts), верблюд, копьё Шарыша, стрелы, знаки.
 // Всё рисуется кодом, без файлов-ассетов. Враги — воины эпохи, нейтрально и уважительно.
 import Phaser from 'phaser';
-import { canvasTex, fromMap, type Pal } from './textures';
+import { canvasTex } from './textures';
+import { drawCharacter, LOOKS } from './sprites';
 
 type Ctx = CanvasRenderingContext2D;
 const px = (c: Ctx, col: string, x: number, y: number, w = 1, h = 1) => {
   c.fillStyle = col;
   c.fillRect(x, y, w, h);
 };
-
-// ───── Сабалақ: лохматый юноша-пастух (16×16) ─────
-const SABALAQ_TOP = [
-  '...h.hh.hh.h....',
-  '..hhhhhhhhhhh...',
-  '.hhhhhhhhhhhhh..',
-  '..hhhhhhhhhhhh..',
-  '..hhssssssshhh..',
-  '...hssesseshh...',
-  '...ksssssssk....',
-  '....kSsssSk.....',
-  '...kbbbbbbbbk...',
-  '..kbbBbbbbBbbk..',
-  '..ksbbbbbbbbsk..',
-  '...krrrrrrrrk...',
-  '...kbBbbBbbBk...',
-  '...kbbbbbbbbk...',
-];
-const LEGS = [
-  ['...kppk..kppk...', '...kook..kook...'],
-  ['..kppk....kppk..', '..kook....kook..'],
-  ['....kppkkppk....', '....kookkook....'],
-];
-const SABALAQ_PAL: Pal = {
-  k: '#1a1020', h: '#2a2028', s: '#e8b48a', S: '#b8805e', e: '#1a1020',
-  b: '#8a6a44', B: '#5a4428', r: '#c9a070', p: '#4a3a2a', o: '#3a2618',
-};
-
-/** Воин эпохи (16×18): островерхий шлем с кистью, халат, доспех. frame — шаг ног */
-function warrior(c: Ctx, frame: number, robe: string, robeDark: string, weapon: 'spear' | 'bow' | 'none', beard = false) {
-  const K = '#140c10', steel = '#8a90a0', steelD = '#4a4e5c', skin = '#d8a07c', tassel = '#c0303a';
-  // кисть и шлем
-  px(c, tassel, 7, 0, 2, 2);
-  px(c, K, 7, 2, 2, 1);
-  px(c, K, 6, 3, 4, 1); px(c, steel, 7, 3, 2, 1);
-  px(c, K, 5, 4, 6, 1); px(c, steel, 6, 4, 3, 1); px(c, steelD, 9, 4, 1, 1);
-  px(c, K, 4, 5, 8, 1); px(c, '#c08a3a', 5, 5, 6, 1);
-  // лицо
-  px(c, K, 4, 6, 1, 3); px(c, K, 11, 6, 1, 3);
-  px(c, skin, 5, 6, 6, 3);
-  px(c, K, 6, 7, 1, 1); px(c, K, 9, 7, 1, 1);
-  if (beard) px(c, '#1a1214', 5, 8, 6, 2);
-  // тело
-  px(c, K, 3, 9, 10, 1);
-  px(c, K, 2, 10, 1, 4); px(c, K, 13, 10, 1, 4);
-  px(c, robe, 3, 10, 10, 5);
-  px(c, robeDark, 3, 13, 10, 2);
-  px(c, steelD, 5, 10, 6, 2); px(c, steel, 5, 10, 6, 1); // нагрудник
-  px(c, '#c08a3a', 3, 12, 10, 1); // пояс
-  px(c, skin, 2, 12, 1, 1); px(c, skin, 13, 12, 1, 1);
-  // ноги
-  const legs = frame === 0 ? [[4, 7], [9, 12]] : [[5, 7], [8, 10]];
-  for (const [a] of legs) {
-    px(c, K, a, 15, 3, 3);
-    px(c, '#3a2a2a', a + 1, 15, 1, 2);
-  }
-  if (weapon === 'spear') {
-    px(c, '#6a4a2a', 14, 2, 1, 15);
-    px(c, '#dfe6ee', 14, 0, 1, 2); px(c, '#9aa4b4', 13, 1, 1, 1); px(c, '#9aa4b4', 15, 1, 1, 1);
-  } else if (weapon === 'bow') {
-    px(c, '#6a4a2a', 14, 6, 1, 1); px(c, '#6a4a2a', 15, 7, 1, 6); px(c, '#6a4a2a', 14, 13, 1, 1);
-    px(c, '#e8e0d0', 14, 7, 1, 6);
-  }
-}
 
 /** Верблюд (двугорбый), 24×18, вид сбоку, смотрит вправо */
 function camel(c: Ctx, frame: number) {
@@ -100,13 +37,9 @@ function camel(c: Ctx, frame: number) {
 
 export function makeActorTextures(scene: Phaser.Scene) {
   if (scene.textures.exists('sabalaq0')) return;
-  LEGS.forEach((legs, i) => fromMap(scene, `sabalaq${i}`, [...SABALAQ_TOP, ...legs], SABALAQ_PAL));
-  [0, 1].forEach((f) => {
-    canvasTex(scene, `spearman${f}`, 16, 18, (c) => warrior(c, f, '#7a2a2a', '#4a1414', 'spear'));
-    canvasTex(scene, `archer${f}`, 16, 18, (c) => warrior(c, f, '#3a5a4a', '#1e3428', 'bow'));
-    canvasTex(scene, `sharysh${f}`, 16, 18, (c) => warrior(c, f, '#5a1e2a', '#2a0c12', 'none', true));
-    canvasTex(scene, `camel${f}`, 24, 18, (c) => camel(c, f));
-  });
+  // люди 24×24 — параметрический рисовальщик в sprites.ts
+  for (const key of ['sabalaq', 'spearman', 'archer', 'sharysh']) drawCharacter(scene, key, LOOKS[key]);
+  [0, 1].forEach((f) => canvasTex(scene, `camel${f}`, 24, 18, (c) => camel(c, f)));
   // копьё Шарыша (рисуется отдельно, поворачивается к цели)
   canvasTex(scene, 'spear', 30, 5, (c) => {
     px(c, '#6a4a2a', 0, 2, 24, 1);

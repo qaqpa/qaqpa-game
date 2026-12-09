@@ -111,3 +111,56 @@ export function duel() {
   <rect width="1920" height="1080" fill="url(#d-vig)"/>
 </svg>`;
 }
+
+/** Редакция газеты (начало XX века): окно, полки с подшивками, стол с лампой, стопки газет, наборная касса */
+export function press() {
+  const r = rng(13);
+  let books = '';
+  for (let shelf = 0; shelf < 3; shelf++) {
+    const y = 240 + shelf * 150;
+    books += `<rect x="1180" y="${y + 110}" width="560" height="14" fill="#4a2e18"/>`;
+    for (let x = 1192; x < 1720; ) {
+      const w = 16 + r() * 22, h = 70 + r() * 36;
+      books += `<rect x="${x}" y="${y + 110 - h}" width="${w}" height="${h}" fill="${['#6a2a22', '#2a4a5a', '#5a4a22', '#3a3a4a', '#7a5a3a'][Math.floor(r() * 5)]}" stroke="#1a1008" stroke-width="2"/>`;
+      x += w + 2;
+    }
+  }
+  let papers = '';
+  for (let i = 0; i < 9; i++) papers += `<rect x="${300 + (i % 3) * 6}" y="${800 - i * 9}" width="260" height="10" fill="${i % 2 ? '#e8e0c8' : '#d8ceb0'}" stroke="#8a7a5a" stroke-width="1.5"/>`;
+  for (let i = 0; i < 6; i++) papers += `<rect x="${1300 + (i % 2) * 8}" y="${830 - i * 9}" width="220" height="10" fill="${i % 2 ? '#e8e0c8' : '#d8ceb0'}" stroke="#8a7a5a" stroke-width="1.5"/>`;
+  let cells = '';
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) cells += `<rect x="${620 + x * 34}" y="${560 + y * 26}" width="30" height="22" fill="#2a1a10" stroke="#6a4a2a" stroke-width="2"/>`;
+  return `
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4232"/><stop offset="1" stop-color="#2e2018"/></linearGradient>
+    <radialGradient id="pr-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient>
+    <linearGradient id="pr-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ab8e0"/><stop offset="1" stop-color="#d8e8f0"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#pr-wall)"/>
+  <rect y="0" width="1920" height="60" fill="#22160e"/>
+  <g>
+    <rect x="160" y="150" width="420" height="380" fill="url(#pr-win)" stroke="#2a1a0e" stroke-width="16"/>
+    <path d="M370,150 L370,530 M160,340 L580,340" stroke="#2a1a0e" stroke-width="12"/>
+    <path d="M180,520 Q260,470 340,500 Q420,460 560,500 L560,520Z" fill="#9aa0a8" opacity=".7"/>
+    <rect x="140" y="530" width="460" height="22" fill="#3a2414"/>
+  </g>
+  ${books}
+  <rect x="0" y="880" width="1920" height="200" fill="#3a2414"/>
+  <path d="M0,880 L1920,880" stroke="#5a3a20" stroke-width="6"/>
+  <rect x="220" y="760" width="1000" height="40" fill="#6a4426" stroke="#2a160a" stroke-width="4"/>
+  <rect x="250" y="800" width="30" height="200" fill="#4a2e18"/><rect x="1160" y="800" width="30" height="200" fill="#4a2e18"/>
+  ${papers}
+  <rect x="600" y="540" width="310" height="140" fill="#4a2e18" stroke="#1a0e06" stroke-width="4"/>
+  ${cells}
+  <g transform="translate(900 640)">
+    <rect x="-8" y="0" width="16" height="120" fill="#2a2a30"/>
+    <path d="M-60,0 L60,0 L30,-60 L-30,-60Z" fill="#2a5a3a" stroke="#122a1a" stroke-width="4"/>
+  </g>
+  <circle cx="900" cy="700" r="320" fill="url(#pr-lamp)"/>
+  <rect x="980" y="730" width="140" height="18" fill="#efe6cc" transform="rotate(-6 1050 740)"/>
+  <path d="M1000,724 L1100,714" stroke="#3a3a40" stroke-width="2" transform="rotate(-6 1050 740)"/>
+  <path d="M1130,700 L1180,760" stroke="#1a1a1a" stroke-width="5"/>
+  <rect width="1920" height="1080" fill="#000" opacity=".12"/>
+</svg>`;
+}

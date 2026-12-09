@@ -11,7 +11,9 @@ import { statueCard } from '../ui/statueCard';
 import { Hero } from './hero';
 import { applyGameSpeed } from './speed';
 import { makeActorTextures } from './actorTextures';
-import { HALL, hallWidth, makeHallBackground, makeStatue, makeTorch, statueX } from './hallTextures';
+import { HALL, hallWidth, makeHallBackground, makeLightTextures, makeStatue, makeTorch, statueX } from './hallTextures';
+
+const BASE = import.meta.env.BASE_URL;
 import { hallPlaques } from '../ui/hallPlaques';
 
 const NEAR_X = 34; // насколько близко подойти к статуе
@@ -32,6 +34,11 @@ export class HallScene extends Phaser.Scene {
     super({ key: 'hall', active: true });
   }
 
+  /** Готовые пиксель-арты статуй (public/assets/statues/) */
+  preload() {
+    for (const s of statues) if (s.image) this.load.image(`statue-img-${s.id}`, `${BASE}assets/statues/${s.image}`);
+  }
+
   create() {
     void this.build();
   }
@@ -45,11 +52,15 @@ export class HallScene extends Phaser.Scene {
     this.add.image(0, 0, 'hall-bg').setOrigin(0).setDepth(-1000);
 
     this.anims.create({ key: 'torch', frames: [{ key: 'torch0' }, { key: 'torch1' }], frameRate: 6, repeat: -1 });
-    await Promise.all(statues.map((s) => makeStatue(this, `statue-${s.id}`, s.figure)));
+    makeLightTextures(this);
+    // статуи без готового арта (или если файл не загрузился) рисуются процедурно
+    const key = (id: string) => (this.textures.exists(`statue-img-${id}`) ? `statue-img-${id}` : `statue-${id}`);
+    await Promise.all(statues.filter((s) => key(s.id) === `statue-${s.id}`).map((s) => makeStatue(this, `statue-${s.id}`, s.figure)));
     statues.forEach((s, i) => {
       const x = statueX(i);
-      const img = this.add.image(x, HALL.nicheBottom, `statue-${s.id}`).setOrigin(0.5, 1).setDepth(-500);
-      if (!s.chapter) img.setTint(0x7a7a90);
+      const img = this.add.image(x, HALL.nicheBottom, key(s.id)).setOrigin(0.5, 1).setDepth(-500);
+      if (!s.chapter) img.setTint(0x55556a);
+      else this.lightStatue(x, img);
       // факелы между нишами
       const tx = x + HALL.step / 2;
       if (i < statues.length - 1) {
@@ -70,6 +81,28 @@ export class HallScene extends Phaser.Scene {
 
     this.scene.sleep();
     this.readyResolve();
+  }
+
+  /** Прожектор сверху, пятно на полу, пылинки в луче — играбельные статуи видно издалека */
+  private lightStatue(x: number, img: Phaser.GameObjects.Image) {
+    const cone = this.add.image(x, HALL.nicheTop - 4, 'spot-cone').setOrigin(0.5, 0).setBlendMode(Phaser.BlendModes.ADD).setDepth(-510);
+    cone.setDisplaySize(HALL.nicheW - 4, HALL.nicheBottom - HALL.nicheTop + 10);
+    const pool = this.add.image(x, HALL.nicheBottom - 2, 'spot-floor').setBlendMode(Phaser.BlendModes.ADD).setDepth(-499).setScale(0.95, 1);
+    const front = this.add.image(x, HALL.wallBottom + 22, 'spot-floor').setBlendMode(Phaser.BlendModes.ADD).setDepth(-900).setScale(1.3, 1.4).setAlpha(0.7);
+    // статуя чуть теплее и ярче
+    img.setTint(0xfff0dc);
+    this.tweens.add({ targets: [cone, pool, front], alpha: { from: 0.75, to: 0.95 }, duration: 1800 + Math.random() * 600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.add.particles(0, 0, 'mote', {
+      x: { min: x - 26, max: x + 26 },
+      y: { min: HALL.nicheTop + 10, max: HALL.nicheBottom - 10 },
+      lifespan: 4000,
+      speedY: { min: -3, max: 3 },
+      speedX: { min: -2, max: 2 },
+      alpha: { start: 0, end: 1, ease: (t: number) => Math.sin(t * Math.PI) },
+      frequency: 330,
+      maxAliveParticles: 12,
+      blendMode: Phaser.BlendModes.ADD,
+    }).setDepth(-440);
   }
 
   /** Войти в зал. Promise вернёт id главы или 'menu' */

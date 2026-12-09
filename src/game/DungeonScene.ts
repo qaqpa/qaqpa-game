@@ -104,7 +104,7 @@ export class DungeonScene extends Phaser.Scene {
 
     this.pShadow = this.add.image(0, 0, 'shadow');
     this.player = this.physics.add.sprite(60, GAME_H / 2, 'player0');
-    (this.player.body as Phaser.Physics.Arcade.Body).setSize(8, 6).setOffset(4, 10);
+    (this.player.body as Phaser.Physics.Arcade.Body).setSize(8, 6).setOffset(8, 17);
     this.player.setCollideWorldBounds(true);
     this.bow = this.add.image(0, 0, 'bow').setOrigin(0.2, 0.5);
     this.physics.world.setBounds(ARENA.x0, ARENA.y0 - 8, ARENA.x1 - ARENA.x0, ARENA.y1 - ARENA.y0 + 8);
@@ -399,7 +399,7 @@ export class DungeonScene extends Phaser.Scene {
     this.enemies.add(e);
     e.play(`${kind}-walk`);
     const body = e.body as Phaser.Physics.Arcade.Body;
-    body.setCircle(5, 3, 7);
+    body.setCircle(5, 7, 13);
     body.setBounce(0.2);
     if (immediate) e.setScale(1);
     return e;
@@ -566,7 +566,7 @@ export class DungeonScene extends Phaser.Scene {
 
   private updatePlayer(dt: number) {
     const p = this.player;
-    this.pShadow.setPosition(p.x, p.y + 8).setDepth(p.y - 1);
+    this.pShadow.setPosition(p.x, p.y + 11).setDepth(p.y - 1);
     if (this.dead || this.exiting) return;
 
     this.invuln = Math.max(0, this.invuln - dt);
@@ -623,7 +623,7 @@ export class DungeonScene extends Phaser.Scene {
   private updateEnemy(e: Enemy, dt: number, px: number, py: number) {
     if (!e.active) return;
     e.t += dt;
-    e.shadow.setPosition(e.x, e.y + 9).setDepth(e.y - 30);
+    e.shadow.setPosition(e.x, e.y + 11).setDepth(e.y - 30);
     e.setDepth(e.y);
     if (e.fleeing) {
       e.setVelocity(140, 0);

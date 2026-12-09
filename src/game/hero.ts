@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { PLAYER } from '../config';
 import { input } from '../input/InputManager';
+import { FEET_Y } from './sprites';
 
 export class Hero {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
@@ -14,7 +15,7 @@ export class Hero {
       scene.anims.create({ key: `${skin}-walk`, frames: [{ key: `${skin}1` }, { key: `${skin}2` }], frameRate: 8, repeat: -1 });
     this.shadow = scene.add.image(x, y + 8, 'shadow');
     this.sprite = scene.physics.add.sprite(x, y, `${skin}0`);
-    (this.sprite.body as Phaser.Physics.Arcade.Body).setSize(8, 6).setOffset(4, 10);
+    (this.sprite.body as Phaser.Physics.Arcade.Body).setSize(8, 6).setOffset(8, 17);
     this.sprite.setCollideWorldBounds(true);
   }
 
@@ -47,7 +48,7 @@ export class Hero {
 
   sync() {
     this.sprite.setDepth(this.sprite.y);
-    this.shadow.setPosition(this.sprite.x, this.sprite.y + 8).setDepth(this.sprite.y - 1);
+    this.shadow.setPosition(this.sprite.x, this.sprite.y + FEET_Y).setDepth(this.sprite.y - 1);
   }
 
   place(x: number, y: number) {
