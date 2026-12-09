@@ -23,8 +23,15 @@ void loadManifest();
 const LANG_TAG: Record<Lang, string> = { kk: 'kk', ru: 'ru', en: 'en' };
 const STYLE: Record<SpeakerId, { pitch: number; rate: number }> = {
   aksakal: { pitch: 0.7, rate: 0.88 },
+  narrator: { pitch: 0.9, rate: 0.95 },
   zhangir: { pitch: 0.8, rate: 0.95 },
-  hero: { pitch: 1.15, rate: 1.05 },
+  zhalantos: { pitch: 0.75, rate: 1 },
+  sarbaz: { pitch: 1.1, rate: 1.05 },
+  tole: { pitch: 0.65, rate: 0.85 },
+  sabalaq: { pitch: 1.25, rate: 1.05 },
+  kaldan: { pitch: 0.7, rate: 0.92 },
+  sharysh: { pitch: 0.55, rate: 0.95 },
+  abylai: { pitch: 0.8, rate: 0.92 },
 };
 
 function pickVoice(lang: Lang): SpeechSynthesisVoice | null {

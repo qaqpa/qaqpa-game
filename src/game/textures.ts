@@ -2,9 +2,9 @@
 import Phaser from 'phaser';
 import { GAME_H, GAME_W } from '../config';
 
-type Pal = Record<string, string>;
+export type Pal = Record<string, string>;
 
-function fromMap(scene: Phaser.Scene, key: string, rows: string[], pal: Pal) {
+export function fromMap(scene: Phaser.Scene, key: string, rows: string[], pal: Pal) {
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const w = rows[0].length, h = rows.length;
   const tex = scene.textures.createCanvas(key, w, h)!;
@@ -20,7 +20,7 @@ function fromMap(scene: Phaser.Scene, key: string, rows: string[], pal: Pal) {
   tex.refresh();
 }
 
-function canvasTex(scene: Phaser.Scene, key: string, w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) {
+export function canvasTex(scene: Phaser.Scene, key: string, w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) {
   if (scene.textures.exists(key)) scene.textures.remove(key);
   const tex = scene.textures.createCanvas(key, w, h)!;
   draw(tex.getContext());
@@ -61,31 +61,6 @@ const PLAYER_PAL: Pal = {
   e: '#1a1020', b: '#2f6fb3', B: '#1f4a80', r: '#c0392b', p: '#3a2b3f', o: '#5b3a29',
 };
 
-// ───── Искажение-тень (16×16), 2 кадра ─────
-const WISP_BODY = [
-  '................',
-  '.....kkkkkk.....',
-  '....kDDDDDDk....',
-  '...kDvvDDDDDk...',
-  '..kDvDDDDDDDDk..',
-  '..kDDyyDDyyDDk..',
-  '..kDDyyDDyyDDk..',
-  '..kdDDDDDDDDdk..',
-  '..kddDDDDDDddk..',
-  '..kdddDDDDdddk..',
-  '..kddddddddddk..',
-  '..kddddddddddk..',
-];
-const WISP_TAIL = [
-  ['..kdddkddkdddk..', '..kddk.kk.kddk..', '...kk......kk...', '................'],
-  ['..kddddkkddddk..', '...kddk..kddk...', '....kk....kk....', '................'],
-];
-const CROWN = ['...k...kk...k...', '..kgk.kggk.kgk..', '..kggkggggkggk..'];
-
-const WISP_PAL: Pal = { k: '#0d0614', d: '#2b1840', D: '#46256b', v: '#8a4fc8', y: '#ff5fe0' };
-const ARCHER_PAL: Pal = { k: '#14040a', d: '#4a1020', D: '#7a1a30', v: '#d04a5a', y: '#ffb030' };
-const BOSS_PAL: Pal = { k: '#0a0410', d: '#2a0c30', D: '#4a1450', v: '#a040c0', y: '#ff3040', g: '#f2c14e' };
-
 const BOW = [
   '.kk....', '.wkk...', '.w.kk..', '.w..ko.', '.w...ko', '.w...ko', '.w...ko',
   '.w...ko', '.w...ko', '.w..ko.', '.w.kk..', '.wkk...', '.kk....',
@@ -94,11 +69,6 @@ const HEART = ['.kk.kk.', 'krrkrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...']
 
 export function makeTextures(scene: Phaser.Scene) {
   PLAYER_LEGS.forEach((legs, i) => fromMap(scene, `player${i}`, [...PLAYER_TOP, ...legs], PLAYER_PAL));
-  WISP_TAIL.forEach((tail, i) => {
-    fromMap(scene, `wisp${i}`, [...WISP_BODY, ...tail], WISP_PAL);
-    fromMap(scene, `archer${i}`, [...WISP_BODY, ...tail], ARCHER_PAL);
-    fromMap(scene, `boss${i}`, [...CROWN, ...WISP_BODY, ...tail], BOSS_PAL);
-  });
   fromMap(scene, 'bow', BOW, { k: '#2a1408', o: '#8b5a2b', w: '#e8e0d0' });
   fromMap(scene, 'heart', HEART, { k: '#2a0810', r: '#ff4a5a' });
 
@@ -107,14 +77,6 @@ export function makeTextures(scene: Phaser.Scene) {
     c.fillStyle = '#c99a5a'; c.fillRect(0, 1, 8, 1);
     c.fillStyle = '#dfe6ee'; c.fillRect(8, 0, 1, 3); c.fillRect(9, 1, 1, 1);
   });
-  const orb = (key: string, size: number, inner: string, outer: string) =>
-    canvasTex(scene, key, size, size, (c) => {
-      const g = c.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, inner); g.addColorStop(1, outer);
-      c.fillStyle = g; c.beginPath(); c.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); c.fill();
-    });
-  orb('orb', 8, '#ff6ae6', 'rgba(140,30,160,0)');
-  orb('orbBoss', 10, '#ff4a4a', 'rgba(160,20,40,0)');
   canvasTex(scene, 'soft', 32, 32, (c) => {
     const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -125,8 +87,9 @@ export function makeTextures(scene: Phaser.Scene) {
     c.fillStyle = 'rgba(10,4,16,0.45)'; c.beginPath(); c.ellipse(7, 2.5, 7, 2.5, 0, 0, Math.PI * 2); c.fill();
   });
   canvasTex(scene, 'spawn', 20, 8, (c) => {
-    c.strokeStyle = '#c050ff'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(10, 4, 9, 3.2, 0, 0, Math.PI * 2); c.stroke();
-    c.fillStyle = 'rgba(80,10,120,0.6)'; c.fill();
+    // облачко пыли там, где появляется воин
+    c.strokeStyle = '#c8b090'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(10, 4, 9, 3.2, 0, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = 'rgba(160,130,90,0.45)'; c.fill();
   });
   makeTree(scene);
   makeRock(scene);

@@ -1,0 +1,46 @@
+{
+  "statues": [
+    {
+      "id": "kerey_zhanibek",
+      "figure": "pair",
+      "name": { "kk": "Керей мен Жәнібек", "ru": "Керей и Жанибек", "en": "Kerey and Zhanibek" },
+      "era": { "kk": "Қазақ хандығының құрылуы", "ru": "Образование Казахского ханства", "en": "Founding of the Kazakh Khanate" },
+      "chapter": null
+    },
+    {
+      "id": "zhangir",
+      "figure": "helmet",
+      "name": { "kk": "Жәңгір хан", "ru": "Жангир хан", "en": "Zhangir Khan" },
+      "era": { "kk": "1643 · Орбұлақ шайқасы", "ru": "1643 · Орбулакская битва", "en": "1643 · Battle of Orbulak" },
+      "chapter": "orbulak"
+    },
+    {
+      "id": "tauke",
+      "figure": "scroll",
+      "name": { "kk": "Тәуке хан", "ru": "Тауке хан", "en": "Tauke Khan" },
+      "era": { "kk": "«Жеті жарғы»", "ru": "«Жеті жарғы»", "en": "\"Zheti Zhargy\"" },
+      "chapter": null
+    },
+    {
+      "id": "abylai",
+      "figure": "khan",
+      "name": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "era": { "kk": "1711–1781 · Сабалақтан ханға дейін", "ru": "1711–1781 · От Сабалақа до хана", "en": "1711–1781 · From Sabalak to Khan" },
+      "chapter": "abylai"
+    },
+    {
+      "id": "kenesary",
+      "figure": "saber",
+      "name": { "kk": "Кенесары хан", "ru": "Кенесары хан", "en": "Kenesary Khan" },
+      "era": { "kk": "Ұлт-азаттық көтеріліс", "ru": "Национально-освободительное восстание", "en": "National liberation uprising" },
+      "chapter": null
+    },
+    {
+      "id": "bokeikhan",
+      "figure": "coat",
+      "name": { "kk": "Әлихан Бөкейхан", "ru": "Алихан Букейхан", "en": "Alikhan Bokeikhan" },
+      "era": { "kk": "Алаш Орда", "ru": "Алаш Орда", "en": "Alash Orda" },
+      "chapter": null
+    }
+  ]
+}

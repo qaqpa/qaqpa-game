@@ -1,0 +1,321 @@
+{
+  "id": "abylai",
+  "title": { "kk": "Абылай: Сабалақтан ханға дейін", "ru": "Абылай: от Сабалақа до хана", "en": "Abylai: from Sabalak to Khan" },
+  "year": "XVIII",
+  "_history": [
+    "TODO(history): сверить с учебником, что юный Әбілмансұр пас у Төле би именно верблюдов (в народных версиях встречаются и другие варианты).",
+    "TODO(history): сверить, что Әбілмансұр рано осиротел (реплика aby_intro_01).",
+    "TODO(history): сцена с Қалдан Сереном, представляющим Шарыша, — художественная. Год поединка в игре намеренно не называется.",
+    "Реплики персонажей — художественный текст, не подлинные цитаты."
+  ],
+  "speakers": {
+    "narrator": { "kk": "", "ru": "", "en": "" },
+    "aksakal": { "kk": "Шежіреші ақсақал", "ru": "Шежіреші-ақсақал", "en": "Elder Chronicler" },
+    "tole": { "kk": "Төле би", "ru": "Төле би", "en": "Tole Bi" },
+    "sabalaq": { "kk": "Сабалақ", "ru": "Сабалақ", "en": "Sabalak" },
+    "kaldan": { "kk": "Қалдан Серен", "ru": "Галдан-Церен", "en": "Galdan Tseren" },
+    "sharysh": { "kk": "Шарыш", "ru": "Шарыш", "en": "Sharysh" },
+    "abylai": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" }
+  },
+  "scenes": {
+    "intro": [
+      { "type": "bg", "bg": "pasture" },
+      {
+        "type": "narration", "id": "aby_intro_01",
+        "text": {
+          "kk": "XVIII ғасырдың басы, жоңғар шапқыншылығы жылдары. Жастай жетім қалған Әбілмансұр есімді бала атақты Төле бидің ауылына келеді.",
+          "ru": "Начало XVIII века, годы джунгарских набегов. Рано осиротевший мальчик по имени Әбілмансұр приходит в аул знаменитого Төле би.",
+          "en": "The early 18th century, the years of Dzungar raids. An orphaned boy named Abilmansur comes to the aul of the famous Tole Bi."
+        }
+      },
+      {
+        "type": "line", "id": "aby_intro_02", "speaker": "tole",
+        "text": {
+          "kk": "Шашың ұйпа-тұйпа, киімің жыртық... Бүгіннен бастап атың Сабалақ болсын.",
+          "ru": "Волосы взлохмачены, одежда в лохмотьях... С сегодняшнего дня будешь зваться Сабалақ.",
+          "en": "Your hair is tangled, your clothes are in rags... From today you shall be called Sabalak."
+        }
+      },
+      {
+        "type": "line", "id": "aby_intro_03", "speaker": "sabalaq",
+        "text": {
+          "kk": "Сабалақ болсам да, адал қызмет етемін, би ата.",
+          "ru": "Пусть Сабалақ, би-ата. Служить буду честно.",
+          "en": "Sabalak it is, Bi-ata. I will serve you honestly."
+        }
+      },
+      {
+        "type": "line", "id": "aby_intro_04", "speaker": "tole",
+        "text": {
+          "kk": "Онда түйелерімді бақ. Кешке дейін бәрін қораға жинап әкел.",
+          "ru": "Тогда паси моих верблюдов. До вечера собери их всех в загон.",
+          "en": "Then herd my camels. Gather them all into the pen before evening."
+        }
+      },
+      {
+        "type": "line", "id": "aby_intro_05", "speaker": "tole",
+        "text": {
+          "kk": "Түйеге жақындасаң, ол сенен ығысады. Артынан келіп, қораға қарай айда.",
+          "ru": "Подойдёшь к верблюду — он отойдёт от тебя. Заходи сзади и гони его к загону.",
+          "en": "Come close to a camel and it will step away from you. Come from behind and drive it toward the pen."
+        }
+      }
+    ],
+    "herdDone": [
+      { "type": "bg", "bg": "pasture" },
+      {
+        "type": "line", "id": "aby_herd_01", "speaker": "tole",
+        "text": {
+          "kk": "Бірде-бір түйе жоғалмапты. Жарайсың, Сабалақ! Сенен үлкен азамат шығады.",
+          "ru": "Ни один верблюд не потерялся. Молодец, Сабалақ! Из тебя выйдет большой человек.",
+          "en": "Not a single camel lost. Well done, Sabalak! You will grow into a great man."
+        }
+      }
+    ],
+    "challenge": [
+      { "type": "bg", "bg": "duel" },
+      {
+        "type": "narration", "id": "aby_ch_01",
+        "text": {
+          "kk": "Бірнеше жылдан кейін. Қазақ жасағы мен жоңғар әскері бетпе-бет келді. Ұрыс алдында жекпе-жек өтуі керек.",
+          "ru": "Несколько лет спустя. Казахское войско и джунгарская армия встали друг против друга. Перед битвой должен пройти поединок.",
+          "en": "Several years later. The Kazakh host and the Dzungar army stand face to face. Before the battle there must be a single combat."
+        }
+      },
+      {
+        "type": "line", "id": "aby_ch_02", "speaker": "kaldan",
+        "text": {
+          "kk": "Бұл — менің ең мықты батырым, Шарыш. Жекпе-жекте оны әлі ешкім жеңген емес!",
+          "ru": "Это мой лучший воин — Шарыш. В поединке его ещё никто не побеждал!",
+          "en": "This is my finest warrior, Sharysh. No one has ever defeated him in single combat!"
+        }
+      },
+      {
+        "type": "line", "id": "aby_ch_03", "speaker": "sharysh",
+        "text": {
+          "kk": "Кім менімен күш сынасады?",
+          "ru": "Кто померится со мной силой?",
+          "en": "Who will test their strength against me?"
+        }
+      },
+      {
+        "type": "choice", "id": "aby_ch_04", "speaker": "kaldan",
+        "prompt": {
+          "kk": "Ал, кім біздің сынымызды қабыл алады?",
+          "ru": "А ну, кто же готов принять наш вызов?",
+          "en": "Well then, who is ready to accept our challenge?"
+        },
+        "accept": { "kk": "⚔ Сынды қабыл алу", "ru": "⚔ Принять вызов", "en": "⚔ Accept the challenge" },
+        "decline": { "kk": "Бас тарту", "ru": "Отказаться", "en": "Decline" }
+      }
+    ],
+    "accept": [
+      { "type": "bg", "bg": "duel" },
+      {
+        "type": "line", "id": "aby_acc_01", "speaker": "sabalaq",
+        "text": { "kk": "Мен шығамын!", "ru": "Я выйду!", "en": "I will face him!" }
+      },
+      { "type": "fx", "fx": "speedlines" },
+      {
+        "type": "narration", "id": "aby_acc_02",
+        "text": {
+          "kk": "Жас Әбілмансұр атасы Абылайдың есімін ұран етіп, алға шықты.",
+          "ru": "Юный Әбілмансұр вышел вперёд, сделав боевым кличем имя своего деда — Абылая.",
+          "en": "Young Abilmansur stepped forward, taking the name of his grandfather, Abylai, as his battle cry."
+        }
+      },
+      { "type": "fx", "fx": "flash" },
+      {
+        "type": "line", "id": "aby_acc_03", "speaker": "sabalaq",
+        "text": { "kk": "АБЫЛАЙ!", "ru": "АБЫЛАЙ!", "en": "ABYLAI!" }
+      }
+    ],
+    "after": [
+      { "type": "bg", "bg": "duel" },
+      {
+        "type": "narration", "id": "aby_after_01",
+        "text": {
+          "kk": "Шарыш жеңілді. Сол күннен бастап халық жас батырды Абылай деп атады.",
+          "ru": "Шарыш был повержен. С того дня народ стал звать юного батыра Абылаем.",
+          "en": "Sharysh was defeated. From that day on, the people called the young warrior Abylai."
+        }
+      },
+      {
+        "type": "narration", "id": "aby_after_02",
+        "text": {
+          "kk": "Кейін Абылай қазақ жасақтарын жоңғарларға қарсы бастады, ал 1771 жылы хан болып жарияланды.",
+          "ru": "Позже Абылай водил казахские отряды против джунгар, а в 1771 году был провозглашён ханом.",
+          "en": "Later Abylai led Kazakh forces against the Dzungars, and in 1771 he was proclaimed khan."
+        }
+      },
+      {
+        "type": "line", "id": "aby_after_03", "speaker": "aksakal",
+        "text": {
+          "kk": "Балам, Абылай туралы не білгеніңді тексерейік. Мұндай сұрақтар ҰБТ-да кездеседі.",
+          "ru": "Балам, проверим, что ты узнал об Абылае. Такие вопросы встречаются на ЕНТ.",
+          "en": "My child, let's check what you've learned about Abylai. Questions like these appear on the UNT."
+        }
+      },
+      { "type": "question", "q": "aby_q_name" },
+      { "type": "question", "q": "aby_q_sabalaq" },
+      { "type": "question", "q": "aby_q_shout" },
+      { "type": "question", "q": "aby_q_opponent" },
+      { "type": "question", "q": "aby_q_years" },
+      { "type": "question", "q": "aby_q_khan" },
+      {
+        "type": "line", "id": "aby_after_04", "speaker": "abylai",
+        "text": {
+          "kk": "Сабалақ та, батыр да, хан да — бәрі бір жолдың бөлігі. Тарихыңды біл, балам.",
+          "ru": "Сабалақ, батыр, хан — всё это части одного пути. Знай свою историю, балам.",
+          "en": "Sabalak, warrior, khan — all parts of one path. Know your history, my child."
+        }
+      }
+    ]
+  },
+  "questions": {
+    "aby_q_name": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "prompt": {
+        "kk": "Абылай ханның азан шақырып қойған шын есімі қандай?",
+        "ru": "Какое настоящее имя было у Абылай хана?",
+        "en": "What was Abylai Khan's real given name?"
+      },
+      "options": [
+        { "kk": "Әбілмансұр", "ru": "Әбілмансұр", "en": "Abilmansur" },
+        { "kk": "Әбілқайыр", "ru": "Әбілқайыр", "en": "Abulkhair" },
+        { "kk": "Уәли", "ru": "Уали", "en": "Uali" },
+        { "kk": "Кенесары", "ru": "Кенесары", "en": "Kenesary" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Абылайдың шын есімі — Әбілмансұр", "ru": "Настоящее имя Абылая — Әбілмансұр", "en": "Abylai's real name was Abilmansur" },
+      "explanation": {
+        "kk": "Абылай ханның шын есімі — Әбілмансұр. Әбілқайыр — Кіші жүз ханы, Уәли — Абылайдың ұлы, Кенесары — Абылайдың немересі.",
+        "ru": "Настоящее имя Абылай хана — Әбілмансұр. Абулхаир — хан Младшего жуза, Уали — сын Абылая, Кенесары — внук Абылая.",
+        "en": "Abylai Khan's real name was Abilmansur. Abulkhair was khan of the Junior Zhuz, Uali was Abylai's son, Kenesary was his grandson."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "aby_q_sabalaq": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "prompt": {
+        "kk": "Жас Әбілмансұрға «Сабалақ» деген атты кім берді?",
+        "ru": "Кто дал юному Әбілмансұру прозвище «Сабалақ»?",
+        "en": "Who gave young Abilmansur the nickname \"Sabalak\"?"
+      },
+      "options": [
+        { "kk": "Төле би", "ru": "Төле би", "en": "Tole Bi" },
+        { "kk": "Қазыбек би", "ru": "Казыбек би", "en": "Kazybek Bi" },
+        { "kk": "Әйтеке би", "ru": "Айтеке би", "en": "Aiteke Bi" },
+        { "kk": "Бұқар жырау", "ru": "Бухар жырау", "en": "Bukhar Zhyrau" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "«Сабалақ» атын Төле би берген", "ru": "Прозвище «Сабалақ» дал Төле би", "en": "Tole Bi gave him the name \"Sabalak\"" },
+      "explanation": {
+        "kk": "Әбілмансұр жас кезінде Төле бидің қолында қызмет етіп, одан «Сабалақ» деген ат алған. Қазыбек би мен Әйтеке би — Төле бимен бірге «Жеті жарғыны» жасауға қатысқан билер.",
+        "ru": "В юности Әбілмансұр служил у Төле би и получил от него прозвище «Сабалақ». Казыбек би и Айтеке би — бии, которые вместе с Төле би участвовали в создании «Жеті жарғы».",
+        "en": "As a youth Abilmansur served Tole Bi and received the nickname \"Sabalak\" from him. Kazybek Bi and Aiteke Bi were judges who, together with Tole Bi, took part in creating \"Zheti Zhargy\"."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "aby_q_shout": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "prompt": {
+        "kk": "Шарышпен жекпе-жекте Әбілмансұр кімнің есімін ұран етті?",
+        "ru": "Чьё имя Әбілмансұр сделал боевым кличем в поединке с Шарышем?",
+        "en": "Whose name did Abilmansur use as his battle cry in the duel with Sharysh?"
+      },
+      "options": [
+        { "kk": "Атасы Абылайдың", "ru": "Своего деда Абылая", "en": "His grandfather Abylai's" },
+        { "kk": "Төле бидің", "ru": "Төле би", "en": "Tole Bi's" },
+        { "kk": "Жәңгір ханның", "ru": "Жангир хана", "en": "Zhangir Khan's" },
+        { "kk": "Әбілқайыр ханның", "ru": "Абулхаир хана", "en": "Abulkhair Khan's" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Ұраны — атасы Абылайдың есімі", "ru": "Боевой клич — имя деда, Абылая", "en": "Battle cry — the name of his grandfather, Abylai" },
+      "explanation": {
+        "kk": "Әбілмансұр жекпе-жекке атасы Абылайдың есімін ұран етіп шықты. Содан бері оны Абылай деп атады.",
+        "ru": "Әбілмансұр вышел на поединок с кличем — именем своего деда Абылая. С тех пор его и стали звать Абылаем.",
+        "en": "Abilmansur went into the duel crying out the name of his grandfather, Abylai. From then on he was called Abylai."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "aby_q_opponent": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Қазақ-жоңғар соғыстары", "ru": "Казахско-джунгарские войны", "en": "Kazakh–Dzungar wars" },
+      "prompt": {
+        "kk": "Жас Абылай жекпе-жекте қай жоңғар батырын жеңді?",
+        "ru": "Какого джунгарского батыра победил в поединке юный Абылай?",
+        "en": "Which Dzungar warrior did young Abylai defeat in single combat?"
+      },
+      "options": [
+        { "kk": "Шарыш", "ru": "Шарыш", "en": "Sharysh" },
+        { "kk": "Батыр қонтайшы", "ru": "Батур-хунтайджи", "en": "Batur Khong Tayiji" },
+        { "kk": "Қалдан Серен", "ru": "Галдан-Церен", "en": "Galdan Tseren" },
+        { "kk": "Әмірсана", "ru": "Амурсана", "en": "Amursana" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Абылай жекпе-жекте Шарышты жеңді", "ru": "Абылай победил в поединке Шарыша", "en": "Abylai defeated Sharysh in single combat" },
+      "explanation": {
+        "kk": "Абылай жекпе-жекте жоңғар батыры Шарышты жеңді. Батыр қонтайшы — Орбұлақ шайқасы (1643) кезіндегі жоңғар билеушісі, Қалдан Серен — сол кездегі Жоңғар хандығының билеушісі.",
+        "ru": "Абылай победил в поединке джунгарского батыра Шарыша. Батур-хунтайджи — правитель джунгар во время Орбулакской битвы (1643), Галдан-Церен — правитель Джунгарского ханства в те годы.",
+        "en": "Abylai defeated the Dzungar warrior Sharysh. Batur Khong Tayiji ruled the Dzungars at the time of the Battle of Orbulak (1643); Galdan Tseren was ruler of the Dzungar Khanate in those years."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "aby_q_years": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "prompt": {
+        "kk": "Абылай хан қай жылдары өмір сүрді?",
+        "ru": "В какие годы жил Абылай хан?",
+        "en": "In which years did Abylai Khan live?"
+      },
+      "options": [
+        { "kk": "1711–1781", "ru": "1711–1781", "en": "1711–1781" },
+        { "kk": "1693–1748", "ru": "1693–1748", "en": "1693–1748" },
+        { "kk": "1802–1847", "ru": "1802–1847", "en": "1802–1847" },
+        { "kk": "1866–1937", "ru": "1866–1937", "en": "1866–1937" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Абылай хан: 1711–1781", "ru": "Абылай хан: 1711–1781", "en": "Abylai Khan: 1711–1781" },
+      "explanation": {
+        "kk": "Абылай хан 1711–1781 жылдары өмір сүрді. 1693–1748 — Әбілқайыр хан, 1802–1847 — Кенесары, 1866–1937 — Әлихан Бөкейхан.",
+        "ru": "Абылай хан жил в 1711–1781 годах. 1693–1748 — Абулхаир хан, 1802–1847 — Кенесары, 1866–1937 — Алихан Букейхан.",
+        "en": "Abylai Khan lived 1711–1781. 1693–1748 is Abulkhair Khan, 1802–1847 is Kenesary, 1866–1937 is Alikhan Bokeikhan."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "aby_q_khan": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Абылай хан", "ru": "Абылай хан", "en": "Abylai Khan" },
+      "prompt": {
+        "kk": "Абылай қай жылы хан болып жарияланды?",
+        "ru": "В каком году Абылай был провозглашён ханом?",
+        "en": "In what year was Abylai proclaimed khan?"
+      },
+      "options": [
+        { "kk": "1771 жыл", "ru": "1771 год", "en": "1771" },
+        { "kk": "1731 жыл", "ru": "1731 год", "en": "1731" },
+        { "kk": "1723 жыл", "ru": "1723 год", "en": "1723" },
+        { "kk": "1729 жыл", "ru": "1729 год", "en": "1729" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "1771 жылы Абылай хан болып жарияланды", "ru": "В 1771 году Абылай провозглашён ханом", "en": "In 1771 Abylai was proclaimed khan" },
+      "explanation": {
+        "kk": "Абылай 1771 жылы Түркістанда хан болып жарияланды. 1723 — «Ақтабан шұбырынды», 1729 — Аңырақай шайқасы, 1731 — Кіші жүздің Ресей құрамына кіруі (Әбілқайыр хан).",
+        "ru": "Абылай был провозглашён ханом в 1771 году в Туркестане. 1723 — «Ақтабан шұбырынды», 1729 — Аныракайская битва, 1731 — принятие Младшим жузом российского подданства (Абулхаир хан).",
+        "en": "Abylai was proclaimed khan in 1771 in Turkestan. 1723 is \"Aktaban Shubyryndy\", 1729 is the Battle of Anyrakay, 1731 is the Junior Zhuz accepting Russian suzerainty (Abulkhair Khan)."
+      },
+      "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+      "verified": false
+    }
+  }
+}

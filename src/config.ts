@@ -17,10 +17,44 @@ export const PLAYER = {
   autoAimRange: 230,
 };
 
+/** Воины эпохи (джунгарское войско) в главе «Орбұлақ» */
 export const ENEMIES = {
-  wisp: { hp: 3, speed: 46, damage: 1 },
-  archer: { hp: 3, speed: 38, keepDistance: 110, fireEvery: 2.1, bulletSpeed: 95 },
-  boss: { hp: 90, speed: 26, burstEvery: 2.6, bulletSpeed: 85 },
+  spearman: { hp: 3, speed: 44, damage: 1 },
+  archer: { hp: 3, speed: 38, keepDistance: 110, fireEvery: 2.1, bulletSpeed: 105 },
+};
+
+/** Оборона ущелья: держаться, пока не придёт Жалаңтөс батыр */
+export const DEFENSE = {
+  durationSec: 60,
+  spawnEveryStart: 2.4, // c между врагами в начале
+  spawnEveryEnd: 1.1, // c между врагами в конце
+  archerShare: 0.3, // доля лучников
+  maxAlive: 9,
+};
+
+/** Мини-квест «Пастух» */
+export const HERD = {
+  camels: 5,
+  wanderSpeed: 10,
+  fleeRadius: 64,
+  fleeSpeed: 70,
+  penPull: 0.55, // насколько верблюды тянутся к загону, когда их гонят
+};
+
+/** Поединок с Шарышем */
+export const DUEL = {
+  playerHp: 5,
+  attackCooldown: 0.45,
+  attackRange: 40,
+  autoAttackEvery: 1.0, // c — авто-удар в режиме камеры, когда Шарыш рядом
+  lungeDist: 16,
+  sharyshHp: 12,
+  approachSpeed: 36,
+  chargeSpeed: 210,
+  windupTime: 0.75, // c — предупреждение перед рывком (видно «!»)
+  chargeTime: 0.42,
+  recoverTime: 1.0, // c — после рывка Шарыш открыт (двойной урон)
+  sweepRadius: 30,
 };
 
 /** «Рух»: бонусы за ответы с первой попытки */

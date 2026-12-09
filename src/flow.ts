@@ -1,66 +1,74 @@
-// Сценарий главы: меню → (калибровка) → интро → 3 зала → совет с Жангир ханом → босс → финал → результаты.
+// Маршрутизатор игры: меню → (калибровка) → Зал славы → глава выбранной статуи → результаты → Зал славы.
+// Сценарии самих глав лежат в src/flows/.
 import type { DungeonScene } from './game/DungeonScene';
-import { ROOMS } from './game/DungeonScene';
+import type { HallScene } from './game/HallScene';
+import type { HerdScene } from './game/HerdScene';
+import type { DuelScene } from './game/DuelScene';
 import { Cutscene } from './cutscene/Cutscene';
-import { titleCard } from './cutscene/titleCard';
-import { orbulak } from './content';
-import { L, t } from './i18n';
+import { chapters } from './content';
 import { setMusic } from './audio/music';
 import { usesCamera } from './save/state';
 import { tracker } from './face/FaceTracker';
 import { setPointerUI } from './ui/dwell';
 import { hideScreens, showCalibration, showMenu, showResults } from './ui/screens';
+import { showScene } from './game/stage';
+import { playOrbulak } from './flows/orbulak';
+import { playAbylai } from './flows/abylai';
+import type { ChapterResult, FlowCtx } from './flows/types';
 
-let dungeon: DungeonScene;
-let cutscene: Cutscene;
-let overlay: HTMLElement;
-let running = false;
+export interface Scenes {
+  dungeon: DungeonScene;
+  hall: HallScene;
+  herd: HerdScene;
+  duel: DuelScene;
+}
 
-export function initFlow(scene: DungeonScene, ui: HTMLElement) {
-  dungeon = scene;
-  overlay = ui;
-  cutscene = new Cutscene(ui);
+const PLAY: Record<string, (ctx: FlowCtx) => Promise<ChapterResult>> = {
+  orbulak: playOrbulak,
+  abylai: playAbylai,
+};
+
+let scenes: Scenes;
+let ctx: FlowCtx;
+let busy = false;
+
+export function initFlow(s: Scenes, ui: HTMLElement) {
+  scenes = s;
+  ctx = { dungeon: s.dungeon, herd: s.herd, duel: s.duel, cutscene: new Cutscene(ui), overlay: ui };
   toMenu();
 }
 
 function toMenu() {
-  running = false;
-  dungeon.showAttract();
-  showMenu({ play: () => void playChapter() });
+  busy = false;
+  showScene('dungeon');
+  scenes.dungeon.showAttract();
+  showMenu({ play: () => void toHall() });
 }
 
-async function playChapter() {
-  if (running) return;
-  running = true;
-
+async function toHall() {
+  if (busy) return;
+  busy = true;
   if (usesCamera() && tracker.state !== 'ready') await showCalibration();
   hideScreens();
-
   setMusic('calm');
-  await cutscene.play(orbulak, 'intro');
-  await titleCard(overlay, { kicker: 'I · 1643', title: L(orbulak.title), sub: t('title_sub') });
+  setPointerUI(false); // в зале голова управляет ходьбой
+  showScene('hall');
+  const choice = await scenes.hall.enter();
+  busy = false;
+  if (choice === 'menu' || !PLAY[choice]) return toMenu();
+  await playChapter(choice);
+}
 
-  setMusic('battle');
-  setPointerUI(false);
-  for (let i = 0; i < ROOMS.length; i++) await dungeon.runRoom(i);
-
-  setMusic('calm');
-  const stats = await cutscene.play(orbulak, 'council');
-
-  await titleCard(overlay, { kicker: '⚔', title: t('boss_name'), sub: `${t('rukh')} ×${stats.firstTry}`, boss: true });
-  setMusic('boss');
-  setPointerUI(false);
-  await dungeon.runBoss(stats.firstTry);
-
-  setMusic('calm');
-  await cutscene.play(orbulak, 'outro');
-
-  dungeon.showAttract();
-  showResults(stats, {
-    again: () => {
-      running = false;
-      void playChapter();
-    },
-    menu: toMenu,
+async function playChapter(id: string) {
+  if (busy) return;
+  busy = true;
+  hideScreens();
+  const result = await PLAY[id](ctx);
+  showScene('dungeon');
+  scenes.dungeon.showAttract();
+  busy = false;
+  showResults(chapters[id], result, {
+    again: () => void playChapter(id),
+    hall: () => void toHall(),
   });
 }

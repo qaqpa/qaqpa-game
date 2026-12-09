@@ -1,21 +1,22 @@
-// Боевая часть: залы-рогалик, волны Искажений, қақпа между залами, босс.
+// Боевая часть главы «Орбұлақ»: залы с авангардом джунгарского войска, қақпа между залами,
+// оборона ущелья с таймером до прихода Жалаңтөс батыра.
 import Phaser from 'phaser';
-import { ENEMIES, GAME_H, GAME_W, PLAYER, RUKH } from '../config';
+import { DEFENSE, ENEMIES, GAME_H, GAME_W, PLAYER, RUKH } from '../config';
 import { input } from '../input/InputManager';
 import { settings } from '../save/state';
 import { sfx } from '../audio/sfx';
 import { hud } from '../ui/hud';
 import { t } from '../i18n';
 import { makeFloor, makeTextures, rng } from './textures';
+import { makeActorTextures } from './actorTextures';
 
-type Kind = 'wisp' | 'archer' | 'boss';
-interface Wave { wisp?: number; archer?: number }
+type Kind = 'spearman' | 'archer';
+interface Wave { spearman?: number; archer?: number }
 interface RoomDef { seed: number; waves: Wave[] }
 
 export const ROOMS: RoomDef[] = [
-  { seed: 11, waves: [{ wisp: 3 }, { wisp: 4 }] },
-  { seed: 23, waves: [{ wisp: 3, archer: 1 }, { wisp: 2, archer: 2 }] },
-  { seed: 37, waves: [{ wisp: 4, archer: 1 }, { wisp: 3, archer: 2 }, { wisp: 4, archer: 2 }] },
+  { seed: 11, waves: [{ spearman: 3 }, { spearman: 3, archer: 1 }] },
+  { seed: 23, waves: [{ spearman: 3, archer: 1 }, { spearman: 3, archer: 2 }] },
 ];
 
 /** Приведение типов в колбэках Arcade-физики (там объединение тел/тайлов) */
@@ -23,39 +24,25 @@ const as = <T>(o: unknown) => o as T;
 
 const ARENA = { x0: 14, y0: 40, x1: GAME_W - 14, y1: GAME_H - 14 };
 
+/** Воин эпохи: копейщик идёт на игрока, лучник держит дистанцию и стреляет */
 class Enemy extends Phaser.Physics.Arcade.Sprite {
   hp: number;
   maxHp: number;
   knockT = 0;
   fireT: number;
   t = Math.random() * 10;
+  fleeing = false;
   shadow: Phaser.GameObjects.Image;
-  glow: Phaser.GameObjects.Image;
-  // босс
-  burstT = 2;
-  spiralT = 0;
-  spiralA = 0;
-  summonT = 6;
-  aimT = 3;
-  phase = 1;
 
-  constructor(scene: Phaser.Scene, x: number, y: number, public kind: Kind, hpMul = 1) {
+  constructor(scene: Phaser.Scene, x: number, y: number, public kind: Kind) {
     super(scene, x, y, `${kind}0`);
-    const base = kind === 'boss' ? ENEMIES.boss.hp : ENEMIES[kind].hp;
-    this.hp = this.maxHp = Math.round(base * hpMul);
+    this.hp = this.maxHp = ENEMIES[kind].hp;
     this.fireT = 1 + Math.random() * 1.5;
-    this.shadow = scene.add.image(x, y, 'shadow').setScale(kind === 'boss' ? 3.4 : 1);
-    this.glow = scene.add
-      .image(x, y, 'soft')
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setTint(kind === 'archer' ? 0xff7a30 : kind === 'boss' ? 0xff2050 : 0xb040ff)
-      .setAlpha(0.35)
-      .setScale(kind === 'boss' ? 3.2 : 1);
+    this.shadow = scene.add.image(x, y, 'shadow');
   }
 
   cleanup() {
     this.shadow.destroy();
-    this.glow.destroy();
     this.destroy();
   }
 }
@@ -75,7 +62,9 @@ export class DungeonScene extends Phaser.Scene {
   private dust!: Phaser.GameObjects.Particles.ParticleEmitter;
   private gate!: { frame: Phaser.GameObjects.Image; portal: Phaser.GameObjects.Image; barrier: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; zone: Phaser.GameObjects.Zone; open: boolean };
 
-  private mode: 'attract' | 'room' | 'boss' | 'idle' = 'idle';
+  private mode: 'attract' | 'room' | 'defense' | 'idle' = 'idle';
+  private defenseT = 0;
+  private spawnT = 0;
   private hp: number = PLAYER.maxHp;
   private maxHp: number = PLAYER.maxHp;
   private invuln = 0;
@@ -101,9 +90,10 @@ export class DungeonScene extends Phaser.Scene {
 
   create() {
     makeTextures(this);
+    makeActorTextures(this);
     this.anims.create({ key: 'walk', frames: [{ key: 'player1' }, { key: 'player2' }], frameRate: 8, repeat: -1 });
-    (['wisp', 'archer', 'boss'] as Kind[]).forEach((k) =>
-      this.anims.create({ key: `${k}-float`, frames: [{ key: `${k}0` }, { key: `${k}1` }], frameRate: 4, repeat: -1 }),
+    (['spearman', 'archer'] as Kind[]).forEach((k) =>
+      this.anims.create({ key: `${k}-walk`, frames: [{ key: `${k}0` }, { key: `${k}1` }], frameRate: 6, repeat: -1 }),
     );
 
     this.obstacles = this.physics.add.staticGroup();
@@ -170,7 +160,7 @@ export class DungeonScene extends Phaser.Scene {
 
     this.buildRoom(ROOMS[0].seed, false);
     this.setMode('attract');
-    for (let i = 0; i < 4; i++) this.spawnEnemy(i % 3 === 2 ? 'archer' : 'wisp', 160 + i * 60, 80 + (i % 2) * 100, true);
+    this.spawnAttract();
     this.readyResolve();
   }
 
@@ -186,12 +176,12 @@ export class DungeonScene extends Phaser.Scene {
     });
   }
 
-  /** Бой с боссом. rukh — ответы с первой попытки */
-  runBoss(rukh: number): Promise<void> {
+  /** Оборона ущелья: продержаться DEFENSE.durationSec. rukh — ответы с первой попытки */
+  runDefense(rukh: number): Promise<void> {
     this.rukh = rukh;
     return new Promise((resolve) => {
       this.resolveRun = resolve;
-      this.startBoss();
+      this.startDefense();
     });
   }
 
@@ -201,14 +191,18 @@ export class DungeonScene extends Phaser.Scene {
     this.clearActors();
     this.buildRoom(ROOMS[0].seed, false);
     this.setMode('attract');
-    for (let i = 0; i < 4; i++) this.spawnEnemy(i % 3 === 2 ? 'archer' : 'wisp', 160 + i * 60, 80 + (i % 2) * 100, true);
+    this.spawnAttract();
+  }
+
+  private spawnAttract() {
+    for (let i = 0; i < 4; i++) this.spawnEnemy(i % 3 === 2 ? 'archer' : 'spearman', 160 + i * 60, 80 + (i % 2) * 100, true);
   }
 
   // ───────────── залы ─────────────
 
   private setMode(m: typeof this.mode) {
     this.mode = m;
-    const playing = m === 'room' || m === 'boss';
+    const playing = m === 'room' || m === 'defense';
     this.player.setVisible(playing);
     this.bow.setVisible(playing);
     this.pShadow.setVisible(playing);
@@ -236,7 +230,7 @@ export class DungeonScene extends Phaser.Scene {
     this.waveIdx = 0;
     this.gateOpen(false);
     hud.show(true);
-    hud.setRoom(`${t('room')} ${this.roomIdx + 1}/${ROOMS.length}`);
+    hud.setRoom(`${t('vanguard')} ${this.roomIdx + 1}/${ROOMS.length}`);
     hud.setBoss(null);
     hud.setRukh(this.rukh);
     hud.setHint(input.faceActive ? t('hint_face') : t('hint_keyboard'));
@@ -244,28 +238,71 @@ export class DungeonScene extends Phaser.Scene {
     this.time.delayedCall(700, () => this.nextWave());
   }
 
-  private startBoss() {
+  private startDefense() {
     this.cameras.main.fadeOut(0);
     this.clearActors();
     this.buildRoom(77, true);
     this.maxHp = PLAYER.maxHp + Math.floor(this.rukh / 2) * RUKH.heartsPerTwoPoints;
     this.resetPlayer();
-    this.setMode('boss');
+    this.player.setPosition(70, GAME_H / 2 + 10);
+    this.setMode('defense');
     this.gateOpen(false);
     this.gate.frame.setVisible(false);
     this.gate.barrier.setVisible(false);
     this.gate.glow.setVisible(false);
+    this.defenseT = DEFENSE.durationSec;
+    this.spawnT = 1.2;
     hud.show(true);
-    hud.setRoom('');
     hud.setRukh(this.rukh);
+    hud.setBoss(t('defense_hold'), 1);
+    this.updateDefenseHud();
+    hud.setHint(input.faceActive ? t('hint_face') : t('hint_keyboard'));
     this.cameras.main.fadeIn(600);
-    this.time.delayedCall(800, () => {
-      const b = this.spawnEnemy('boss', GAME_W - 90, GAME_H / 2, true);
-      b.setScale(0);
-      this.tweens.add({ targets: b, scale: 3, duration: 900, ease: 'Back.easeOut' });
-      this.cameras.main.shake(600, 0.01);
-      hud.setBoss(t('boss_name'), 1);
+  }
+
+  private updateDefenseHud() {
+    const left = Math.max(0, Math.ceil(this.defenseT));
+    hud.setRoom('');
+    hud.setBoss(`${t('defense_hold')} · ⏳ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`, this.defenseT / DEFENSE.durationSec);
+  }
+
+  /** Время вышло: враги отходят, подходит подмога */
+  private defenseWon() {
+    this.mode = 'idle';
+    hud.setBoss(null);
+    hud.toast(t('defense_done'));
+    sfx.gate();
+    this.bullets.clear(true, true);
+    this.player.setVelocity(0);
+    (this.player.body as Phaser.Physics.Arcade.Body).enable = false;
+    for (const o of this.enemies.getChildren()) {
+      const e = o as Enemy;
+      e.fleeing = true;
+      e.setFlipX(false);
+      this.tweens.add({ targets: e, alpha: 0, duration: 1400, delay: 300 });
+    }
+    this.cameras.main.shake(900, 0.006);
+    this.time.delayedCall(1900, () => {
+      this.cameras.main.fadeOut(600, 255, 245, 220);
+      this.time.delayedCall(650, () => {
+        this.clearActors();
+        this.setMode('idle');
+        hud.show(false);
+        const r = this.resolveRun;
+        this.resolveRun = null;
+        r?.();
+      });
     });
+  }
+
+  private spawnDefender() {
+    const alive = this.enemies.countActive();
+    if (alive >= DEFENSE.maxAlive) return;
+    const kind: Kind = Math.random() < DEFENSE.archerShare ? 'archer' : 'spearman';
+    const y = Phaser.Math.Between(ARENA.y0 + 14, ARENA.y1 - 14);
+    const e = this.spawnEnemy(kind, ARENA.x1 - 4, y);
+    e.setAlpha(0);
+    this.tweens.add({ targets: e, alpha: 1, duration: 300 });
   }
 
   private resetPlayer() {
@@ -331,14 +368,14 @@ export class DungeonScene extends Phaser.Scene {
     if (this.mode !== 'room') return;
     const w = this.waves[this.waveIdx++];
     if (!w) return;
-    const list: Kind[] = [...Array(w.wisp ?? 0).fill('wisp'), ...Array(w.archer ?? 0).fill('archer')];
+    const list: Kind[] = [...Array(w.spearman ?? 0).fill('spearman'), ...Array(w.archer ?? 0).fill('archer')];
     list.forEach((k, i) => this.time.delayedCall(i * 220, () => this.telegraphSpawn(k)));
   }
 
   private telegraphSpawn(kind: Kind) {
     let x = 0, y = 0;
     for (let i = 0; i < 20; i++) {
-      x = Phaser.Math.Between(150, ARENA.x1 - 40);
+      x = Phaser.Math.Between(ARENA.x1 - 150, ARENA.x1 - 30);
       y = Phaser.Math.Between(ARENA.y0 + 16, ARENA.y1 - 16);
       if (Phaser.Math.Distance.Between(x, y, this.player.x, this.player.y) > 100) break;
     }
@@ -348,7 +385,7 @@ export class DungeonScene extends Phaser.Scene {
     this.time.delayedCall(700, () => {
       ring.destroy();
       this.pendingSpawns--;
-      if (this.mode !== 'room' && this.mode !== 'boss') return;
+      if (this.mode !== 'room' && this.mode !== 'defense') return;
       const e = this.spawnEnemy(kind, x, y);
       e.setScale(0.3);
       this.tweens.add({ targets: e, scale: 1, duration: 260, ease: 'Back.easeOut' });
@@ -360,10 +397,9 @@ export class DungeonScene extends Phaser.Scene {
     const e = new Enemy(this, x, y, kind);
     this.add.existing(e);
     this.enemies.add(e);
-    e.play(`${kind}-float`);
+    e.play(`${kind}-walk`);
     const body = e.body as Phaser.Physics.Arcade.Body;
-    if (kind === 'boss') body.setCircle(7, 1, 6);
-    else body.setCircle(5, 3, 4);
+    body.setCircle(5, 3, 7);
     body.setBounce(0.2);
     if (immediate) e.setScale(1);
     return e;
@@ -428,49 +464,24 @@ export class DungeonScene extends Phaser.Scene {
     e.setTintFill(0xffffff);
     this.time.delayedCall(70, () => e.active && e.clearTint());
     this.sparks.explode(6, e.x, e.y);
-    if (e.kind !== 'boss') {
-      e.knockT = 0.12;
-      e.setVelocity(Math.cos(ang) * 140, Math.sin(ang) * 140);
-    } else {
-      hud.setBoss(t('boss_name'), e.hp / e.maxHp);
-    }
+    e.knockT = 0.12;
+    e.setVelocity(Math.cos(ang) * 140, Math.sin(ang) * 140);
     if (e.hp <= 0) this.killEnemy(e);
   }
 
   private killEnemy(e: Enemy) {
-    const { x, y, kind } = e;
-    this.sparks.setParticleTint(kind === 'archer' ? 0xff8a40 : 0xc060ff);
-    this.sparks.explode(kind === 'boss' ? 80 : 22, x, y);
+    const { x, y } = e;
+    this.sparks.setParticleTint(0xd8c8a0);
+    this.sparks.explode(16, x, y);
     this.sparks.setParticleTint(0xffffff);
     sfx.enemyDie();
     this.cameras.main.shake(90, 0.004);
-    if (kind !== 'boss' && Math.random() < 0.12 && this.hp < this.maxHp) {
+    if (Math.random() < 0.14 && this.hp < this.maxHp) {
       const h = this.physics.add.image(x, y, 'heart').setDepth(y);
       this.pickups.add(h);
       this.tweens.add({ targets: h, y: y - 4, duration: 500, yoyo: true, repeat: -1 });
     }
     e.cleanup();
-    if (kind === 'boss') this.bossDefeated(x, y);
-  }
-
-  private bossDefeated(x: number, y: number) {
-    hud.setBoss(null);
-    this.bullets.clear(true, true);
-    this.enemies.getChildren().slice().forEach((en) => (en as Enemy).cleanup());
-    sfx.bossRoar();
-    this.cameras.main.flash(600, 255, 240, 200);
-    this.cameras.main.shake(800, 0.015);
-    for (let i = 0; i < 5; i++) this.time.delayedCall(i * 160, () => this.sparks.explode(40, x + Phaser.Math.Between(-20, 20), y + Phaser.Math.Between(-20, 20)));
-    this.time.delayedCall(2200, () => {
-      this.cameras.main.fadeOut(600, 255, 245, 220);
-      this.time.delayedCall(650, () => {
-        this.setMode('idle');
-        hud.show(false);
-        const r = this.resolveRun;
-        this.resolveRun = null;
-        r?.();
-      });
-    });
   }
 
   private hurtPlayer(fromX: number, fromY: number): boolean {
@@ -493,17 +504,17 @@ export class DungeonScene extends Phaser.Scene {
     this.physics.pause();
     hud.showDeath(() => {
       this.physics.resume();
-      if (this.mode === 'boss') this.startBoss();
+      if (this.mode === 'defense') this.startDefense();
       else this.startRoom();
     });
   }
 
-  private enemyShoot(e: Enemy, angle: number, speed: number, big = false) {
-    const b = this.physics.add.image(e.x, e.y, big ? 'orbBoss' : 'orb').setBlendMode(Phaser.BlendModes.ADD).setDepth(9001);
+  private enemyShoot(e: Enemy, angle: number, speed: number) {
+    const b = this.physics.add.image(e.x, e.y, 'enemyArrow').setRotation(angle).setDepth(9001);
     this.bullets.add(b);
-    (b.body as Phaser.Physics.Arcade.Body).setCircle(big ? 3 : 2.5, big ? 2 : 1.5, big ? 2 : 1.5);
+    (b.body as Phaser.Physics.Arcade.Body).setSize(4, 3);
     this.physics.velocityFromRotation(angle, speed, b.body!.velocity);
-    this.time.delayedCall(5000, () => b.active && b.destroy());
+    this.time.delayedCall(4000, () => b.active && b.destroy());
   }
 
   // ───────────── кадр ─────────────
@@ -517,7 +528,19 @@ export class DungeonScene extends Phaser.Scene {
     const py = this.mode === 'attract' ? GAME_H / 2 + Math.sin(_time / 1100) * 50 : this.player.y;
     for (const obj of this.enemies.getChildren()) this.updateEnemy(obj as Enemy, dt, px, py);
 
-    if (this.mode === 'room' || this.mode === 'boss') this.updatePlayer(dt);
+    if (this.mode === 'room' || this.mode === 'defense') this.updatePlayer(dt);
+
+    if (this.mode === 'defense' && !this.dead) {
+      this.defenseT -= dt;
+      this.spawnT -= dt;
+      if (this.spawnT <= 0) {
+        const k = 1 - Math.max(0, this.defenseT) / DEFENSE.durationSec;
+        this.spawnT = DEFENSE.spawnEveryStart + (DEFENSE.spawnEveryEnd - DEFENSE.spawnEveryStart) * k;
+        this.spawnDefender();
+      }
+      this.updateDefenseHud();
+      if (this.defenseT <= 0) this.defenseWon();
+    }
 
     if (this.mode === 'room' && !this.gate.open && this.pendingSpawns === 0 && this.enemies.countActive() === 0) {
       if (this.waveIdx < this.waves.length) {
@@ -600,10 +623,13 @@ export class DungeonScene extends Phaser.Scene {
   private updateEnemy(e: Enemy, dt: number, px: number, py: number) {
     if (!e.active) return;
     e.t += dt;
-    e.shadow.setPosition(e.x, e.y + (e.kind === 'boss' ? 26 : 9) + Math.sin(e.t * 3) * 0.5).setDepth(e.y - 30);
-    e.glow.setPosition(e.x, e.y).setDepth(e.y - 1);
+    e.shadow.setPosition(e.x, e.y + 9).setDepth(e.y - 30);
     e.setDepth(e.y);
-    if (e.scale < 0.6 && e.kind !== 'boss') return;
+    if (e.fleeing) {
+      e.setVelocity(140, 0);
+      return;
+    }
+    if (e.scale < 0.6) return;
     if (this.dead) {
       e.setVelocity(0);
       return;
@@ -616,11 +642,12 @@ export class DungeonScene extends Phaser.Scene {
     const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
     const attract = this.mode === 'attract';
 
-    if (e.kind === 'wisp') {
-      const sp = ENEMIES.wisp.speed * (attract ? 0.6 : 1);
-      const wob = Math.sin(e.t * 4) * 0.6;
+    e.setFlipX(Math.cos(ang) < 0);
+    if (e.kind === 'spearman') {
+      const sp = ENEMIES.spearman.speed * (attract ? 0.6 : 1);
+      const wob = Math.sin(e.t * 2) * 0.25;
       e.setVelocity(Math.cos(ang + wob) * sp, Math.sin(ang + wob) * sp);
-    } else if (e.kind === 'archer') {
+    } else {
       const c = ENEMIES.archer;
       let dir = 0;
       if (dist > c.keepDistance + 20) dir = 1;
@@ -629,63 +656,13 @@ export class DungeonScene extends Phaser.Scene {
       e.setVelocity(Math.cos(ang) * c.speed * dir + Math.cos(strafe) * 18 * Math.sin(e.t), Math.sin(ang) * c.speed * dir + Math.sin(strafe) * 18 * Math.sin(e.t));
       if (!attract) {
         e.fireT -= dt;
-        if (e.fireT < 0.35 && e.fireT + dt >= 0.35) e.glow.setAlpha(0.9);
+        if (e.fireT < 0.4 && e.fireT + dt >= 0.4) e.setTint(0xffb070); // натягивает лук — предупреждение
         if (e.fireT <= 0) {
           e.fireT = c.fireEvery;
-          e.glow.setAlpha(0.35);
+          e.clearTint();
           this.enemyShoot(e, ang, c.bulletSpeed);
           sfx.enemyShot();
         }
-      }
-    } else {
-      this.updateBoss(e, dt, ang, dist);
-    }
-  }
-
-  private updateBoss(e: Enemy, dt: number, ang: number, dist: number) {
-    const c = ENEMIES.boss;
-    const frac = e.hp / e.maxHp;
-    e.phase = frac < 0.3 ? 3 : frac < 0.6 ? 2 : 1;
-    const sp = c.speed * (e.phase === 3 ? 1.5 : 1);
-    const dir = dist > 90 ? 1 : dist < 60 ? -1 : 0;
-    e.setVelocity(Math.cos(ang) * sp * dir, Math.sin(ang) * sp * dir + Math.sin(e.t * 1.5) * 14);
-
-    e.burstT -= dt;
-    if (e.burstT < 0.45 && e.burstT + dt >= 0.45) {
-      e.glow.setAlpha(1);
-      this.tweens.add({ targets: e, scaleX: 3.3, scaleY: 2.8, duration: 200, yoyo: true });
-    }
-    if (e.burstT <= 0) {
-      e.burstT = c.burstEvery * (e.phase === 3 ? 0.7 : 1);
-      e.glow.setAlpha(0.35);
-      const n = e.phase === 1 ? 12 : e.phase === 2 ? 14 : 18;
-      const off = Math.random() * Math.PI;
-      for (let i = 0; i < n; i++) this.enemyShoot(e, off + (i / n) * Math.PI * 2, c.bulletSpeed, true);
-      sfx.enemyShot();
-      this.cameras.main.shake(80, 0.003);
-    }
-    if (e.phase >= 2) {
-      e.spiralT -= dt;
-      if (e.spiralT <= 0) {
-        e.spiralT = 0.16;
-        e.spiralA += 0.42;
-        if (Math.sin(e.t * 0.9) > 0.2) {
-          this.enemyShoot(e, e.spiralA, c.bulletSpeed * 0.85, true);
-          this.enemyShoot(e, e.spiralA + Math.PI, c.bulletSpeed * 0.85, true);
-        }
-      }
-      e.summonT -= dt;
-      if (e.summonT <= 0) {
-        e.summonT = 8;
-        this.telegraphSpawn('wisp');
-        this.telegraphSpawn('wisp');
-      }
-    }
-    if (e.phase === 3) {
-      e.aimT -= dt;
-      if (e.aimT <= 0) {
-        e.aimT = 1.4;
-        [-0.2, 0, 0.2].forEach((d) => this.enemyShoot(e, ang + d, c.bulletSpeed * 1.3, true));
       }
     }
   }

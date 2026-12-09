@@ -1,11 +1,12 @@
 // Аниме-портреты персонажей (оригинальный векторный арт, SVG).
-// Если положить PNG в public/assets/portraits/{id}.png — игра покажет его вместо SVG (см. Cutscene.ts).
+// Картинку вместо SVG можно подключить через public/assets/portraits/manifest.json (см. Cutscene.ts).
 // Анимации: .lid — моргание, .mouth-open / .mouth-closed — речь, корень — дыхание (CSS в style.css).
 import type { SpeakerId } from '../content/types';
+import { extraPortrait } from './portraitsExtra';
 
-const LINE = '#1a0f14';
+export const LINE = '#1a0f14';
 
-interface EyeSpec {
+export interface EyeSpec {
   white: string;
   lash: string;
   lower: string;
@@ -16,7 +17,7 @@ interface EyeSpec {
 }
 
 /** Глаз + зеркальная копия для второго глаза */
-function eyes(id: string, e: EyeSpec, skin: string, extra = '') {
+export function eyes(id: string, e: EyeSpec, skin: string, extra = '') {
   const one = `
     <path d="${e.white}" fill="#fffaf2"/>
     <g clip-path="url(#${id}-eyeclip)">
@@ -38,10 +39,10 @@ function eyes(id: string, e: EyeSpec, skin: string, extra = '') {
 }
 
 /** Мотив «қошқар мүйіз» (бараньи рога) — центр в (0,0) */
-const horn = (stroke: string, w = 3) =>
+export const horn = (stroke: string, w = 3) =>
   `<path d="M0,8 C0,-4 -6,-12 -13,-10 C-19,-8 -19,0 -13,1 C-9,2 -8,-3 -11,-4 M0,8 C0,-4 6,-12 13,-10 C19,-8 19,0 13,1 C9,2 8,-3 11,-4" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`;
 
-const mirror = (inner: string) => `<g transform="translate(400 0) scale(-1 1)">${inner}</g>`;
+export const mirror = (inner: string) => `<g transform="translate(400 0) scale(-1 1)">${inner}</g>`;
 
 // ───────────────────────────── Жәңгір хан ─────────────────────────────
 function zhangir() {
@@ -189,64 +190,8 @@ function aksakal() {
 </svg>`;
 }
 
-// ───────────────────────────── Арман (герой) ─────────────────────────────
-function hero() {
-  const skin = '#f6c6a0';
-  const ear = `<path d="M141,262 Q128,262 130,284 Q134,302 147,300Z" fill="url(#h-skin)" stroke="${LINE}" stroke-width="2.5"/>`;
-  const vest = `<path d="M76,600 L90,482 Q110,440 160,430 L178,600Z" fill="url(#h-vest)" stroke="${LINE}" stroke-width="3"/>
-    <path d="M160,430 L178,600" stroke="url(#h-gold)" stroke-width="6"/>
-    <g transform="translate(122 530) scale(1.4)">${horn('#f2c14e', 2.5)}</g>`;
-  const brow = `<path d="M148,250 Q168,242 190,250 L189,255 Q168,248 150,256Z" fill="${LINE}"/>`;
-  return `
-<svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="h-skin" cx=".38" cy=".35" r=".8"><stop offset="0" stop-color="#ffe6d0"/><stop offset=".6" stop-color="${skin}"/><stop offset="1" stop-color="#dc9a78"/></radialGradient>
-    <linearGradient id="h-hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c4b6"/><stop offset="1" stop-color="#0f5650"/></linearGradient>
-    <linearGradient id="h-vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2232"/><stop offset="1" stop-color="#3d0b14"/></linearGradient>
-    <linearGradient id="h-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".4" stop-color="#f2c14e"/><stop offset="1" stop-color="#9a6a20"/></linearGradient>
-    <linearGradient id="h-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2e4c"/><stop offset="1" stop-color="#0c0812"/></linearGradient>
-    <radialGradient id="h-iris" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#e0a050"/><stop offset=".5" stop-color="#8a4e1e"/><stop offset=".9" stop-color="#3a1c0a"/><stop offset="1" stop-color="#1e0e04"/></radialGradient>
-  </defs>
-  <!-- волосы сзади -->
-  <path d="M126,262 Q110,200 140,160 Q170,120 210,124 Q260,126 280,170 Q296,210 276,268 L262,250 Q260,200 200,190 Q140,200 138,250Z" fill="url(#h-hair)" stroke="${LINE}" stroke-width="3"/>
-  <!-- худи и жилет -->
-  <path d="M62,600 L78,476 Q102,428 176,418 L200,428 L224,418 Q298,428 322,476 L338,600Z" fill="url(#h-hood)" stroke="${LINE}" stroke-width="3"/>
-  ${vest}${mirror(vest)}
-  <path d="M110,445 L292,600" stroke="#6b4226" stroke-width="13" stroke-linecap="round"/>
-  <path d="M110,445 L292,600" stroke="#c99a6a" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M180,352 L178,425 Q200,436 222,425 L220,352Z" fill="url(#h-skin)" stroke="${LINE}" stroke-width="2.5"/>
-  <path d="M180,368 Q200,392 220,368 L220,388 Q200,408 180,388Z" fill="#d0907a" opacity=".5"/>
-  <path d="M150,420 Q200,452 250,420 Q258,440 240,454 Q200,472 160,454 Q142,440 150,420Z" fill="#1c8a80" stroke="${LINE}" stroke-width="2.5"/>
-  <path d="M188,452 L185,515 M212,452 L215,515" stroke="#f0ead8" stroke-width="3.5" stroke-linecap="round"/>
-  ${ear}${mirror(ear)}
-  <!-- лицо -->
-  <path d="M140,255 C140,318 165,360 200,384 C235,360 260,318 260,255 C260,196 235,170 200,170 C165,170 140,196 140,255Z" fill="url(#h-skin)" stroke="${LINE}" stroke-width="3"/>
-  <path d="M260,255 C260,318 235,360 200,384 C226,354 238,318 238,266 C238,228 232,206 222,196 C246,206 260,228 260,255Z" fill="#d6907a" opacity=".45"/>
-  <ellipse cx="158" cy="314" rx="13" ry="5" fill="#ff8a8a" opacity=".3"/>
-  <ellipse cx="242" cy="314" rx="13" ry="5" fill="#ff8a8a" opacity=".3"/>
-  <!-- чёлка и вихры -->
-  <path d="M150,182 L126,148 L172,160 L170,126 L204,152 L224,116 L234,156 L272,140 L258,182Z" fill="url(#h-hair)" stroke="${LINE}" stroke-width="3"/>
-  <path d="M132,238 Q140,180 186,160 Q240,150 268,196 Q274,220 268,242 L256,226 L252,262 L236,222 L226,268 L212,224 L198,272 L188,226 L172,262 L166,224 L150,256 L146,226Z" fill="url(#h-hair)" stroke="${LINE}" stroke-width="3"/>
-  <path d="M168,182 Q200,168 238,182 Q200,177 170,190Z" fill="#7a68a8" opacity=".55"/>
-  ${brow}${mirror(brow)}
-  ${eyes('h', {
-    white: 'M146,276 Q158,258 184,260 Q194,266 192,278 Q182,294 164,294 Q150,290 146,276Z',
-    lash: 'M140,276 Q154,252 188,256 L198,266 Q192,262 186,262 Q160,258 146,282Z',
-    lower: 'M152,292 Q170,298 188,288',
-    lid: 'M138,254 Q166,244 200,258 L200,298 Q166,304 138,296Z',
-    ix: 172, iy: 278, ir: 13,
-  }, skin)}
-  <path d="M203,302 L199,314 L205,316" fill="none" stroke="#b8735a" stroke-width="2" stroke-linecap="round"/>
-  <g class="mouth-closed"><path d="M184,340 Q198,350 214,338" fill="none" stroke="#8a3a2e" stroke-width="2.6" stroke-linecap="round"/></g>
-  <g class="mouth-open">
-    <path d="M186,338 Q200,340 214,338 Q208,357 200,357 Q192,357 186,338Z" fill="#5a1a1a" stroke="#2a0a0a" stroke-width="1.5"/>
-    <path d="M188,340 Q200,343 212,340 L211,345 Q200,348 189,345Z" fill="#fff"/>
-  </g>
-</svg>`;
-}
-
 const cache = new Map<SpeakerId, string>();
 export function portraitSvg(id: SpeakerId): string {
-  if (!cache.has(id)) cache.set(id, id === 'zhangir' ? zhangir() : id === 'aksakal' ? aksakal() : hero());
+  if (!cache.has(id)) cache.set(id, id === 'zhangir' ? zhangir() : id === 'aksakal' ? aksakal() : extraPortrait(id));
   return cache.get(id)!;
 }

@@ -326,3 +326,43 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night)
 @media (prefers-reduced-motion: reduce) {
   .cs-bg-layer svg, .menu-portal .ring { animation: none; }
 }
+
+/* ───── Зал славы ───── */
+.hall-banner { position: absolute; top: 2.2vh; left: 50%; transform: translate(-50%, -20px); text-align: center; opacity: 0; transition: opacity 0.4s, transform 0.4s; }
+.hall-banner.show { opacity: 1; transform: translate(-50%, 0); }
+.hall-title { font-family: var(--display); font-size: clamp(22px, 3vw, 42px); color: var(--gold-2); text-shadow: 0 0 24px rgba(242, 193, 78, 0.5), 0 3px 0 #000; letter-spacing: 0.08em; }
+.hall-title::after { content: ''; display: block; height: 14px; margin: 6px auto 0; width: min(320px, 60vw); background: var(--orn) repeat-x center / auto 14px; }
+.hall-hint { margin-top: 6px; font-size: clamp(14px, 1.3vw, 18px); background: rgba(10, 4, 20, 0.7); padding: 6px 16px; border-radius: 12px; display: inline-block; }
+.statue-card {
+  position: absolute; left: 50%; bottom: 4vh; transform: translate(-50%, 30px); opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  min-width: max(30vw, 320px); padding: 2vh 2.4vw; border-radius: 18px; text-align: center;
+  background: linear-gradient(180deg, rgba(22, 12, 52, 0.92), rgba(10, 5, 26, 0.95)); border: 2px solid rgba(242, 193, 78, 0.65);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+}
+.statue-card.show { opacity: 1; transform: translate(-50%, 0); }
+.sc-name { font-family: var(--display); font-size: clamp(22px, 2.6vw, 38px); color: var(--gold-2); }
+.sc-era { font-size: clamp(14px, 1.4vw, 20px); color: var(--sky); margin: 4px 0 8px; }
+.sc-stars { font-size: 26px; color: #3a2e5a; letter-spacing: 6px; }
+.sc-stars .on { color: var(--gold); text-shadow: 0 0 12px var(--gold); }
+.sc-enter { pointer-events: auto; margin-top: 10px; min-width: 15vw; font-size: clamp(18px, 1.8vw, 26px); }
+.statue-card.show .sc-enter { pointer-events: auto; }
+.sc-locked { margin-top: 8px; font-size: 20px; opacity: 0.8; }
+
+/* ───── Боевой клич в поединке ───── */
+.hud-shout { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); font-family: var(--display); font-weight: 900; font-size: clamp(40px, 7vw, 110px); opacity: 0; pointer-events: none; white-space: nowrap;
+  background: linear-gradient(180deg, #fffbe0, var(--gold) 50%, #c47a10); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 0 #3a1a08) drop-shadow(0 0 30px rgba(255, 200, 80, 0.8)); }
+.hud-shout.go { animation: shoutIn 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes shoutIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) skewX(-10deg); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1) skewX(-10deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1.05) skewX(-10deg); } }
+
+/* ───── Катсцены: закадровый текст, выбор из двух, картинки-портреты ───── */
+.cs-portrait.gone { opacity: 0 !important; transition: opacity 0.4s; }
+.cs-dialog.narration { background: linear-gradient(180deg, rgba(6, 4, 14, 0.85), rgba(2, 1, 6, 0.92)); border-color: rgba(95, 246, 255, 0.4); text-align: center; }
+.cs-dialog.narration .cs-name { display: none; }
+.cs-dialog.narration .cs-text { font-style: italic; color: #f4ecd8; }
+.cs-name:empty { display: none; }
+.cs-options.two { grid-template-rows: 1fr; top: auto; height: 22vh; bottom: calc(8.5vh + 21vh + 3vh); }
+.cs-options.two .cs-opt { justify-content: center; text-align: center; font-size: clamp(20px, 2.3vw, 34px); }
+.cs-portrait img.framed { object-fit: cover; object-position: 50% 20%; height: 78%; margin-top: 18%; border-radius: 18px; border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(242, 193, 78, 0.35); }
+.cs-chip.bad { background: rgba(40, 6, 14, 0.92); border-color: var(--crimson); box-shadow: 0 0 30px rgba(255, 60, 90, 0.4); }
+.chip-rukh.bad { color: #ff8a9a; }

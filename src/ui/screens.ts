@@ -1,14 +1,15 @@
 // Экраны меню (DOM). Все кнопки крупные и нажимаются задержкой взгляда.
 import { L, LANG_LABEL, t } from '../i18n';
 import { progress, saveSettings, settings, type ControlMode, type Lang } from '../save/state';
-import { orbulak } from '../content';
+import { findQuestion } from '../content';
+import type { Chapter } from '../content/types';
+import type { ChapterResult } from '../flows/types';
 import { tracker } from '../face/FaceTracker';
 import { sfx } from '../audio/sfx';
 import { setMusic } from '../audio/music';
 import { button, el, escapeHtml, wait } from './dom';
 import { setPointerUI } from './dwell';
 import { attachPreview, detachToMini } from './camPreview';
-import type { QuizStats } from '../cutscene/Cutscene';
 
 let layer: HTMLElement;
 let current: HTMLElement | null = null;
@@ -187,7 +188,7 @@ export function showShezhire(back: () => void) {
   const list = el('div', 'shz-list');
   if (!progress.shezhire.length) list.innerHTML = `<div class="shz-empty">${t('shezhire_empty')}</div>`;
   for (const m of progress.shezhire) {
-    const q = orbulak.questions[m.questionId];
+    const q = findQuestion(m.questionId);
     if (!q) continue;
     const card = el('div', 'shz-card');
     card.innerHTML = `
@@ -202,11 +203,12 @@ export function showShezhire(back: () => void) {
 }
 
 // ───────────── Результаты главы ─────────────
-export function showResults(stats: QuizStats, actions: { again: () => void; menu: () => void }) {
+export function showResults(ch: Chapter, result: ChapterResult, actions: { again: () => void; hall: () => void }) {
+  const { stats, rukh } = result;
   const ratio = stats.total ? stats.firstTry / stats.total : 0;
   const stars = ratio >= 0.83 ? 3 : ratio >= 0.5 ? 2 : 1;
-  const prev = progress.chaptersDone[orbulak.id];
-  progress.chaptersDone[orbulak.id] = {
+  const prev = progress.chaptersDone[ch.id];
+  progress.chaptersDone[ch.id] = {
     stars: Math.max(stars, prev?.stars ?? 0),
     best: Math.max(stats.firstTry, prev?.best ?? 0),
     total: stats.total,
@@ -214,23 +216,23 @@ export function showResults(stats: QuizStats, actions: { again: () => void; menu
   localStorage.setItem('qaqpa.progress.v1', JSON.stringify(progress));
 
   const s = el('div', 'screen results');
-  const facts = Object.values(orbulak.questions)
+  const facts = Object.values(ch.questions)
     .map((q) => `<li><span class="fact-topic">${escapeHtml(L(q.entTopic))}</span>${escapeHtml(L(q.fact))}</li>`)
     .join('');
   s.innerHTML = `
-    <div class="res-kicker">${escapeHtml(L(orbulak.title))} · ${orbulak.year}</div>
+    <div class="res-kicker">${escapeHtml(L(ch.title))} · ${ch.year}</div>
     <h2 class="screen-title">${t('res_title')}</h2>
     <div class="stars">${[1, 2, 3].map((i) => `<span class="star ${i <= stars ? 'on' : ''}" style="--i:${i}">★</span>`).join('')}</div>
     <div class="res-stats">
       <div class="res-stat"><b>${stats.firstTry}/${stats.total}</b><span>${t('res_correct')}</span></div>
-      <div class="res-stat"><b>✦ ${stats.firstTry}</b><span>${t('res_rukh')}</span></div>
+      <div class="res-stat"><b>✦ ${rukh}</b><span>${t('res_rukh')}</span></div>
     </div>
     <div class="res-learned"><h3>${t('res_learned')}:</h3><ul>${facts}</ul></div>
-    <div class="res-next">🔒 ${t('res_next')} — <i>${t('res_soon')}</i></div>`;
+    <div class="res-next">🏛 ${t('res_next')}</div>`;
   const btns = el('div', 'res-buttons');
   btns.append(
     button(`↻ ${t('play')}`, withSfx(actions.again), 'btn'),
-    button(t('main_menu'), withSfx(actions.menu), 'btn btn-primary'),
+    button(`🏛 ${t('to_hall')}`, withSfx(actions.hall), 'btn btn-primary'),
   );
   s.appendChild(btns);
   show(s);

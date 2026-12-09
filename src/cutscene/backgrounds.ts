@@ -1,5 +1,6 @@
 // Фоны катсцен (оригинальный векторный арт, 1920×1080).
 import type { BgId } from '../content/types';
+import { duel, pasture } from './backgroundsExtra';
 
 const horn = (stroke: string, w = 4) =>
   `<path d="M0,8 C0,-4 -6,-12 -13,-10 C-19,-8 -19,0 -13,1 C-9,2 -8,-3 -11,-4 M0,8 C0,-4 6,-12 13,-10 C19,-8 19,0 13,1 C9,2 8,-3 11,-4" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -155,6 +156,7 @@ function gorge() {
 
 const cache = new Map<BgId, string>();
 export function backgroundSvg(id: BgId): string {
-  if (!cache.has(id)) cache.set(id, id === 'yurt' ? yurt() : gorge());
+  const make: Record<BgId, () => string> = { yurt, gorge, pasture, duel };
+  if (!cache.has(id)) cache.set(id, make[id]());
   return cache.get(id)!;
 }

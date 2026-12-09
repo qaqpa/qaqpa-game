@@ -2,6 +2,11 @@ import './style.css';
 import Phaser from 'phaser';
 import { GAME_H, GAME_W } from './config';
 import { DungeonScene } from './game/DungeonScene';
+import { HallScene } from './game/HallScene';
+import { HerdScene } from './game/HerdScene';
+import { DuelScene } from './game/DuelScene';
+import { initStage } from './game/stage';
+import { statueCard } from './ui/statueCard';
 import { initFlow } from './flow';
 import { hud } from './ui/hud';
 import { initDwell } from './ui/dwell';
@@ -11,11 +16,15 @@ import { unlockAudioOnGesture } from './audio/engine';
 import { settings, onSettingsChange } from './save/state';
 import './content'; // проверка контента при старте
 
+// Порядок важен: DungeonScene создаётся первой и рисует общие текстуры
 const dungeon = new DungeonScene();
-// Только в режиме разработки: доступ к сцене из консоли для отладки и автотестов
-if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__qaqpa = { dungeon };
+const hall = new HallScene();
+const herd = new HerdScene();
+const duel = new DuelScene();
+// Только в режиме разработки: доступ к сценам из консоли для отладки и автотестов
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__qaqpa = { dungeon, hall, herd, duel };
 
-new Phaser.Game({
+const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   width: GAME_W,
@@ -25,8 +34,9 @@ new Phaser.Game({
   physics: { default: 'arcade', arcade: { debug: false } },
   audio: { noAudio: true }, // звук — свой (src/audio), Phaser-аудио не нужно
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [dungeon],
+  scene: [dungeon, hall, herd, duel],
 });
+initStage(game);
 
 const ui = document.getElementById('ui')!;
 document.documentElement.lang = settings.lang;
@@ -34,13 +44,14 @@ onSettingsChange(() => (document.documentElement.lang = settings.lang));
 
 unlockAudioOnGesture();
 hud.mount(ui);
+statueCard.mount(ui);
 initScreens(ui);
 initCamPreview(ui);
 initDwell();
 
 void (async () => {
   await document.fonts.ready.catch(() => undefined);
-  await dungeon.ready;
+  await Promise.all([dungeon.ready, hall.ready, herd.ready, duel.ready]);
   document.getElementById('boot')?.classList.add('done');
-  initFlow(dungeon, ui);
+  initFlow({ dungeon, hall, herd, duel }, ui);
 })();

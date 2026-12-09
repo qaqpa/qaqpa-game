@@ -1,5 +1,6 @@
 // Движок аниме-катсцен в стиле визуальной новеллы (DOM поверх игры).
 import type { BgId, Chapter, Question, SpeakerId, Step } from '../content/types';
+import type { Localized } from '../i18n';
 import { L, t } from '../i18n';
 import { DIALOGUE } from '../config';
 import { sfx } from '../audio/sfx';
@@ -17,20 +18,32 @@ export interface QuizStats {
   total: number;
   learned: string[]; // id вопросов, на которые ответили (все — после повтора)
   mistakes: string[];
+  /** Изменение Рух вне вопросов (например, −1 за отказ от вызова) */
+  rukhDelta: number;
 }
+
+export const emptyStats = (): QuizStats => ({ firstTry: 0, total: 0, learned: [], mistakes: [], rukhDelta: 0 });
 
 const BASE = import.meta.env.BASE_URL;
-// PNG-портреты (опционально): список id в public/assets/portraits/manifest.json, например ["zhangir"]
-let pngList: Promise<string[]> | null = null;
-function hasPng(id: SpeakerId): Promise<boolean> {
-  pngList ??= fetch(`${BASE}assets/portraits/manifest.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
-    .catch(() => []);
-  return pngList.then((list) => list.includes(id));
+// Картинки-портреты (опционально) вместо SVG: public/assets/portraits/manifest.json,
+// формат { "abylai": "abylai.webp" } (старый формат — массив id, файл {id}.png)
+let imgList: Promise<Record<string, string>> | null = null;
+function portraitFile(id: SpeakerId): Promise<string | null> {
+  imgList ??= fetch(`${BASE}assets/portraits/manifest.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<string[] | Record<string, string>>) : {}))
+    .then((m) => (Array.isArray(m) ? Object.fromEntries(m.map((x) => [x, `${x}.png`])) : m))
+    .catch(() => ({}));
+  return imgList.then((m) => m[id] ?? null);
 }
 
-const SIDE: Record<SpeakerId, 'left' | 'right'> = { hero: 'left', aksakal: 'right', zhangir: 'right' };
-const BLIP: Record<SpeakerId, number> = { hero: 1.2, aksakal: 0.7, zhangir: 0.85 };
+/** Игроки слева, собеседники справа */
+const SIDE: Record<SpeakerId, 'left' | 'right'> = {
+  sarbaz: 'left', sabalaq: 'left', narrator: 'left',
+  aksakal: 'right', zhangir: 'right', zhalantos: 'right', tole: 'right', kaldan: 'right', sharysh: 'right', abylai: 'right',
+};
+const BLIP: Record<SpeakerId, number> = {
+  sarbaz: 1.15, sabalaq: 1.25, narrator: 0.8, aksakal: 0.7, zhangir: 0.85, zhalantos: 0.8, tole: 0.72, kaldan: 0.78, sharysh: 0.65, abylai: 0.82,
+};
 
 export class Cutscene {
   private root = el('div', 'cutscene');
@@ -97,8 +110,8 @@ export class Cutscene {
     }).finally(() => this.nextBtn.classList.remove('ready'));
   }
 
-  async play(ch: Chapter, sceneId: keyof Chapter['scenes']): Promise<QuizStats> {
-    const stats: QuizStats = { firstTry: 0, total: 0, learned: [], mistakes: [] };
+  /** Проиграть сцену главы. stats можно передать, чтобы копить результат по нескольким сценам */
+  async play(ch: Chapter, sceneId: string, stats: QuizStats = emptyStats()): Promise<QuizStats> {
     setPointerUI(true);
     this.root.classList.add('active');
     this.root.classList.remove('leaving');
@@ -130,6 +143,21 @@ export class Cutscene {
       case 'fx':
         await this.fx(step.fx);
         break;
+      case 'narration': {
+        this.hidePortraits();
+        this.nameEl.textContent = '';
+        this.dialog.classList.add('show', 'narration');
+        const text = L(step.text);
+        const voice = speak(step.id, text, 'narrator');
+        await this.type(text, 'narrator');
+        await this.waitAdvance(voice);
+        stopVoice();
+        this.dialog.classList.remove('narration');
+        break;
+      }
+      case 'choice':
+        await this.choose(ch, step, stats);
+        break;
       case 'line': {
         await this.showSpeaker(ch, step.speaker);
         const text = L(step.text);
@@ -153,7 +181,7 @@ export class Cutscene {
     requestAnimationFrame(() => layer.classList.add('in'));
     const old = Array.from(this.bgWrap.children).slice(0, -1);
     setTimeout(() => old.forEach((o) => o.remove()), 1200);
-    this.particles.start(id === 'yurt' ? 'dust' : 'embers');
+    this.particles.start(id === 'yurt' || id === 'pasture' ? 'dust' : 'embers');
   }
 
   private async showSpeaker(ch: Chapter, id: SpeakerId) {
@@ -163,21 +191,91 @@ export class Cutscene {
     if (this.slotSpeaker[side] !== id) {
       this.slotSpeaker[side] = id;
       slot.classList.remove('enter');
-      const usePng = await hasPng(id);
-      slot.innerHTML = usePng ? `<img src="${BASE}assets/portraits/${id}.png" alt="">` : portraitSvg(id);
+      const file = await portraitFile(id);
+      slot.innerHTML = file ? `<img class="framed" src="${BASE}assets/portraits/${file}" alt="">` : portraitSvg(id);
       void slot.offsetWidth;
       slot.classList.add('enter');
       sfx.whoosh();
     }
     slot.classList.add('active');
-    slot.classList.remove('dim');
+    slot.classList.remove('dim', 'gone');
     if (this.slotSpeaker[other]) {
       this.slots[other].classList.add('dim');
       this.slots[other].classList.remove('active');
     }
-    this.nameEl.textContent = L(ch.speakers[id]);
+    this.nameEl.textContent = L(ch.speakers[id] ?? { kk: '', ru: '', en: '' });
     this.nameEl.dataset.side = side;
     this.dialog.classList.add('show');
+  }
+
+  /** Закадровый текст: портреты уходят в тень */
+  private hidePortraits() {
+    for (const side of ['left', 'right'] as const) {
+      this.slots[side].classList.add('gone');
+      this.slots[side].classList.remove('active', 'talking');
+    }
+  }
+
+  /** «Принять / отказаться». Отказ: −1 Рух, затем остаётся только «принять» */
+  private async choose(ch: Chapter, step: Extract<Step, { type: 'choice' }>, stats: QuizStats) {
+    await this.showSpeaker(ch, step.speaker);
+    let declined = false;
+    for (;;) {
+      const prompt = L(step.prompt);
+      const voice = speak(declined ? `${step.id}_again` : step.id, prompt, step.speaker);
+      await this.type(prompt, step.speaker);
+      void voice;
+      const pick = await this.showButtons([
+        { text: step.accept, value: 'accept' },
+        { text: step.decline, value: 'decline', disabled: declined },
+      ]);
+      stopVoice();
+      this.hideOptions();
+      if (pick === 'accept') {
+        sfx.correct();
+        this.flash.className = 'cs-flash gold go';
+        await wait(500);
+        this.flash.className = 'cs-flash';
+        return;
+      }
+      declined = true;
+      stats.rukhDelta--;
+      sfx.wrong();
+      this.root.classList.add('glitch');
+      this.chip.innerHTML = `<span class="chip-rukh bad">−1 ${t('rukh')}</span> ${escapeHtml(t('decline_note'))}`;
+      this.chip.classList.add('show', 'bad');
+      await this.showVerdict(`−1 ${t('rukh')}`, 'bad');
+      this.root.classList.remove('glitch');
+      await wait(700);
+      this.chip.classList.remove('show', 'bad');
+    }
+  }
+
+  /** Крупные кнопки выбора (2 штуки) в зоне вариантов ответа */
+  private showButtons(items: { text: Localized; value: string; disabled?: boolean }[]): Promise<string> {
+    this.optionsEl.innerHTML = '';
+    this.optionsEl.className = 'cs-options two';
+    return new Promise((resolve) => {
+      items.forEach((it, pos) => {
+        const b = el('button', 'cs-opt');
+        b.style.setProperty('--i', String(pos));
+        b.innerHTML = `<span class="cs-opt-text">${escapeHtml(L(it.text))}</span><span class="dwell-fill"></span>`;
+        if (it.disabled) {
+          b.disabled = true;
+          b.classList.add('wrong', 'old');
+        } else {
+          b.dataset.dwell = '';
+          b.addEventListener('click', () => {
+            if (this.optionsEl.classList.contains('locked')) return;
+            this.optionsEl.classList.add('locked');
+            sfx.ui();
+            resolve(it.value);
+          });
+        }
+        this.optionsEl.appendChild(b);
+      });
+      requestAnimationFrame(() => this.optionsEl.classList.add('show'));
+    });
   }
 
   private type(text: string, speaker: SpeakerId): Promise<void> {

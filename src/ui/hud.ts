@@ -14,13 +14,14 @@ class Hud {
   private boss = el('div', 'hud-boss');
   private hint = el('div', 'hud-hint');
   private toastEl = el('div', 'hud-toast');
+  private shoutEl = el('div', 'hud-shout');
   private death = el('div', 'death');
 
   mount(parent: HTMLElement) {
     const top = el('div', 'hud-top');
     top.append(this.hearts, this.rukh, this.room);
     this.boss.innerHTML = `<div class="hud-boss-name"></div><div class="hud-boss-bar"><div class="hud-boss-fill"></div></div>`;
-    this.root.append(top, this.boss, this.hint, this.toastEl);
+    this.root.append(top, this.boss, this.hint, this.toastEl, this.shoutEl);
     parent.append(this.root, this.death);
   }
 
@@ -58,6 +59,14 @@ class Hud {
     this.toastEl.classList.remove('go');
     void this.toastEl.offsetWidth;
     this.toastEl.classList.add('go');
+  }
+
+  /** Боевой клич крупными буквами (поединок) */
+  shout(text: string) {
+    this.shoutEl.textContent = text;
+    this.shoutEl.classList.remove('go');
+    void this.shoutEl.offsetWidth;
+    this.shoutEl.classList.add('go');
   }
 
   /** Экран «Ты пал…» — без game over, сразу новая попытка */
