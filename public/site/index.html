@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QAQPA — Уақыт қақпасы · игра по истории Казахстана</title>
+<meta name="description" content="Браузерная игра по истории Казахстана: проживи ключевые моменты истории и подготовься к ЕНТ. Управление головой через веб-камеру — без рук." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!--
+  КАК ЗАПОЛНИТЬ САЙТ (для команды)
+  • Файлы (видео, фото, логотипы) кладите в public/site/media/
+  • Пустые места помечены блоками class="slot" и комментариями «СЮДА: ...»
+  • После правок: npm run build → npm run deploy. Сайт: https://qaqpa.github.io/qaqpa-game/site/
+  • Цифры в «Бенчмарках» и отзывы — только настоящие (свои замеры, свои тестировщики).
+-->
+<style>
+  :root {
+    --night: #0d0720; --indigo: #1b1240; --panel: #160f30; --gold: #f2c14e; --gold-2: #ffe7a0;
+    --sky: #5ff6ff; --text: #fff8ec; --muted: #b9b0d0; --line: rgba(242, 193, 78, 0.35);
+    --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M24,13 C24,5 20,1 15,2 C11,3 11,8 15,8 C17,8 17,5 15,5 M24,13 C24,5 28,1 33,2 C37,3 37,8 33,8 C31,8 31,5 33,5' fill='none' stroke='%23f2c14e' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M0,14 H48' stroke='%23f2c14e' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 500 20px/1.45 'Handjet', system-ui, sans-serif; letter-spacing: 0.02em; }
+  img { max-width: 100%; display: block; image-rendering: pixelated; }
+  a { color: var(--gold-2); }
+  .wrap { width: min(1160px, 92vw); margin: 0 auto; }
+
+  /* шапка */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(13, 7, 32, 0.9); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { font-weight: 800; font-size: 30px; letter-spacing: 0.08em; color: var(--gold); text-decoration: none; }
+  .nav nav { display: flex; gap: 22px; margin-left: auto; }
+  .nav nav a { color: var(--muted); text-decoration: none; font-size: 19px; }
+  .nav nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border-radius: 12px; font: 700 24px 'Handjet', sans-serif; text-decoration: none; cursor: pointer; border: 0; letter-spacing: 0.04em; }
+  .btn-play { background: linear-gradient(180deg, #ffe08a, var(--gold) 55%, #c48a22); color: #2a1404; box-shadow: 0 6px 0 #6a3a0a, 0 0 40px rgba(242, 193, 78, 0.35); transition: transform 0.1s; }
+  .btn-play:hover { transform: translateY(-2px); }
+  .btn-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #6a3a0a; }
+  .btn-ghost { background: transparent; color: var(--text); border: 2px solid var(--line); }
+  .nav .btn { padding: 8px 18px; font-size: 19px; box-shadow: 0 3px 0 #6a3a0a; }
+
+  /* первый экран */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url(img/hall.jpg) center 30% / cover; opacity: 0.2; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 7, 32, 0.2), var(--night) 92%); }
+  .hero .wrap { position: relative; z-index: 1; padding: 110px 0 90px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+  .kicker { color: var(--sky); font-size: 20px; letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { margin: 6px 0 4px; font-size: clamp(64px, 10vw, 128px); line-height: 0.9; letter-spacing: 0.06em; color: var(--gold); text-shadow: 0 6px 0 #3a1a08; }
+  .sub { font-size: clamp(26px, 3vw, 36px); color: var(--gold-2); margin: 0 0 16px; }
+  .lead { font-size: 23px; color: var(--muted); max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .note { font-size: 17px; color: var(--muted); margin-top: 14px; }
+  .statues { display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+  .statues img { height: 230px; width: auto; filter: drop-shadow(0 0 24px rgba(255, 200, 120, 0.35)); }
+  .statues img:nth-child(2) { height: 280px; }
+
+  /* секции */
+  section { padding: 90px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  h2 { font-size: clamp(40px, 5vw, 58px); margin: 0 0 6px; color: var(--gold); letter-spacing: 0.04em; }
+  h2 + .orn { width: 220px; height: 16px; background: var(--orn) repeat-x left / 48px 16px; margin-bottom: 30px; }
+  .grid { display: grid; gap: 22px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 28px; color: var(--gold-2); }
+  .card p { margin: 0; color: var(--muted); }
+  .icon { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .shot figcaption { padding: 10px 14px; background: var(--panel); color: var(--muted); font-size: 18px; }
+  .chapters .card { display: flex; gap: 18px; align-items: flex-end; }
+  .chapters img { height: 130px; width: auto; flex: none; }
+  .tag { display: inline-block; font-size: 16px; padding: 2px 10px; border-radius: 99px; background: rgba(95, 246, 255, 0.12); color: var(--sky); margin-bottom: 6px; }
+
+  /* пустые места под материалы команды */
+  .slot { border: 2px dashed rgba(242, 193, 78, 0.45); border-radius: 16px; background: repeating-linear-gradient(45deg, rgba(242, 193, 78, 0.04) 0 14px, transparent 14px 28px); color: var(--muted); display: grid; place-items: center; text-align: center; padding: 28px; min-height: 160px; font-size: 19px; }
+  .slot b { display: block; color: var(--gold-2); font-size: 24px; margin-bottom: 4px; }
+  .video { aspect-ratio: 16 / 9; min-height: 0; }
+  .metric .slot { min-height: 130px; }
+
+  /* финальный призыв */
+  .final { text-align: center; background: radial-gradient(ellipse at center, rgba(242, 193, 78, 0.12), transparent 60%); }
+  .final p { color: var(--muted); font-size: 23px; margin: 0 0 28px; }
+  footer { padding: 34px 0 50px; color: var(--muted); font-size: 17px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .g3, .g2 { grid-template-columns: 1fr; }
+    .nav nav { display: none; }
+    .statues img { height: 150px; } .statues img:nth-child(2) { height: 180px; }
+    .hero .wrap { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">QAQPA</a>
+    <nav>
+      <a href="#trailer">Трейлер</a>
+      <a href="#features">Фишки</a>
+      <a href="#chapters">Главы</a>
+      <a href="#benchmarks">Бенчмарки</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#team">Команда</a>
+    </nav>
+    <a class="btn btn-play" href="../">▶ Играть</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">История Казахстана · подготовка к ЕНТ</div>
+        <h1>QAQPA</h1>
+        <p class="sub">Уақыт қақпасы — Врата времени</p>
+        <p class="lead">Войди в Зал славы, выбери статую исторической личности и проживи её эпоху: катсцены, мини-квесты, бои и вопросы ЕНТ «Қазақстан тарихы». Играть можно головой через веб-камеру — без рук.</p>
+        <div class="cta">
+          <a class="btn btn-play" href="../">▶ Попробовать игру</a>
+          <a class="btn btn-ghost" href="#trailer">Смотреть трейлер</a>
+        </div>
+        <p class="note">Бесплатно, в браузере, без установки. Видео с камеры обрабатывается только у вас на устройстве и никуда не отправляется.</p>
+      </div>
+      <div class="statues">
+        <img src="../assets/statues/zhangir.png" alt="Статуя Жәңгір хана" />
+        <img src="../assets/statues/abylai.png" alt="Статуя Абылай хана" />
+        <img src="../assets/statues/bokeikhan.png" alt="Статуя Әлихана Бөкейхана" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ТРЕЙЛЕР -->
+  <section id="trailer">
+    <div class="wrap">
+      <h2>Трейлер</h2><div class="orn"></div>
+      <!-- СЮДА: трейлер. Вариант 1 — YouTube:
+           <iframe class="shot video" style="width:100%;border:0" src="https://www.youtube.com/embed/ID_ВИДЕО" allowfullscreen></iframe>
+           Вариант 2 — файл: <video class="shot video" style="width:100%" src="media/trailer.mp4" controls poster="img/hall.jpg"></video>
+           и удалите блок .slot ниже -->
+      <div class="slot video"><div><b>Здесь будет трейлер</b>видео-файл в media/trailer.mp4 или ссылка на YouTube</div></div>
+    </div>
+  </section>
+
+  <!-- ФИШКИ -->
+  <section id="features">
+    <div class="wrap">
+      <h2>Фишки</h2><div class="orn"></div>
+      <div class="grid g3">
+        <div class="card"><div class="icon">🙂</div><h3>Управление головой</h3><p>Веб-камера и MediaPipe: наклон головы — движение, открыть рот — подтвердить или ударить, взгляд с задержкой — выбрать ответ. Игру проходят без рук.</p></div>
+        <div class="card"><div class="icon">📜</div><h3>Вопросы ЕНТ</h3><p>После каждой главы — вопросы по «Қазақстан тарихы» с объяснением. Ошибки попадают в блокнот «Шежіре» для повторения.</p></div>
+        <div class="card"><div class="icon">🏛️</div><h3>Зал славы</h3><p>Статуи исторических личностей в хронологическом порядке. Подходишь к статуе — входишь в её эпоху.</p></div>
+        <div class="card"><div class="icon">⚔️</div><h3>Разные механики</h3><p>Оборона ущелья с таймером, поединок, загон верблюдов, развоз газет по аулам — у каждой главы свой мини-квест.</p></div>
+        <div class="card"><div class="icon">🌐</div><h3>Три языка</h3><p>Қазақша, русский, English. Шрифт с полным казахским алфавитом.</p></div>
+        <div class="card"><div class="icon">♿</div><h3>Доступность</h3><p>Крупные зоны выбора, скорость игры 50–100%, режим без камеры (клавиатура и мышь). Работает в обычном браузере.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГЛАВЫ -->
+  <section id="chapters" class="chapters">
+    <div class="wrap">
+      <h2>Главы</h2><div class="orn"></div>
+      <div class="grid g3">
+        <div class="card"><img src="../assets/statues/zhangir.png" alt="" /><div><span class="tag">1643</span><h3>Орбұлақ шайқасы</h3><p>Сарбаз Жәңгір хана: удержи ущелье до прихода батыров Жалаңтөса.</p></div></div>
+        <div class="card"><img src="../assets/statues/abylai.png" alt="" /><div><span class="tag">XVIII век</span><h3>Абылай хан</h3><p>От пастуха Сабалақа до поединка с Шарышем и боевого клича «Абылай!».</p></div></div>
+        <div class="card"><img src="../assets/statues/bokeikhan.png" alt="" /><div><span class="tag">1913–1917</span><h3>Әлихан Бөкейхан</h3><p>Газета «Қазақ», развоз номеров по аулам и рождение Алаша.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СКРИНШОТЫ -->
+  <section id="screens">
+    <div class="wrap">
+      <h2>Скриншоты</h2><div class="orn"></div>
+      <div class="grid g2">
+        <figure class="shot" style="margin:0"><img src="img/hall.jpg" alt="Зал славы" /><figcaption>Зал славы: играбельные статуи подсвечены</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="img/cutscene.jpg" alt="Катсцена с вопросом" /><figcaption>Катсцена: Жәңгір хан задаёт вопрос, 4 крупных варианта</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="img/defense.jpg" alt="Оборона ущелья" /><figcaption>Орбұлақ: оборона окопа с таймером</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="img/press.jpg" alt="Развоз газет" /><figcaption>Бөкейхан: развези газету «Қазақ» по аулам</figcaption></figure>
+      </div>
+      <!-- СЮДА: свои фото (например, как играют дети) — добавьте ещё <figure class="shot"> с media/фото.jpg -->
+    </div>
+  </section>
+
+  <!-- БЕНЧМАРКИ -->
+  <section id="benchmarks" class="metric">
+    <div class="wrap">
+      <h2>Бенчмарки</h2><div class="orn"></div>
+      <!-- СЮДА: только свои реальные замеры. Пример заполнения карточки:
+           <div class="card"><h3>60 FPS</h3><p>на ноутбуке ..., браузер Chrome</p></div> -->
+      <div class="grid g3">
+        <div class="slot"><div><b>FPS / производительность</b>замер на ваших устройствах</div></div>
+        <div class="slot"><div><b>Точность управления головой</b>результат вашего теста</div></div>
+        <div class="slot"><div><b>Результаты учеников</b>например, баллы до и после игры</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section id="reviews">
+    <div class="wrap">
+      <h2>Отзывы</h2><div class="orn"></div>
+      <!-- СЮДА: настоящие отзывы. Пример:
+           <div class="card"><p>«Текст отзыва»</p><h3 style="font-size:22px;margin-top:12px">Имя, 11 класс</h3></div> -->
+      <div class="grid g3">
+        <div class="slot"><div><b>Отзыв ученика</b>текст, имя, класс</div></div>
+        <div class="slot"><div><b>Отзыв учителя истории</b>текст, имя, школа</div></div>
+        <div class="slot"><div><b>Отзыв родителя / тестировщика</b>текст, имя</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОМАНДА -->
+  <section id="team">
+    <div class="wrap">
+      <h2>Команда</h2><div class="orn"></div>
+      <!-- СЮДА: фото и роли участников (media/team-имя.jpg) -->
+      <div class="grid g3">
+        <div class="slot"><div><b>Участник</b>фото, имя, роль</div></div>
+        <div class="slot"><div><b>Участник</b>фото, имя, роль</div></div>
+        <div class="slot"><div><b>Участник</b>фото, имя, роль</div></div>
+      </div>
+      <!-- СЮДА: ссылка на презентацию (PDF в media/presentation.pdf) -->
+      <div class="slot" style="margin-top:22px;min-height:110px"><div><b>Презентация</b>PDF в media/presentation.pdf</div></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Открой врата времени</h2>
+      <p>Подойдёт обычный ноутбук с веб-камерой. Без камеры — клавиатура и мышь.</p>
+      <a class="btn btn-play" href="../">▶ Попробовать игру</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAQPA · HACK-NARXOZ 2026 · трек Gamification in Education</span>
+    <span>Исторические тексты сверяются с учебником «Қазақстан тарихы»</span>
+  </div>
+</footer>
+
+</body>
+</html>
