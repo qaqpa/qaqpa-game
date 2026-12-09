@@ -7,3 +7,5 @@ public/mediapipe/
 *.docx
 *.pptx
 Messagefromnarxoz.txt
+
+__pycache__/
