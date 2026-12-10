@@ -16,6 +16,7 @@
 | Музыка (домбра, бубен, бурдон) и звуковые эффекты | `src/audio/` | синтезируются в браузере (Web Audio) |
 | Шрифт Handjet | Google Fonts | SIL Open Font License |
 | Сайт: фото фаундера, фото и видео пилота в школе №224, фото эксперта | `public/site/media/` | собственные фото команды, публикуются с разрешения автора (Алиев Ербол); фото эксперта — с его отзывом |
+| Трейлер сайта | `public/site/media/trailer.mp4` | смонтирован из записи нашей игры; музыка и звуки синтезированы кодом (домбра — Karplus-Strong), без чужих сэмплов |
 | Шрифты сайта Onest и JetBrains Mono | Google Fonts | SIL Open Font License |
 | Модель лица MediaPipe Face Landmarker | `public/mediapipe/` (скачивается скриптом) | Apache 2.0 (Google) |
 
