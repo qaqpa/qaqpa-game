@@ -15,6 +15,8 @@
 | Фоны катсцен (юрта, ущелье, пастбище, поле поединка) | `src/cutscene/backgrounds.ts`, `backgroundsExtra.ts` | оригинальный векторный SVG |
 | Музыка (домбра, бубен, бурдон) и звуковые эффекты | `src/audio/` | синтезируются в браузере (Web Audio) |
 | Шрифт Handjet | Google Fonts | SIL Open Font License |
+| Сайт: фото фаундера, фото и видео пилота в школе №224, фото эксперта | `public/site/media/` | собственные фото команды, публикуются с разрешения автора (Алиев Ербол); фото эксперта — с его отзывом |
+| Шрифты сайта Onest и JetBrains Mono | Google Fonts | SIL Open Font License |
 | Модель лица MediaPipe Face Landmarker | `public/mediapipe/` (скачивается скриптом) | Apache 2.0 (Google) |
 
 При добавлении картинок-портретов (`public/assets/portraits/` + запись в `manifest.json`) или mp3-озвучки (`public/assets/audio/{kk,ru}/`) допишите сюда источник и лицензию.
