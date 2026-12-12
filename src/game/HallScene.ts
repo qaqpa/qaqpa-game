@@ -1,5 +1,6 @@
 // Лобби «Зал славы»: коридор с нишами, в нишах статуи исторических личностей по хронологии.
 // Подходишь к статуе → карточка → вход в главу. Слева — выход в меню.
+// В последней нише стоит живой NPC — Шал Шежіреші: подходишь, жмёшь «Поговорить» → чат по истории.
 import Phaser from 'phaser';
 import { FACE, GAME_H, GAME_W } from '../config';
 import { input } from '../input/InputManager';
@@ -12,6 +13,10 @@ import { Hero } from './hero';
 import { applyGameSpeed } from './speed';
 import { makeActorTextures } from './actorTextures';
 import { HALL, hallWidth, makeHallBackground, makeLightTextures, makeStatue, makeTorch, statueX } from './hallTextures';
+import { drawCharacter, LOOKS } from './sprites';
+import { canvasTex } from './textures';
+import { portraitSvg } from '../cutscene/portraits';
+import { pixelate, withStyle } from '../cutscene/pixelate';
 
 const BASE = import.meta.env.BASE_URL;
 import { hallPlaques } from '../ui/hallPlaques';
@@ -20,6 +25,12 @@ const NEAR_X = 34; // насколько близко подойти к стат
 const NEAR_Y = 200; // и не дальше этой линии пола
 const START_Y = 214;
 const EXIT_X = 44;
+/** Шал Шежіреші стоит в нише сразу после последней статуи */
+export const SHAL_CHOICE = 'shal';
+const SHAL_IDX = () => statues.length;
+/** Размер Шала в нише: тот же портрет аксакала, что в катсценах, но в разрешении статуй */
+const SHAL_W = 84;
+const SHAL_H = 126;
 
 export class HallScene extends Phaser.Scene {
   private hero!: Hero;
@@ -47,8 +58,8 @@ export class HallScene extends Phaser.Scene {
   private async build() {
     makeActorTextures(this);
     makeTorch(this);
-    const W = hallWidth(statues.length);
-    makeHallBackground(this, 'hall-bg', statues.length);
+    const W = hallWidth(statues.length + 1); // +1 ниша для Шал Шежіреші
+    makeHallBackground(this, 'hall-bg', statues.length + 1);
     this.add.image(0, 0, 'hall-bg').setOrigin(0).setDepth(-1000);
 
     this.anims.create({ key: 'torch', frames: [{ key: 'torch0' }, { key: 'torch1' }], frameRate: 6, repeat: -1 });
@@ -63,11 +74,13 @@ export class HallScene extends Phaser.Scene {
       else this.lightStatue(x, img);
       // факелы между нишами
       const tx = x + HALL.step / 2;
-      if (i < statues.length - 1) {
+      if (i < statues.length) {
         this.add.sprite(tx, 64, 'torch0').play('torch').setDepth(-400);
         this.add.image(tx, 62, 'soft').setBlendMode(Phaser.BlendModes.ADD).setTint(0xff9a40).setAlpha(0.35).setScale(2.6).setDepth(-399);
       }
     });
+
+    await this.buildShal();
 
     // выход в меню (слева)
     this.add.image(EXIT_X - 14, 205, 'gate').setDepth(150);
@@ -81,6 +94,53 @@ export class HallScene extends Phaser.Scene {
 
     this.scene.sleep();
     this.readyResolve();
+  }
+
+  /** Шал Шежіреші: цветной «живой» старец в последней нише — дышит, моргает, над головой облачко «…» */
+  private async buildShal() {
+    let frames: [string, string];
+    try {
+      // портрет аксакала из катсцен → пиксель-арт размера статуи (2 кадра: обычный и моргает)
+      const svg = portraitSvg('aksakal');
+      const opts = { colors: 32, dither: 6, outline: '#16161c', shade: true };
+      const base = await pixelate(withStyle(svg, '.mouth-open{display:none}.lid{display:none}'), SHAL_W, SHAL_H, opts);
+      const blink = await pixelate(withStyle(svg, '.mouth-open{display:none}'), SHAL_W, SHAL_H, { ...opts, palette: base.palette });
+      for (const [k, r] of [['shal-npc0', base], ['shal-npc1', blink]] as const) {
+        if (this.textures.exists(k)) this.textures.remove(k);
+        this.textures.addCanvas(k, r.canvas);
+      }
+      frames = ['shal-npc0', 'shal-npc1'];
+    } catch {
+      // запасной вариант — обычный спрайт персонажа 24×24, увеличенный
+      if (!this.textures.exists('shal0')) drawCharacter(this, 'shal', LOOKS.shal);
+      frames = ['shal0', 'shal0'];
+    }
+    canvasTex(this, 'talk-bubble', 13, 11, (c) => {
+      c.fillStyle = '#140c14';
+      c.fillRect(1, 0, 11, 1); c.fillRect(0, 1, 1, 6); c.fillRect(12, 1, 1, 6); c.fillRect(1, 7, 11, 1);
+      c.fillRect(3, 8, 3, 1); c.fillRect(3, 9, 2, 1); c.fillRect(3, 10, 1, 1);
+      c.fillStyle = '#fff8ec';
+      c.fillRect(1, 1, 11, 6); c.fillRect(4, 8, 1, 1);
+      c.fillStyle = '#2a4a9a';
+      for (const x of [3, 6, 9]) c.fillRect(x, 3, 2, 2);
+    });
+    const x = statueX(SHAL_IDX());
+    const npc = this.add.image(x, HALL.nicheBottom, frames[0]).setOrigin(0.5, 1).setDepth(-500);
+    npc.setDisplaySize(SHAL_W, SHAL_H);
+    this.lightStatue(x, npc);
+    npc.clearTint();
+    // дыхание и моргание
+    const sy = npc.scaleY;
+    this.tweens.add({ targets: npc, scaleY: sy * 1.015, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.time.addEvent({
+      delay: 3200, loop: true,
+      callback: () => {
+        npc.setTexture(frames[1]);
+        this.time.delayedCall(140, () => npc.setTexture(frames[0]));
+      },
+    });
+    const bubble = this.add.image(x + 30, HALL.nicheTop + 16, 'talk-bubble').setScale(2).setDepth(-490);
+    this.tweens.add({ targets: bubble, y: bubble.y - 4, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
   /** Прожектор сверху, пятно на полу, пылинки в луче — играбельные статуи видно издалека */
@@ -123,6 +183,7 @@ export class HallScene extends Phaser.Scene {
   private buildLabels() {
     hallPlaques.set([
       ...statues.map((s, i) => ({ text: L(s.name), x: statueX(i), y: HALL.nicheBottom + 8, kind: s.chapter ? ('name' as const) : ('locked' as const) })),
+      { text: t('shal_title'), x: statueX(SHAL_IDX()), y: HALL.nicheBottom + 8, kind: 'name' as const },
       { text: `◀ ${t('hall_exit')}`, x: EXIT_X - 8, y: 186, kind: 'exit' as const },
     ]);
   }
@@ -156,7 +217,8 @@ export class HallScene extends Phaser.Scene {
       const rect = this.game.canvas.getBoundingClientRect();
       const wx = this.cameras.main.scrollX + ((input.mouse.x - rect.left) / rect.width) * GAME_W;
       const wy = ((input.mouse.y - rect.top) / rect.height) * GAME_H;
-      const i = statues.findIndex((_s, k) => Math.abs(statueX(k) - wx) < 30);
+      let i = statues.findIndex((_s, k) => Math.abs(statueX(k) - wx) < 30);
+      if (Math.abs(statueX(SHAL_IDX()) - wx) < 30) i = SHAL_IDX();
       if (i >= 0 && wy < HALL.wallBottom + 10) this.hero.walkTarget = { x: statueX(i), y: HALL.wallBottom + 20 };
     }
 
@@ -164,11 +226,11 @@ export class HallScene extends Phaser.Scene {
     const hx = this.hero.sprite.x, hy = this.hero.sprite.y;
     if (hx < EXIT_X) return this.finish('menu');
 
-    // ближайшая статуя
+    // ближайшая статуя (или Шал Шежіреші — индекс сразу после статуй)
     let idx = -1;
-    statues.forEach((_s, i) => {
+    for (let i = 0; i <= SHAL_IDX(); i++) {
       if (Math.abs(statueX(i) - hx) < NEAR_X && hy < NEAR_Y) idx = i;
-    });
+    }
     if (idx !== this.nearIdx) {
       this.nearIdx = idx;
       this.standMs = 0;
@@ -178,6 +240,7 @@ export class HallScene extends Phaser.Scene {
       statueCard.hide();
       return;
     }
+    if (idx === SHAL_IDX()) return this.nearShal(mv, deltaMs);
     const s = statues[idx];
     const chapter = s.chapter;
     statueCard.show(s, chapter ? progress.chaptersDone[chapter]?.stars ?? 0 : 0, () => chapter && this.finish(chapter));
@@ -193,6 +256,23 @@ export class HallScene extends Phaser.Scene {
       const p = this.standMs / (FACE.dwellMs * 1.3);
       statueCard.setProgress(p);
       if (p >= 1) this.finish(chapter);
+    } else {
+      this.standMs = 0;
+      statueCard.setProgress(0);
+    }
+  }
+
+  /** Рядом с Шал Шежіреші: карточка «Поговорить», Enter / рот / стояние перед ним открывают разговор */
+  private nearShal(mv: { x: number; y: number }, deltaMs: number) {
+    const talk = () => this.finish(SHAL_CHOICE);
+    statueCard.showNpc(SHAL_CHOICE, t('shal_title'), t('shal_sub'), t('shal_talk'), talk);
+    if (input.consumeConfirm()) return talk();
+    const still = Math.hypot(mv.x, mv.y) < 0.15;
+    if (input.faceActive && still) {
+      this.standMs += deltaMs;
+      const p = this.standMs / (FACE.dwellMs * 1.3);
+      statueCard.setProgress(p);
+      if (p >= 1) talk();
     } else {
       this.standMs = 0;
       statueCard.setProgress(0);

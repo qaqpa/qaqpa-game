@@ -483,3 +483,40 @@ html, body { height: 100dvh; }
   .sc-enter { margin-top: 4px; min-width: 0; font-size: 15px; }
   .sc-locked { font-size: 14px; }
 }
+
+/* ───── Шал Шежіреші (ИИ-летописец, кнопка «Шежіре» в меню) ───── */
+.shal { gap: 1.4vh; justify-content: flex-start; padding-top: 3vh; }
+.shal .screen-title { margin: 0; }
+.shal-main { display: flex; gap: 2vw; align-items: flex-end; width: min(1100px, 96vw); flex: 1; min-height: 0; }
+.shal-portrait { height: min(42vh, 360px); aspect-ratio: 2 / 3; image-rendering: pixelated; flex-shrink: 0; filter: drop-shadow(0 0 24px rgba(242, 193, 78, 0.25)); }
+.shal-log { flex: 1; height: 100%; max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px; }
+.shal-msg { max-width: 88%; padding: 12px 16px; border-radius: 14px; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.35; user-select: text; white-space: pre-wrap; }
+.shal-msg.shal { align-self: flex-start; background: var(--glass); border: 1px solid rgba(242, 193, 78, 0.45); color: var(--text); }
+.shal-msg.user { align-self: flex-end; background: rgba(95, 246, 255, 0.14); border: 1px solid rgba(95, 246, 255, 0.4); }
+.shal-msg.thinking { font-style: italic; animation: shal-think 1.4s ease-in-out infinite; }
+@keyframes shal-think { 50% { opacity: 0.45; } }
+.shal-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(1100px, 96vw); }
+.shal-preset { min-width: 0; font-size: clamp(14px, 1.3vw, 19px); padding: 0.6em 0.8em; }
+.shal-form { display: flex; gap: 10px; width: min(1100px, 96vw); }
+.shal-input { flex: 1; min-width: 0; font-family: var(--font); font-size: clamp(17px, 1.6vw, 22px); color: var(--text); background: rgba(10, 4, 20, 0.75); border: 2px solid rgba(242, 193, 78, 0.4); border-radius: 12px; padding: 0 16px; outline: none; user-select: text; }
+.shal-input:focus { border-color: var(--gold); }
+.shal-send { min-width: 0; }
+.shal-bottom { display: flex; gap: 12px; }
+.shal-note { font-size: 14px; opacity: 0.7; text-align: center; }
+.shal .btn:disabled { opacity: 0.5; cursor: wait; }
+@media (max-height: 540px) {
+  .shal { gap: 1vh; padding-top: 1.5vh; }
+  .shal .screen-title { font-size: 7vh; }
+  .shal .screen-title::after { height: 10px; margin-top: 4px; background-size: auto 10px; }
+  .shal-portrait { height: 34vh; }
+  .shal-log { max-height: 40vh; }
+  .shal-msg { font-size: 15px; padding: 8px 12px; }
+  .shal-preset { font-size: 13px; min-height: 0; padding: 0.4em 0.5em; }
+  .shal-input { font-size: 15px; }
+  .shal-bottom .btn, .shal-send { min-height: 0; padding: 0.4em 1em; font-size: 15px; }
+  .shal-note { font-size: 11px; }
+}
+@media (max-width: 700px) {
+  .shal-presets { grid-template-columns: repeat(2, 1fr); }
+  .shal-portrait { display: none; }
+}

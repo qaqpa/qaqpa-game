@@ -89,5 +89,22 @@
   "fs_enter": "Fullscreen",
   "fs_exit": "Exit fullscreen",
   "fs_ios": "To play fullscreen: Share → Add to Home Screen",
-  "rotate_hint": "Rotate your device to landscape"
+  "rotate_hint": "Rotate your device to landscape",
+  "shal_title": "Shal Shezhireshi",
+  "shal_greeting": "Assalaumagaleikum, balam! I am Shal Shezhireshi, keeper of the steppe chronicles. Ask me about the history of Kazakhstan, and I will tell you what I remember.",
+  "shal_placeholder": "Ask about the history of Kazakhstan…",
+  "shal_send": "Ask",
+  "shal_thinking": "Shal is leafing through the scrolls…",
+  "shal_notebook": "Mistakes notebook",
+  "shal_disclaimer": "Shal’s answers are AI-generated and may contain mistakes. Check them against your textbook.",
+  "shal_err_nokey": "Shal’s scrolls are locked: the AI key (VITE_GEMINI_API_KEY) is not set.",
+  "shal_err_limit": "Eh, balam, old Shal is tired of questions. Rest a minute and ask again.",
+  "shal_err_network": "The wind carried my voice away… Check your internet and ask again.",
+  "shal_err_blocked": "My scrolls say nothing about that, balam. Ask me about batyrs and khans instead.",
+  "shal_q1": "How was the Kazakh Khanate founded?",
+  "shal_q2": "Why is the Battle of Orbulak famous?",
+  "shal_q3": "Who was Abylai Khan?",
+  "shal_q4": "What was the Alash party?",
+  "shal_sub": "Keeper of chronicles · ask about history",
+  "shal_talk": "Talk"
 }

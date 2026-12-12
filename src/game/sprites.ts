@@ -199,4 +199,9 @@ export const LOOKS: Record<string, Look> = {
     skin: '#d8a07c', skinD: '#a8765a', hair: '#1a1214', head: 'helmet', hat: '#a0a6b6', hatD: '#5a5e6c', tassel: '#e8c040',
     robe: '#5a1e2a', robeL: '#7a3a44', robeD: '#2a0c12', trim: '#e8c040', belt: '#e8c040', pants: '#2a1a1a', boots: '#1a1010', beard: true, armor: true, broad: true,
   },
+  // Шал Шежіреші — седой старец-летописец в синем шапане (NPC в Зале славы, как аксакал из катсцен)
+  shal: {
+    skin: '#ecc09c', skinD: '#c08a6a', hair: '#f2f0ea', head: 'kalpak', hat: '#2c4a9a', hatD: '#1c3070', hatTrim: '#f2c14e',
+    robe: '#2a4a9a', robeL: '#4a6ac0', robeD: '#18306a', trim: '#f2c14e', belt: '#f2c14e', pants: '#2a2236', boots: '#4a3020', beard: true,
+  },
 };

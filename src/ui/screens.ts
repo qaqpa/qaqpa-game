@@ -10,6 +10,7 @@ import { setMusic } from '../audio/music';
 import { button, el, escapeHtml, wait } from './dom';
 import { setPointerUI } from './dwell';
 import { attachPreview, detachToMini } from './camPreview';
+import { showShezhireshi } from './shezhireshi';
 
 let layer: HTMLElement;
 let current: HTMLElement | null = null;
@@ -178,6 +179,12 @@ export function showCalibration(): Promise<boolean> {
     };
     void run();
   });
+}
+
+// ───────────── Шал Шежіреші (NPC в Зале славы, ИИ-летописец) ─────────────
+export function showShal(back: () => void) {
+  const open = () => showShezhireshi({ mount: show, back, notebook: () => showShezhire(open) });
+  open();
 }
 
 // ───────────── Шежіре (блокнот ошибок) ─────────────

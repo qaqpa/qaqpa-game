@@ -11,7 +11,8 @@ import { setMusic } from './audio/music';
 import { usesCamera } from './save/state';
 import { tracker } from './face/FaceTracker';
 import { setPointerUI } from './ui/dwell';
-import { hideScreens, showCalibration, showMenu, showResults } from './ui/screens';
+import { hideScreens, showCalibration, showMenu, showResults, showShal } from './ui/screens';
+import { SHAL_CHOICE } from './game/HallScene';
 import { showScene } from './game/stage';
 import { playOrbulak } from './flows/orbulak';
 import { playAbylai } from './flows/abylai';
@@ -59,8 +60,16 @@ async function toHall() {
   showScene('hall');
   const choice = await scenes.hall.enter();
   busy = false;
+  if (choice === SHAL_CHOICE) return toShal();
   if (choice === 'menu' || !PLAY[choice]) return toMenu();
   await playChapter(choice);
+}
+
+/** Разговор с Шал Шежіреші (NPC в Зале славы); «Назад» возвращает в зал */
+function toShal() {
+  showScene('dungeon');
+  scenes.dungeon.showAttract();
+  showShal(() => void toHall());
 }
 
 async function playChapter(id: string) {

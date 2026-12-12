@@ -43,6 +43,21 @@ class StatueCard {
     this.root.classList.add('show');
   }
 
+  /** Карточка NPC (Шал Шежіреші): имя, подпись и кнопка «Поговорить» */
+  showNpc(id: string, name: string, sub: string, label: string, onTalk: () => void) {
+    if (this.currentId === id) return;
+    this.currentId = id;
+    this.banner.classList.add('under-card');
+    this.root.innerHTML = `<div class="sc-name">${escapeHtml(name)}</div><div class="sc-era">${escapeHtml(sub)}</div>`;
+    const b = el('button', 'btn btn-primary sc-enter');
+    b.innerHTML = `<span class="btn-label">💬 ${escapeHtml(label)}</span><span class="dwell-fill"></span>`;
+    b.dataset.dwell = '';
+    b.addEventListener('click', onTalk);
+    this.root.appendChild(b);
+    this.btn = b;
+    this.root.classList.add('show');
+  }
+
   /** Прогресс «стояния» перед статуей (0..1) — заполняет кнопку */
   setProgress(p: number) {
     this.btn?.style.setProperty('--dwell', String(Math.min(1, Math.max(0, p))));
