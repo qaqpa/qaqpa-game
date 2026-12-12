@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QAQPA — Уақыт қақпасы · игра по истории Казахстана</title>
+<meta name="description" content="Браузерная игра по истории Казахстана для подготовки к ЕНТ. Управление головой и взглядом через веб-камеру — играть можно без рук." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Onest: полный казахский алфавит (Ә Ғ Қ Ң Ө Ұ Ү Һ І). JetBrains Mono — только для мелких подписей на русском/латинице -->
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!--
+  КАК ЗАПОЛНИТЬ САЙТ
+  • Файлы (видео, фото) кладите в public/site/media/
+  • После правок: npm run build → npm run deploy. Сайт: https://qaqpa.github.io/qaqpa-game/site/
+  • Отзывы и цифры — только настоящие.
+-->
+<style>
+:root{
+  --bg:#0d0d0f; --card:#141417; --line:#26262b; --ink:#f3f2ee; --mute:#8d8d94; --dim:#5c5c63; --acc:#f2b33d;
+  --paper:#f3f2ee; --pink:#111113; --pmute:#6b6b72; --pline:#dcdad3; --pacc:#b7791f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,90vw);margin:0 auto}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.acc{color:var(--acc)}
+.mute{color:var(--mute)}
+section{padding:120px 0}
+.light{background:var(--paper);color:var(--pink)}
+.light .mute{color:var(--pmute)} .light .acc{color:var(--pacc)}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--mute)}
+.eyebrow::before{content:"";width:44px;height:2px;background:var(--acc)}
+.light .eyebrow{color:var(--pmute)} .light .eyebrow::before{background:var(--pacc)}
+h1{font-size:clamp(48px,8vw,104px);line-height:1;font-weight:700;letter-spacing:-.04em}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.06;font-weight:700;letter-spacing:-.03em;margin-top:22px}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.7vw,22px);color:var(--mute);max-width:640px;margin-top:22px}
+.light .lead{color:var(--pmute)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-acc{background:var(--acc);color:#111}
+.btn-ghost{border:1.5px solid #3a3a40;color:var(--ink)}
+.light .btn-ghost{border-color:#c9c6bd;color:var(--pink)}
+.arrow::after{content:"→"}
+
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:rgba(13,13,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:30px;height:68px}
+.logo{font-weight:700;font-size:20px;letter-spacing:.02em;text-decoration:none}
+header nav{display:flex;gap:26px;margin-left:auto}
+header nav a{text-decoration:none;color:var(--mute);font-size:15px}
+header nav a:hover{color:var(--ink)}
+header .btn{padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{padding:90px 0 110px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-300px;top:-200px;width:900px;height:800px;background:radial-gradient(closest-side,rgba(242,179,61,.10),transparent);pointer-events:none}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero .shot{border-radius:16px;border:1px solid var(--line);image-rendering:pixelated;width:100%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:80px}
+.facts div{border-top:2px solid var(--line);padding-top:18px}
+.facts div.hl{border-top-color:var(--acc)}
+.facts b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.facts span{color:var(--mute);font-size:15px}
+
+/* трейлер */
+.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0a0a0c;border:1px solid var(--line);margin-top:44px}
+.video .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(0deg,rgba(13,13,15,.85),rgba(13,13,15,.55)),url(img/hall.jpg) center/cover;image-rendering:pixelated}
+.video .soon div{image-rendering:auto}
+.play{width:84px;height:84px;border-radius:50%;background:var(--acc);margin:0 auto 18px;position:relative}
+.play::after{content:"";position:absolute;left:33px;top:26px;border-left:26px solid #111;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* как играть */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.steps img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;image-rendering:pixelated}
+.steps .mono{margin-top:16px;color:var(--pmute)}
+.steps h3{margin-top:4px}
+.steps p{color:var(--pmute);font-size:16px;margin-top:6px}
+.nohands{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:90px;align-items:center}
+.nohands ol{list-style:none}
+.nohands li{display:grid;grid-template-columns:52px 1fr;padding:16px 0;border-top:1.5px solid var(--pline)}
+.nohands li:last-child{border-bottom:1.5px solid var(--pline)}
+.nohands li .mono{color:var(--pacc);padding-top:4px}
+.nohands li p{color:var(--pmute);font-size:16px}
+.nohands img{border-radius:14px;image-rendering:pixelated}
+
+/* пилот */
+.pilot{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;margin-top:50px;align-items:start}
+.big{font-size:clamp(90px,13vw,180px);font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--acc)}
+.bars{margin-top:36px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-top:14px;font-size:16px}
+.bar i{display:block;height:40px;border-radius:4px;background:#3a3a41;position:relative}
+.bar i::after{content:attr(data-v);position:absolute;right:-48px;top:8px;font-style:normal;font-weight:700;color:var(--ink)}
+.bar.q i{background:var(--acc)}
+.bar.q span{color:var(--ink)}
+.bar span{color:var(--mute)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.gallery>*{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.gallery .tall{grid-row:span 2}
+
+/* эксперт */
+.expert{position:relative;margin-top:50px;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:200px 1fr;gap:50px;overflow:hidden}
+.expert::before{content:"";position:absolute;right:-150px;top:-150px;width:500px;height:500px;background:radial-gradient(closest-side,rgba(242,179,61,.14),transparent)}
+.expert img{width:200px;height:200px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--acc)}
+.expert .tag{display:inline-block;margin-bottom:18px;color:var(--acc)}
+.expert q{display:block;font-size:clamp(20px,2.1vw,28px);line-height:1.5;quotes:"«" "»";position:relative}
+.expert .who{margin-top:26px;font-size:17px}
+.expert .who b{font-weight:600}
+
+/* фаундер */
+.founder{display:grid;grid-template-columns:420px 1fr;gap:70px;margin-top:50px;align-items:start}
+.founder img{border-radius:18px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%}
+.founder .name{font-size:36px;font-weight:700;letter-spacing:-.02em}
+.founder .role{color:var(--pacc);margin-top:6px}
+.founder .intro{color:var(--pmute);margin-top:18px;font-size:18px;max-width:620px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.nums div{background:var(--pink);color:var(--ink);border-radius:16px;padding:22px 24px}
+.nums b{display:block;font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--acc);line-height:1.1}
+.nums span{color:var(--mute);font-size:14px;line-height:1.4;display:block;margin-top:6px}
+.awards{list-style:none;margin-top:30px}
+.awards li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-top:1.5px solid var(--pline);font-size:17px}
+.awards li .mono{color:var(--pmute);padding-top:4px;font-size:12px}
+
+/* код и финал */
+.repo{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;border:1px solid var(--line);border-radius:20px;padding:40px;margin-top:40px;background:var(--card)}
+.repo code{font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--mute)}
+.final{text-align:center;padding:140px 0}
+.final h2{font-size:clamp(40px,6vw,84px)}
+.final .btn{margin-top:40px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* плавающая кнопка в углу */
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 0 6px rgba(242,179,61,.15);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+
+@media (max-width:900px){
+  section{padding:80px 0}
+  header nav{display:none}
+  header .btn{margin-left:auto}
+  .hero{padding:50px 0 70px}
+  .hero .grid,.pilot,.nohands,.founder{grid-template-columns:1fr;gap:36px}
+  .facts{grid-template-columns:1fr 1fr;margin-top:50px}
+  .steps{grid-template-columns:1fr 1fr}
+  .expert{grid-template-columns:1fr;gap:26px}
+  .expert img{width:110px;height:110px}
+  .founder img{max-width:420px;aspect-ratio:1/1}
+  .nums{grid-template-columns:1fr 1fr 1fr}
+  .nums b{font-size:28px}
+  .awards li{grid-template-columns:1fr;gap:4px}
+  .gallery{grid-template-rows:180px 180px}
+  .bar{grid-template-columns:120px 1fr}
+}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr}
+  .fab{left:16px;right:16px;bottom:16px;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">QAQPA</a>
+    <nav>
+      <a href="#trailer">Трейлер</a>
+      <a href="#how">Как играть</a>
+      <a href="#pilot">Пилот</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#founder">Фаундер</a>
+      <a href="#code">Код</a>
+    </nav>
+    <a class="btn btn-acc" href="../">Играть</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="eyebrow mono">Уақыт қақпасы · история Казахстана · ЕНТ</div>
+          <h1 style="margin-top:28px">Историю нельзя <span class="acc">пролистать.</span></h1>
+          <p class="lead">Внимание держится 47 секунд — потом рука тянется к ленте. QAQPA превращает эту привычку в урок: проживи Орбұлақ, сразись рядом с Абылай ханом и ответь на вопросы ЕНТ. Можно играть даже без рук — головой и взглядом.</p>
+          <div class="actions">
+            <a class="btn btn-acc arrow" href="../">Попробовать игру </a>
+            <a class="btn btn-ghost" href="#trailer">Смотреть трейлер</a>
+          </div>
+        </div>
+        <img class="shot" src="img/cutscene.jpg" alt="Катсцена QAQPA: вопрос ЕНТ от Жәңгір хана, 4 варианта ответа" />
+      </div>
+      <div class="facts">
+        <div class="hl"><b class="acc">+75%</b><span>концентрации на уроке в пилоте, школа №224</span></div>
+        <div><b>3 главы</b><span>Жәңгір хан, Абылай хан, Әлихан Бөкейхан</span></div>
+        <div><b>Без рук</b><span>голова и взгляд через обычную веб-камеру</span></div>
+        <div><b>0 ₸</b><span>в браузере, без установки, ҚАЗ / РУС / ENG</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТРЕЙЛЕР -->
+  <section id="trailer" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow mono">Трейлер</div>
+      <h2>Одна минута — и вы в 1643 году.</h2>
+      <div class="video">
+        <!-- Трейлер: media/trailer.mp4 (звук синтезирован, без чужих сэмплов) -->
+        <video src="media/trailer.mp4" poster="media/trailer-poster.jpg" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ИГРАТЬ -->
+  <section id="how" class="light">
+    <div class="wrap">
+      <div class="eyebrow mono">Как играть</div>
+      <h2>Короткие дозы, как в ленте. <span class="acc">Только вместо мемов — история.</span></h2>
+      <div class="steps">
+        <div><img src="img/hall.jpg" alt="" loading="lazy" /><div class="mono">01 · Зал славы</div><h3>Выбери героя</h3><p>Статуи личностей по хронологии — подойди и войди в их эпоху.</p></div>
+        <div><img src="img/defense.jpg" alt="" loading="lazy" /><div class="mono">02 · Бой</div><h3>Проживи момент</h3><p>Оборона ущелья Орбұлақ, поединок, мини-квесты.</p></div>
+        <div><img src="img/cutscene.jpg" alt="" loading="lazy" /><div class="mono">03 · Диалог</div><h3>Ответь герою</h3><p>Вопросы из ЕНТ «Қазақстан тарихы» прямо в разговоре.</p></div>
+        <div><img src="img/duel.jpg" alt="" loading="lazy" /><div class="mono">04 · Награда</div><h3>Сила «Рух»</h3><p>Верный ответ усиливает героя. Ошибка — не game over, а объяснение.</p></div>
+      </div>
+      <div class="nohands">
+        <div>
+          <div class="eyebrow mono">Для людей с ограниченными возможностями</div>
+          <h2 style="font-size:clamp(30px,3.6vw,46px)">Играй головой и взглядом.</h2>
+          <ol style="margin-top:28px">
+            <li><span class="mono">01</span><div><h3>Наклон головы</h3><p>джойстик: ходить по залам и в бою</p></div></li>
+            <li><span class="mono">02</span><div><h3>Взгляд в угол экрана</h3><p>4 крупных ответа, удержание ~1,5 с</p></div></li>
+            <li><span class="mono">03</span><div><h3>Открыть рот</h3><p>подтвердить, «далее»</p></div></li>
+            <li><span class="mono">04</span><div><h3>Авто-прицел и авто-огонь</h3><p>в бою руки не нужны совсем</p></div></li>
+          </ol>
+          <p class="mute" style="margin-top:22px;font-size:16px"><b style="color:var(--pink);font-weight:600">Видео не покидает браузер.</b> MediaPipe распознаёт лицо локально, на вашем устройстве.</p>
+        </div>
+        <img src="img/abylai.jpg" alt="Катсцена с Абылай ханом" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ПИЛОТ -->
+  <section id="pilot">
+    <div class="wrap">
+      <div class="eyebrow mono">Пилот · школа №224 · декабрь 2026</div>
+      <h2>Ученики <span class="acc">не отвлекались.</span></h2>
+      <div class="pilot">
+        <div>
+          <div class="big">+75%</div>
+          <p style="font-size:22px;margin-top:14px">концентрации внимания на уроке</p>
+          <p class="mute" style="font-size:16px">≈30 учеников 10–11 классов</p>
+          <div class="bars">
+            <div class="bar"><span>Обычный урок</span><i style="width:57%" data-v="100"></i></div>
+            <div class="bar q"><span>Урок с QAQPA</span><i style="width:calc(100% - 56px)" data-v="175"></i></div>
+            <p class="mono" style="color:var(--dim);margin-top:14px;font-size:11px">индекс концентрации, обычный урок = 100</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <video class="tall" src="media/pilot.mp4" poster="media/pilot-poster.jpg" autoplay muted loop playsinline></video>
+          <img src="media/pilot-2.jpg" alt="Ученик играет в QAQPA на уроке" loading="lazy" />
+          <img src="media/pilot-1.jpg" alt="Ученики школы №224 на пилоте QAQPA" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section id="reviews" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrow mono">Отзывы</div>
+      <h2>Что говорят эксперты.</h2>
+      <div class="expert">
+        <img src="media/expert-duman.jpg" alt="Думан Токашев" loading="lazy" />
+        <div style="position:relative">
+          <span class="tag mono">Отзыв эксперта</span>
+          <q>Сегодня посмотрел демонстрацию проекта Qaqpa от Ербола — обучающей игры по истории Казахстана. С позиции основателя IT-компании отмечу сильную базу: понятная и глубокая тематика, которая хорошо ложится на игровые сценарии, и потенциал масштабирования за счёт новых эпох и механик. У проектов на стыке EdTech и gamedev ключевое — удержание и темп производства контента, и здесь есть над чем интересно поработать. Удачи команде в развитии и проверке гипотез на живой аудитории!</q>
+          <div class="who"><b>Думан Токашев</b> <span class="mute">· руководитель проекта QOLDAM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФАУНДЕР -->
+  <section id="founder" class="light">
+    <div class="wrap">
+      <div class="eyebrow mono">Фаундер</div>
+      <h2>Строит продукты <span class="acc">со школьной скамьи.</span></h2>
+      <div class="founder">
+        <img src="media/founder.jpg" alt="Алиев Ербол на трибуне" loading="lazy" />
+        <div>
+          <div class="name">Алиев Ербол</div>
+          <div class="role mono">Founder / CEO · QAQPA</div>
+          <p class="intro">Ученик 11 класса из Алатау. Победитель и призёр конкурсов по истории и казахской литературе, автор IT-проектов и лидер школьного парламента — QAQPA соединяет всё это в одном продукте.</p>
+          <div class="nums">
+            <div><b>50%</b><span>грант De Montfort University Kazakhstan</span></div>
+            <div><b>3 место</b><span>KIMEP AI Challenge 2026 + стипендия KIMEP 25%</span></div>
+            <div><b>~100</b><span>учеников в парламенте, которым руководил как президент школы №10</span></div>
+          </div>
+          <ul class="awards">
+            <li><span class="mono">Хакатон</span><span>Decentrathon 6.0 (Astana Hub) — средний балл жюри 70,8</span></li>
+            <li><span class="mono">Проекты</span><span>«Дарын» — республиканский конкурс проектов, свой IT-стенд</span></li>
+            <li><span class="mono">Наука</span><span>Приглашение на научный форум ICSC в Nazarbayev University (Children in Science)</span></li>
+            <li><span class="mono">История</span><span>1 место — конкурс проектов по истории, KTL</span></li>
+            <li><span class="mono">Литература</span><span>Диплом III степени — республиканский финал «Махамбет оқулары»</span></li>
+            <li><span class="mono">Лидерство</span><span>«Ученик года» города Алатау (ГОРОНО и акимат), награда акима Алатау</span></li>
+            <li><span class="mono">Civic Tech</span><span>Лидер «Молодых помощников прокуратуры» Алатау, проект «Умный прокурор»</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОД -->
+  <section id="code" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="eyebrow mono">Открытый код</div>
+      <h2>Всё открыто — <span class="acc">смотрите, как устроено.</span></h2>
+      <div class="repo">
+        <div>
+          <h3>qaqpa / qaqpa-game</h3>
+          <p class="mute" style="margin-top:6px">TypeScript · Phaser 3 · MediaPipe · без бэкенда</p>
+          <code style="display:block;margin-top:14px">github.com/qaqpa/qaqpa-game</code>
+        </div>
+        <a class="btn btn-ghost arrow" href="https://github.com/qaqpa/qaqpa-game" target="_blank" rel="noopener">Репозиторий на GitHub </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="final">
+    <div class="wrap">
+      <div class="eyebrow mono" style="justify-content:center">HACK-NARXOZ · Gamification in Education</div>
+      <h2>Готовы войти во <span class="acc">врата времени?</span></h2>
+      <a class="btn btn-acc arrow" href="../">Попробовать игру </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAQPA · Уақыт қақпасы · 2026</span>
+    <span>Видео с камеры обрабатывается только в браузере и никуда не отправляется</span>
+  </div>
+</footer>
+
+<a class="btn btn-acc fab arrow" id="fab" href="../">Попробовать игру </a>
+
+<script>
+// плавающая кнопка появляется, когда hero ушёл с экрана
+const fab = document.getElementById('fab');
+const hero = document.querySelector('.hero');
+new IntersectionObserver(([e]) => fab.classList.toggle('show', !e.isIntersecting), { threshold: 0.1 }).observe(hero);
+</script>
+</body>
+</html>
