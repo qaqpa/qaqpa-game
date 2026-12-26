@@ -9,3 +9,7 @@ public/mediapipe/
 Messagefromnarxoz.txt
 
 __pycache__/
+
+# стенд разработчика
+lab.html
+src/souls/lab.ts
