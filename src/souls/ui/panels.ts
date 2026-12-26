@@ -175,7 +175,9 @@ export class Panels {
   pause(o: { inLevel: boolean }): Promise<'resume' | 'home' | 'quit' | 'reset'> {
     return new Promise((done) => {
       const draw = () => {
-        const p = this.show('pause', (e) => e.code === 'Escape' && !e.repeat && done('resume'));
+        const p = this.show('pause', (e) => {
+          if (e.code === 'Escape' && !e.repeat) done('resume');
+        });
         const left = el('div', 'sl-btns');
         left.append(button(t('souls_resume'), () => done('resume'), 'btn btn-primary'));
         if (o.inLevel) left.append(button(t('souls_rest_home'), () => done('home'), 'btn'));

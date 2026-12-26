@@ -48,7 +48,7 @@ export class Sky {
   }
 
   /** Освещение окружения из этого неба */
-  environment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  environment(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
     const pm = new THREE.PMREMGenerator(renderer);
     const s = new THREE.Scene();
     const clone = this.mesh.clone();
@@ -60,7 +60,7 @@ export class Sky {
     const rt = pm.fromScene(s, 0.02, 1, 2000);
     pm.dispose();
     clone.material.dispose();
-    return rt.texture;
+    return rt;
   }
 
   dispose() {

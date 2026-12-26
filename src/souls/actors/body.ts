@@ -277,7 +277,9 @@ const geo = (key: string, spec: () => LayerSpec, detail: number) => {
   if (!g) {
     const s = spec();
     s.cell /= detail;
-    cache.set(k, (g = sculpt(s)));
+    g = sculpt(s);
+    g.userData.shared = true;
+    cache.set(k, g);
   }
   return g;
 };

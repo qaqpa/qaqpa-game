@@ -301,6 +301,8 @@ export class Figure {
     this.cape?.dispose();
     this.group.removeFromParent();
     this.cape?.mesh.removeFromParent();
+    // тела общие для всех воинов одного облика (кэш в body.ts), снаряжение — своё
+    for (const m of [...this.meshes, this.flask]) if (!m.geometry.userData.shared) m.geometry.dispose();
     (this.meshes[0] as THREE.SkinnedMesh).skeleton?.dispose();
   }
 }

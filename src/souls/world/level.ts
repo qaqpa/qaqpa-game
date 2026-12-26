@@ -104,7 +104,7 @@ export class Level {
     this.root.add(this.sky.mesh);
     const env = this.sky.environment(renderer);
     this.owned.push(env, this.sky);
-    scene.environment = env;
+    scene.environment = env.texture;
     scene.environmentIntensity = L.env;
 
     // карта высот и расстояний до коридора

@@ -17,6 +17,7 @@ import { Enemy } from './combat/enemy';
 import { Fighter } from './combat/fighter';
 import { Player } from './combat/player';
 import { BOSSES, TYPES } from './combat/roster';
+import { clearBodyCache } from './actors/body';
 import { rod, merge } from './actors/gear';
 import { air } from './engine/atmosphere';
 import { Materials } from './engine/materials';
@@ -221,6 +222,8 @@ export class SoulsGame {
       const rolls = new THREE.Mesh(merge([rod([-0.16, 0.17, 0.08], [0.18, 0.17, 0.08], 0.022), rod([-0.16, -0.14, -0.09], [0.18, -0.14, -0.09], 0.022)]), wood);
       g.add(sheet, rolls);
       g.position.set(p.x, this.level.heightAt(p.x, p.z) + 1, p.z);
+      this.level.own(sheet.geometry);
+      this.level.own(rolls.geometry);
       this.scene.add(g);
       this.pageMeshes.set(p.id, g);
     }
@@ -821,6 +824,7 @@ export class SoulsGame {
     soulsInput.detach();
     this.stopAmbience?.();
     this.unload();
+    clearBodyCache();
     this.materials.dispose();
     this.post.dispose();
     this.touch.dispose();

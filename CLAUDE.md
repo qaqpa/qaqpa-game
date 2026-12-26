@@ -17,6 +17,7 @@
 ## Стек
 - **Vite + TypeScript (strict) + Phaser 3**
 - **@mediapipe/tasks-vision**, `FaceLandmarker` с iris-точками, `outputFaceBlendshapes: true` и `outputFacialTransformationMatrixes: true` (поза головы)
+- **Three.js** — только для 3D-режима «Рух сынағы» (`src/souls/`), грузится отдельным файлом по кнопке в меню
 - Без бэкенда. Прогресс, настройки и язык хранятся в `localStorage`.
 - Деплой: статика на **GitHub Pages** или **Vercel**. Камера работает только по HTTPS, а оба хостинга его дают.
 - Новые зависимости добавляй только при реальной необходимости.
@@ -41,22 +42,31 @@ src/
   game/HallScene.ts       # лобби «Зал славы»; HerdScene.ts — пастух; DuelScene.ts — поединок
   game/stage.ts           # переключение Phaser-сцен (одна активна, остальные спят)
   game/textures.ts        # процедурный пиксель-арт (без файлов-ассетов)
+  souls/                  # 3D-режим «Рух сынағы» (Three.js): Отырар → Орбұлақ → Сабалақ пен Шарыш
+    index.ts, game.ts     #   вход (ленивая загрузка) и главный цикл: уровни, костры, врата, боссы, сюжет
+    camera.ts, audio.ts   #   камера от третьего лица; звуки и эмбиент (синтез)
+    engine/               #   качество, материалы, небо, туман, постэффекты, частицы — всё процедурное
+    actors/               #   воины: SDF-тела, риг, IK-позы, снаряжение, плащ, облики (looks.ts)
+    world/                #   Level + уровни hub, otrar, orbulak, steppe
+    combat/               #   Player, Enemy (и боссы), Battle, приёмы (moves.ts), характеристики (roster.ts)
+    ui/                   #   HUD, окна (вопрос, костёр, пауза), сенсорные кнопки, souls.css
   cutscene/               # движок катсцен (DOM), SVG-портреты, SVG-фоны, частицы, заставки
   input/InputManager.ts   # единый слой ввода: клавиатура/мышь и камера → игровые команды
+  input/soulsInput.ts     # ввод 3D-режима (часть слоя ввода): клавиши, мышь, геймпад, касания, лицо
   face/FaceTracker.ts     # MediaPipe: камера, калибровка, сглаживание, жест «открыть рот»
   ui/                     # экраны меню, HUD, dwell-выбор взглядом, превью камеры,
                           # touchControls.ts (джойстик для телефонов), fullscreen.ts (полный экран, «поверните»)
   audio/                  # синтез SFX (в т.ч. звук печати текста), процедурная музыка (домбра)
   i18n/                   # строки UI: kk.json, ru.json, en.json + t() и L()
-  content/                # главы (orbulak.json, abylai.json), статуи (hall.json), типы и проверка
-  save/state.ts           # настройки и прогресс (localStorage)
+  content/                # главы (orbulak.json, abylai.json, souls.json — 3D-режим), статуи (hall.json), типы и проверка
+  save/state.ts           # настройки и прогресс (localStorage); save/souls.ts — прогресс 3D-режима
 public/assets/
   portraits/              # картинки-портреты вместо SVG, список в manifest.json: { "abylai": "abylai.webp" }
 public/mediapipe/         # генерируется скриптом scripts/setup-mediapipe.mjs (в .gitignore)
 docs/GAME_DESIGN.md
 ASSETS.md                 # источник и лицензия КАЖДОГО ассета
 ```
-- В dev-режиме сцена доступна из консоли как `window.__qaqpa.dungeon` (для отладки).
+- В dev-режиме сцена доступна из консоли как `window.__qaqpa.dungeon` (для отладки), 3D-режим — как `window.__souls` (`__souls.debug` — герой, бой, уровень, ввод).
 
 ## Архитектурные правила
 - Телефоны и планшеты: экранный джойстик и кнопки (`ui/touchControls.ts`) тоже идут через `InputManager`; при касаниях авто-прицел и авто-огонь, как в режиме камеры. Стили для низких экранов — блок `@media (max-height: 540px)` в `style.css`.

@@ -25,7 +25,13 @@ class SoulsInput {
   private off: (() => void)[] = [];
   /** захват мыши недоступен (например, игра во фрейме): камеру крутим с зажатой кнопкой */
   private lockFailed = false;
+  /** захват мыши хоть раз удался: тогда отказ временный (браузер не даёт захват сразу после Esc) */
+  private lockWorks = false;
+  /** мышь сейчас захвачена игрой, и отпускали её не мы */
+  private held = false;
   active = false;
+  /** когда управление включили: более ранние нажатия (например, Esc, закрывший паузу) не считаются */
+  private since = 0;
   /** последнее устройство — для подсказок на экране */
   device: 'keys' | 'pad' | 'touch' | 'face' = 'keys';
 
@@ -37,7 +43,7 @@ class SoulsInput {
       this.off.push(() => window.removeEventListener(type, fn, opts));
     };
     on('keydown', (e) => {
-      if (!this.active) return;
+      if (!this.active || e.timeStamp < this.since) return;
       if (['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!e.repeat && KEY[e.code]) this.press(KEY[e.code]);
       this.codes.add(e.code);
@@ -68,8 +74,13 @@ class SoulsInput {
     canvas.addEventListener('contextmenu', menu);
     this.off.push(() => canvas.removeEventListener('contextmenu', menu));
     const wasLocked = () => {
-      // Esc отпускает мышь — ставим паузу
-      if (!document.pointerLockElement && this.active) this.press('pause');
+      if (document.pointerLockElement) {
+        this.held = this.lockWorks = true;
+        return;
+      }
+      // Esc отпускает мышь — ставим паузу (если отпустили сами, held уже снят)
+      if (this.held && this.active) this.press('pause');
+      this.held = false;
     };
     document.addEventListener('pointerlockchange', wasLocked);
     this.off.push(() => document.removeEventListener('pointerlockchange', wasLocked));
@@ -96,19 +107,21 @@ class SoulsInput {
     if (!this.canvas || input.touchActive || input.faceActive || this.lockFailed) return;
     try {
       const p = this.canvas.requestPointerLock() as unknown as Promise<void> | undefined;
-      p?.catch?.(() => (this.lockFailed = true));
+      p?.catch?.(() => (this.lockFailed = !this.lockWorks));
     } catch {
       this.lockFailed = true;
     }
   }
 
   free() {
+    this.held = false;
     if (document.pointerLockElement) document.exitPointerLock();
   }
 
   /** Включить/выключить (меню, катсцены). Очередь команд очищается */
   setActive(on: boolean) {
     this.active = on;
+    this.since = performance.now();
     this.release();
     if (!on) this.free();
   }
