@@ -300,6 +300,7 @@ export class SoulsGame {
     const p = this.player, l = this.level!;
     const f = p.forward(V(0, 0, 0)), at = p.pos;
     const ch = souls.chapters[id];
+    let credits = false; // титры финала не должны перекрываться названием места
     const fly = () => {
       const side = V(f.z, 0, -f.x);
       const a = at.clone().addScaledVector(f, 13).addScaledVector(side, 2.4).setY(at.y + 6.5), b = at.clone().addScaledVector(f, -4.6).addScaledVector(side, -0.6).setY(at.y + 2);
@@ -310,6 +311,7 @@ export class SoulsGame {
       if (add(save.seen, 'hub')) await this.scenePlay(souls.hub.first, fly);
       else if (save.done.length >= 3 && add(save.seen, 'final')) {
         await this.scenePlay(souls.hub.final, () => this.rig.play({ from: V(-9, l.heightAt(0, 0) + 5, -9), to: V(0, 2.5, 8) }, { from: V(3, l.heightAt(0, 0) + 2.2, -5), to: m.pos.clone().setY(m.pos.y + 1.5) }, 14));
+        credits = true;
         this.hud.title(t('souls_credits'), t('souls_credits_sub'), 'win', 7);
         snd.bell();
       }
@@ -320,7 +322,7 @@ export class SoulsGame {
     if (this.disposed) return;
     this.endScene();
     const again = id === 'hub' ? L(souls.hub.title) : L(ch.title);
-    if (id === 'hub' || !this.battle.time || this.battle.time > 2) setTimeout(() => !this.disposed && this.hud.title(again, ch ? ch.year : '', 'area', 4), 200);
+    if (!credits && (id === 'hub' || !this.battle.time || this.battle.time > 2)) setTimeout(() => !this.disposed && this.hud.title(again, ch ? ch.year : '', 'area', 4), 200);
     this.tut = save.seen.includes('tut') ? 99 : 0;
     if (this.tut === 0) this.hud.showHint(fill('souls_tut_move'), 9);
   }

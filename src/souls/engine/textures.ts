@@ -36,7 +36,7 @@ const DEF: Record<SurfaceId, string> = {
   vec4 C(vec2 u,float h){ float m=fb(u,4.,5); float p=max(peb(u,29.,.74),peb(u+.3,11.,.9)); vec3 c=mix(vec3(.12,.09,.065),vec3(.33,.26,.18),m*.65+h*.4); c=mix(c,vec3(.31,.285,.25)*(.6+.8*fb(u,16.,3)),smoothstep(.15,.5,p)*.75); return vec4(c,.96-.1*p); }`,
   grass: `#define S 3.2
   float bl(vec2 u,vec2 f){ return vn(u*f+vec2(fb(u,8.,2)*3.,0.),max(f.x,f.y)); }
-  float H(vec2 u){ float a=max(bl(u,vec2(128.,24.)),bl(u.yx+.3,vec2(128.,20.))); a=max(a,.9*vn(vec2(u.x+u.y,u.x-u.y)*vec2(96.,16.)+fb(u,8.,2)*4.,96.)); return a*.5+.35*fb(u,10.,6)+.15*fb(u,96.,2); }
+  float H(vec2 u){ float d=fb(u,28.,5); vec2 w=u+vec2(fb(u,8.,3),fb(u+.4,8.,3))*.09; float a=smoothstep(.55,.95,bl(w,vec2(96.,14.)))*smoothstep(.4,.62,fb(u+.2,14.,3)); return d*.6+a*.22+.18*fb(u,90.,2); }
   vec4 C(vec2 u,float h){ float m=fb(u,5.,5); vec3 c=mix(vec3(.09,.085,.035),vec3(.36,.31,.13),h*.7+m*.3); c=mix(c,vec3(.17,.23,.08),smoothstep(.45,.65,m)*.55); return vec4(c,.95); }`,
   path: `#define S 4.5
   float gr(vec2 u,float per,float th){ vec2 w=wp(u,16.,.09); vec3 v=voro(w,per); float r=.16+.3*fract(v.z*13.7); return smoothstep(r,r*.35,v.x+.22*(fb(u,64.,2)-.5))*step(th,v.z)*r*2.; }
