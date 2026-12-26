@@ -31,14 +31,16 @@ const DEF: Record<SurfaceId, string> = {
   float H(vec2 u){ vec2 w=wp(u,4.,.12); vec3 v=voro(w,5.); float r=rg(w,4.,6); float st=fb(vec2(u.x*.5,u.y*3.+fb(u,4.,3)*.5),4.,4); return r*.45+smoothstep(0.,.35,v.y-v.x)*.3+st*.25; }
   vec4 C(vec2 u,float h){ float m=fb(u,3.,5); vec3 c=mix(vec3(.17,.15,.14),vec3(.47,.43,.39),h); c=mix(c,vec3(.36,.29,.22),smoothstep(.5,.75,m)*.55); c=mix(c,vec3(.17,.2,.11),smoothstep(.55,.8,fb(u+.3,6.,5))*.5*h); return vec4(c,.93-.15*h); }`,
   ground: `#define S 5.
-  float peb(vec2 u,float per,float th){ vec3 v=voro(wp(u,8.,.05),per); return smoothstep(.0,.35,v.y-v.x)*smoothstep(.62,.2,v.x)*step(th,v.z)*(.45+.55*fract(v.z*7.)); }
-  float H(vec2 u){ return fb(u,8.,6)*.6+rg(u,12.,4)*.15+peb(u,26.,.62)*.22+peb(u+.3,11.,.86)*.3; }
-  vec4 C(vec2 u,float h){ float m=fb(u,4.,5); float p=max(peb(u,26.,.62),peb(u+.3,11.,.86)); vec3 c=mix(vec3(.12,.09,.065),vec3(.33,.26,.18),m*.65+h*.4); c=mix(c,vec3(.31,.285,.25)*(.6+.8*fb(u,16.,3)),smoothstep(.15,.5,p)*.75); return vec4(c,.96-.1*p); }`,
-  grass: `#define S 4.
-  float H(vec2 u){ float s=0.; for(int i=0;i<4;i++){ float a=float(i)*.8; vec2 q=u+float(i)*.21; s=max(s,vn(vec2(q.x*64.+fb(q,8.,2)*6.,q.y*10.*(1.+float(i))),64.)*(.6+.4*fb(q,8.,3))); } return s; }
+  float peb(vec2 u,float per,float th){ vec3 v=voro(wp(u,14.,.1),per); float r=.2+.4*fract(v.z*17.3); return smoothstep(.0,.3,v.y-v.x)*smoothstep(r,r*.3,v.x+.25*(fb(u,64.,2)-.5))*step(th,v.z)*(.35+.65*fract(v.z*7.)); }
+  float H(vec2 u){ return fb(u,8.,6)*.6+rg(u,12.,4)*.15+peb(u,29.,.74)*.22+peb(u+.3,11.,.9)*.3; }
+  vec4 C(vec2 u,float h){ float m=fb(u,4.,5); float p=max(peb(u,29.,.74),peb(u+.3,11.,.9)); vec3 c=mix(vec3(.12,.09,.065),vec3(.33,.26,.18),m*.65+h*.4); c=mix(c,vec3(.31,.285,.25)*(.6+.8*fb(u,16.,3)),smoothstep(.15,.5,p)*.75); return vec4(c,.96-.1*p); }`,
+  grass: `#define S 3.2
+  float bl(vec2 u,vec2 f){ return vn(u*f+vec2(fb(u,8.,2)*3.,0.),max(f.x,f.y)); }
+  float H(vec2 u){ float a=max(bl(u,vec2(128.,24.)),bl(u.yx+.3,vec2(128.,20.))); a=max(a,.9*vn(vec2(u.x+u.y,u.x-u.y)*vec2(96.,16.)+fb(u,8.,2)*4.,96.)); return a*.5+.35*fb(u,10.,6)+.15*fb(u,96.,2); }
   vec4 C(vec2 u,float h){ float m=fb(u,5.,5); vec3 c=mix(vec3(.09,.085,.035),vec3(.36,.31,.13),h*.7+m*.3); c=mix(c,vec3(.17,.23,.08),smoothstep(.45,.65,m)*.55); return vec4(c,.95); }`,
   path: `#define S 4.5
-  float H(vec2 u){ vec3 v=voro(u,30.); return fb(u,6.,6)*.6+smoothstep(.35,.05,v.x)*step(.75,v.z)*.35+.1*vn(vec2(u.x*8.,u.y*64.),64.); }
+  float gr(vec2 u,float per,float th){ vec2 w=wp(u,16.,.09); vec3 v=voro(w,per); float r=.16+.3*fract(v.z*13.7); return smoothstep(r,r*.35,v.x+.22*(fb(u,64.,2)-.5))*step(th,v.z)*r*2.; }
+  float H(vec2 u){ return fb(u,6.,7)*.62+gr(u,19.,.86)*.3+gr(u+.37,43.,.8)*.2+.12*fb(u,96.,2); }
   vec4 C(vec2 u,float h){ float m=fb(u,4.,5); vec3 c=mix(vec3(.2,.16,.115),vec3(.43,.35,.26),m*.5+h*.5); return vec4(c,.97-.25*smoothstep(.55,.35,m)); }`,
   brick: `#define S 6.
   vec4 B(vec2 u){ vec2 g=vec2(8.,20.); vec2 p=u*g+vec2(fb(u,8.,3),fb(u+.5,8.,3))*.16-.08; float row=floor(p.y); p.x+=mod(row,2.)*.5; vec2 i=floor(p),f=fract(p); vec2 e=min(f,1.-f)/vec2(g.y/g.x*.6,1.); float d=min(e.x*2.2,e.y); return vec4(smoothstep(.02,.16,d),hh(mod(vec2(i.x,row),g)+7.),f); }

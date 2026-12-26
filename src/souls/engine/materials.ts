@@ -142,11 +142,32 @@ export class Materials {
       patch(new THREE.MeshStandardMaterial({ color, roughness, metalness, emissive, emissiveIntensity, side: THREE.DoubleSide }), { key: 'plain' }));
   }
 
+  /** Ряды войска вдали: цвет лежит в вершинах */
+  crowd(): THREE.MeshStandardMaterial {
+    return this.cached('crowd', () => patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }), { key: 'crowd' }));
+  }
+
+  /** Горный ручей: рябь двух масштабов, пена у берегов */
+  water(): THREE.MeshStandardMaterial {
+    return this.cached('water', () =>
+      patch(new THREE.MeshStandardMaterial({ color: 0x24383c, roughness: 0.06, metalness: 0, transparent: true, opacity: 0.86 }), {
+        key: 'water',
+        vertPars: 'varying vec2 vWat;',
+        vertex: 'vWat=uv;',
+        fragPars: `varying vec2 vWat; ${GLSL_NOISE} float wh_(vec2 p){ float t=uTime; return vnoise(vec3(p.x*3.,p.y*2.+t*2.6,t*.5))*.6+vnoise(vec3(p.x*8.,p.y*5.+t*4.5,t))*.4; }`,
+        color: `vec2 wp_=vec2(vWat.x*3.4,vWat.y*3.); float w0_=wh_(wp_); float sh_=min(vWat.x,1.-vWat.x); float foam_=smoothstep(.2,.03,sh_+(w0_-.5)*.2)+smoothstep(.72,.9,w0_)*.8;
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.75,.8,.8),clamp(foam_,0.,1.)*.75); diffuseColor.a*=smoothstep(0.,.1,sh_);`,
+        rough: 'roughnessFactor=mix(roughnessFactor,.8,clamp(foam_,0.,1.));',
+        normal: `{ float e_=.03; vec2 g_=vec2(wh_(wp_+vec2(e_,0.))-w0_,wh_(wp_+vec2(0.,e_))-w0_)/e_; normal=normalize((viewMatrix*vec4(normalize(vec3(-g_.x*.16,1.,-g_.y*.16)),0.)).xyz); }`,
+      }));
+  }
+
   /** Полотно с орнаментом: флаги, ковры, щиты (нужны uv) */
   fabric(color: THREE.ColorRepresentation, trim: THREE.ColorRepresentation, repeat: [number, number], wave = 0): THREE.MeshStandardMaterial {
     return this.cached(`f:${color}:${trim}:${repeat}:${wave}`, () => {
       const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide });
       mat.defines = { ...mat.defines, USE_UV: '' };
+      mat.userData.uv = true;
       return patch(mat, {
         key: `fabric${wave > 0}`,
         uniforms: { tO: { value: this.ornament }, uTrim: { value: new THREE.Color(trim) }, uRep: { value: new THREE.Vector2(...repeat) }, uWave: { value: wave } },

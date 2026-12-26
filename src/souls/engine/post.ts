@@ -48,8 +48,8 @@ export class Post {
         vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b));
         float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831; float o=0.; float R=clamp(pr/-p.z,.004,.16);
         for(int i=0;i<12;i++){ float f=(float(i)+.5)/12.; float an=a+float(i)*2.39996; vec2 q=vUv+vec2(cos(an),sin(an)*(px.y/px.x))*R*sqrt(f)*vec2(1.,1.);
-          vec3 v=vp(q)-p; float dd=dot(v,v); o+=max(0.,dot(v,n)-.02-.0015*-p.z)/(dd+.06)*step(dd,1.6); }
-        gl_FragColor=vec4(clamp(1.-o*.17,0.,1.),-p.z,0.,1.); }`, { d: { value: null }, ip: { value: new THREE.Matrix4() }, px: { value: new THREE.Vector2() }, pr: { value: 0.35 } });
+          vec3 v=vp(q)-p; float dd=dot(v,v); o+=max(0.,dot(v,n)-.02-.0015*-p.z)/(dd+.05)*max(0.,1.-dd*.9); }
+        gl_FragColor=vec4(clamp(1.-o*.2,0.,1.),-p.z,0.,1.); }`, { d: { value: null }, ip: { value: new THREE.Matrix4() }, px: { value: new THREE.Vector2() }, pr: { value: 0.35 } });
 
   private final = pass(`uniform sampler2D t,b,ao,rs; uniform vec2 apx,res; uniform float uAO,uB,uR,uE,uSat,uCon,uHurt,uFade,uBlack,uTime; uniform vec3 uS,uL; uniform vec4 sun; uniform vec3 uFogSun;
       vec3 aces(vec3 x){ x=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*x; x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.4329510)+.238081); return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*x,0.,1.); }
