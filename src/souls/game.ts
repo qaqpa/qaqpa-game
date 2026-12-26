@@ -502,7 +502,7 @@ export class SoulsGame {
     void this.hud.say([ch.rage], { bark: true });
     if (boss.boss!.rage === 'guards')
       for (const s of [-1, 1]) {
-        const e = new Enemy('dzSword', { ...TYPES.sword, hp: 45, ruh: 10 }, this.materials, this.scene, 0.45, { kit: 'dzSword', type: 'sword', x: 0, z: 0, elite: false });
+        const e = new Enemy('dzSword', { ...TYPES.sword, hp: 38, damage: 11, ruh: 10 }, this.materials, this.scene, 0.45, { kit: 'dzSword', type: 'sword', x: 0, z: 0, elite: false });
         e.post(boss.pos.x + s * 5, Math.min(boss.pos.z + 4, this.level!.def.boss!.z + 12), Math.PI, this.level!);
         this.battle.enemies.push(e);
         e.wake(this.battle, false);
@@ -836,6 +836,6 @@ export class SoulsGame {
 
   /** Для автотестов и отладки (только в режиме разработки) */
   get debug() {
-    return { game: this, save, player: this.player, battle: this.battle, level: this.level, rig: this.rig, info: this.renderer.info.render, hud: this.hud, panels: this.panels, boss: this.boss, busy: this.busy, quality: this.qid };
+    return { game: this, save, player: this.player, battle: this.battle, level: this.level, rig: this.rig, info: this.renderer.info.render, hud: this.hud, panels: this.panels, boss: this.boss, busy: this.busy, quality: this.qid, input: soulsInput };
   }
 }

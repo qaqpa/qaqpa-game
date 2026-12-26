@@ -35,6 +35,6 @@ export interface BossDef extends Brain {
 
 export const BOSSES: Record<string, BossDef> = {
   otrar: { kit: 'bossOtrar', hp: 640, damage: 21, walk: 1.5, run: 4, poise: 150, stance: 'great', ring: 4.6, ruh: 700, rage: 'volley', moves: ['gSweep', 'gCombo', 'gSlam', 'gThrust'], moves2: ['gCombo', 'gSlam', 'gSpin', 'gLeap', 'gThrust'] },
-  orbulak: { kit: 'bossOrbulak', hp: 720, damage: 21, walk: 1.6, run: 4.3, poise: 150, stance: 'spear', ring: 5, ruh: 900, rage: 'guards', moves: ['pThrust', 'pSweep', 'gThrust'], moves2: ['pThrust', 'pSweep', 'gSpin', 'gLeap'] },
+  orbulak: { kit: 'bossOrbulak', hp: 660, damage: 18, walk: 1.6, run: 4.3, poise: 150, stance: 'spear', ring: 5, ruh: 900, rage: 'guards', moves: ['pThrust', 'pSweep', 'gThrust'], moves2: ['pThrust', 'pSweep', 'gSpin', 'gLeap'] },
   steppe: { kit: 'sharysh', hp: 840, damage: 24, walk: 1.6, run: 4.4, poise: 165, stance: 'great', ring: 4.8, ruh: 1200, rage: 'fury', moves: ['gCombo', 'gSweep', 'gSlam', 'gThrust', 'gLeap'], moves2: ['gCombo', 'gSpin', 'gLeap', 'gThrust', 'gSlam'] },
 };

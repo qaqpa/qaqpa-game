@@ -221,7 +221,9 @@ export class Player extends Fighter {
       const act = this.act;
       if (!act || act.upper) {
         const w = this.wish(camYaw);
-        guard = inp.block && !act && this.drained <= 0;
+        // в режиме камеры щит поднимается сам, когда рядом замахиваются
+        const threat = inp.face && this.stamina > 22 && b.enemies.some((e) => e.attacking && !e.dead && e.pos.distanceTo(this.pos) < SOULS.assist.guardRange + e.radius);
+        guard = (inp.block || threat) && !act && this.drained <= 0;
         const wasSprint = this.sprinting;
         this.sprinting = (inp.sprint || (inp.face && !this.lock && w.len > 0.93)) && w.len > 0.6 && !guard && !act && (this.stamina > (wasSprint ? 0 : 15));
         speed = (this.sprinting ? P.sprint : guard ? P.guardSpeed : act ? P.walk : w.len < 0.55 ? P.walk : P.run) * (w.len > 0.12 ? 1 : 0);
@@ -260,7 +262,7 @@ export class Player extends Fighter {
     const t = this.lock;
     if (t && !t.dead) {
       const d = t.pos.distanceTo(this.pos) - t.radius;
-      if (d < (t.stunned ? 2.9 : a.attackRange) && this.stamina > P.cost.light && (this.autoWait <= 0 || t.stunned) && !soulsInput.peek('roll')) {
+      if (d < (t.stunned ? 2.9 : a.attackRange) && this.stamina > P.cost.light + 18 && (this.autoWait <= 0 || t.stunned) && (t.stunned || t.act?.t === undefined || !b.enemies.some((e) => e.attacking && e.pos.distanceTo(this.pos) < a.guardRange)) && !soulsInput.peek('roll')) {
         soulsInput.press('light');
         this.autoWait = this.combo === 2 ? 1 : 0.35;
       }

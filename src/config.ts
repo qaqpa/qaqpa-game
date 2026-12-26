@@ -144,8 +144,8 @@ export const SOULS = {
     attackers: 2, // сколько врагов нападают одновременно
     attackPause: [1.1, 2.3] as [number, number],
   },
-  /** упрощения для управления камерой: удары и захват цели автоматические, урон меньше */
-  assist: { damageTaken: 0.45, attackRange: 2.3, healBelow: 0.4, interactHold: 1.2 },
+  /** упрощения для управления лицом: удары, щит и захват цели автоматические, урон меньше, нападают по одному */
+  assist: { damageTaken: 0.3, attackers: 1, guardRange: 5, attackRange: 2.3, healBelow: 0.4, interactHold: 1.2 },
   lockRange: 17,
   camera: { dist: 4.3, height: 1.62, side: 0.42, fov: 56, mouse: 0.0024, pad: 2.6, touch: 0.006 },
 };

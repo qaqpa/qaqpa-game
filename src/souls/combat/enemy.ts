@@ -2,6 +2,7 @@
 // Босс — тот же воин с другим набором приёмов и второй фазой.
 import * as THREE from 'three';
 import { SOULS } from '../../config';
+import { soulsInput } from '../../input/soulsInput';
 import type { Materials } from '../engine/materials';
 import { angleDelta, damp } from '../engine/noise';
 import { Trail } from '../engine/particles';
@@ -192,7 +193,7 @@ export class Enemy extends Fighter {
     // вторая фаза
     if (this.boss && this.phase2) this.rage(dt, b);
 
-    const slot = this.boss || this.brain.stance === 'bow' || b.attackers < SOULS.enemy.attackers;
+    const slot = this.boss || this.brain.stance === 'bow' || b.attackers < (soulsInput.face ? SOULS.assist.attackers : SOULS.enemy.attackers);
     if (this.wait <= 0 && slot && facing) {
       const list = this.phase2 && this.boss ? this.boss.moves2 : br.moves;
       const ok = list.map((id) => ({ id, m: move(id) })).filter(({ m }) => dist >= (m.from ?? 0) + (m.from ? this.radius : 0) && dist <= (m.to ?? 3) + this.radius * 0.6);
@@ -205,7 +206,7 @@ export class Enemy extends Fighter {
     }
     // ── шаги: сблизиться, держать дистанцию или кружить ──
     if (br.stance === 'bow') {
-      if (dist < 5) this.go(dir + Math.PI, br.walk * 1.25, dt);
+      if (dist < 3.4 && fromHome < 7) this.go(dir + Math.PI, br.walk * 0.8, dt);
       else if (dist > 17 || !b.level.sees(this.pos, p.pos)) this.go(dir, br.run, dt);
       else this.go(dir + (Math.PI / 2) * this.side, 0.5, dt);
       return;
