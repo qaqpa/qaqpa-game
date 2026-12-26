@@ -47,7 +47,7 @@ const withSfx = (fn: () => void) => () => {
 };
 
 // ───────────── Главное меню ─────────────
-export function showMenu(actions: { play: () => void }) {
+export function showMenu(actions: { play: () => void; souls: () => void }) {
   setMusic('calm');
   const s = el('div', 'screen menu');
   s.innerHTML = `
@@ -59,7 +59,8 @@ export function showMenu(actions: { play: () => void }) {
     <div class="tagline">${t('tagline')}</div>`;
   const btns = el('div', 'menu-buttons');
   btns.append(
-    button(`⚔ ${t('play')}`, withSfx(actions.play), 'btn btn-primary btn-big'),
+    button(`🔥 ${t('souls_mode')}<small>${t('souls_mode_note')}</small>`, withSfx(actions.souls), 'btn btn-primary btn-big btn-souls'),
+    button(`⚔ ${t('play')}`, withSfx(actions.play), 'btn btn-big'),
     button(`⚙ ${t('settings')}`, withSfx(() => showSettings(() => showMenu(actions))), 'btn'),
     button(`📜 ${t('shezhire')}`, withSfx(() => showShezhire(() => showMenu(actions))), 'btn'),
   );

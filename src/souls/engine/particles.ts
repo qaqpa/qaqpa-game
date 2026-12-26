@@ -204,6 +204,8 @@ export class Trail {
   private geo = new THREE.BufferGeometry();
   private pts: { a: THREE.Vector3; b: THREE.Vector3; t: number }[] = [];
   private static N = 18;
+  /** клинок сейчас режет воздух */
+  active = false;
 
   constructor(color: THREE.ColorRepresentation = 0xfff2d8) {
     const N = Trail.N;

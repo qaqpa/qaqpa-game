@@ -106,3 +106,44 @@ export const SHAL = {
   /** высота «бипа» печати (как у аксакала в катсценах) */
   blipPitch: 0.7,
 };
+
+/** 3D-режим «Рух сынағы» (src/souls): скорости в м/с, время в секундах */
+export const SOULS = {
+  player: {
+    walk: 1.7,
+    run: 4.3,
+    sprint: 6.3,
+    guardSpeed: 1.9,
+    radius: 0.38,
+    hp: 100,
+    stamina: 100,
+    staminaRegen: 42,
+    staminaDelay: 0.45,
+    damage: 22,
+    cost: { light: 16, heavy: 30, roll: 20, backstep: 12, parry: 12, sprint: 11 },
+    rollTime: 0.64,
+    rollDist: 4.1,
+    /** неуязвимость в кувырке (доли длительности) */
+    rollSafe: [0.04, 0.62] as [number, number],
+    /** окно парирования после нажатия */
+    parryWindow: [0.05, 0.26] as [number, number],
+    /** доля урона, проходящая через щит */
+    blockLeak: 0.12,
+    flasks: 4,
+    healPart: 0.5,
+  },
+  /** прибавка за уровень: здоровье, выносливость, урон */
+  level: { hp: 14, stamina: 9, damage: 0.12, baseCost: 120, costGrowth: 1.22 },
+  /** за каждый верный ответ у врат босса */
+  quizDamage: 0.12,
+  enemy: {
+    aggro: 13,
+    leash: 34,
+    attackers: 2, // сколько врагов нападают одновременно
+    attackPause: [1.1, 2.3] as [number, number],
+  },
+  /** упрощения для управления камерой: удары и захват цели автоматические, урон меньше */
+  assist: { damageTaken: 0.45, attackRange: 2.3, healBelow: 0.4, interactHold: 1.2 },
+  lockRange: 17,
+  camera: { dist: 4.3, height: 1.62, side: 0.42, fov: 56, mouse: 0.0024, pad: 2.6, touch: 0.006 },
+};

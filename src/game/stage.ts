@@ -21,3 +21,12 @@ export function showScene(key: SceneKey) {
     }
   }
 }
+
+/** Усыпить всю 2D-игру (пока открыт 3D-режим) или разбудить */
+export function sleepStage(on: boolean) {
+  document.getElementById('game')?.classList.toggle('hidden', on);
+  if (on) {
+    currentScene = null;
+    game.loop.sleep();
+  } else game.loop.wake();
+}

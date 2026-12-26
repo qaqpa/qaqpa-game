@@ -2,7 +2,8 @@ import orbulakRaw from './orbulak.json';
 import abylaiRaw from './abylai.json';
 import bokeikhanRaw from './bokeikhan.json';
 import hallRaw from './hall.json';
-import type { Chapter, Statue } from './types';
+import soulsRaw from './souls.json';
+import type { Chapter, Question, Statue } from './types';
 
 export const orbulak = orbulakRaw as unknown as Chapter;
 export const abylai = abylaiRaw as unknown as Chapter;
@@ -15,9 +16,10 @@ export const chapters: Record<string, Chapter> = { orbulak, abylai, bokeikhan };
 export const statues = hallRaw.statues as Statue[];
 
 /** Найти вопрос в любой главе (для блокнота «Шежіре») */
-export function findQuestion(id: string) {
+export function findQuestion(id: string): Question | undefined {
   for (const ch of Object.values(chapters)) if (ch.questions[id]) return ch.questions[id];
-  return undefined;
+  // вопросы 3D-режима тоже попадают в блокнот ошибок
+  return (soulsRaw.questions as unknown as Record<string, Question>)[id];
 }
 
 // Простая проверка контента при запуске: ловим ошибки до того, как их увидит игрок

@@ -520,3 +520,7 @@ html, body { height: 100dvh; }
   .shal-presets { grid-template-columns: repeat(2, 1fr); }
   .shal-portrait { display: none; }
 }
+
+/* ── кнопка 3D-режима в меню ── */
+#game.hidden { display: none; }
+.btn-souls small { display: block; font-size: 0.55em; opacity: 0.8; }

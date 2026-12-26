@@ -40,7 +40,7 @@ export const orbulak: LevelDef = {
     fogSun: 0xe0b080,
     fog: [0.02, 0.09, 2, 0.0042],
     wind: [0.5, 0.8],
-    grade: { exposure: 1.02, shadows: 0x5e7e94, lights: 0xa2967c, saturation: 1.02, contrast: 0.36, bloom: 0.11, rays: 0.85 },
+    grade: { exposure: 1.2, shadows: 0x5e7e94, lights: 0xa2967c, saturation: 1.02, contrast: 0.36, bloom: 0.11, rays: 0.85 },
     weather: 'dust',
   },
   height: (x, z, d, y) => {
@@ -58,7 +58,7 @@ export const orbulak: LevelDef = {
     return [1 - s, Math.max(s * 1.1, path), smooth(-0.5, 2.5, d) * 0.9 + s * 0.2];
   },
   ground: { surfaces: ['grass', 'ground', 'rock'], tints: [0xb4c09c, 0xc8b8a2, 0xc4beb6], wet: 0.45 },
-  grass: { low: 0x1e3012, high: 0x9cb050, height: 0.5, radius: 34, count: 34000, where: (x, z, d) => smooth(5, 1, d) * (0.55 + 0.45 * smooth(-6, -1.5, d)) * (1 - 0.75 * smooth(15, 9, Math.hypot(x, z - 216))) * smooth(1.3, 2.6, stream(x, z)) * clamp(0.55 + fbm(x * 0.2, z * 0.2, 6) * 1.2, 0, 1) },
+  grass: { low: 0x1e3012, high: 0x9cb050, height: 0.5, radius: 34, count: 34000, where: (x, z, d) => smooth(5, 1, d) * (0.55 + 0.45 * smooth(-6, -1.5, d)) * (1 - 0.75 * smooth(15, 9, Math.hypot(x, z - 216))) * smooth(1.3, 2.6, stream(x, z)) * clamp(0.85 + fbm(x * 0.2, z * 0.2, 6) * 1.2, 0, 1) },
   start: [0, -3, 0],
   campfires: [{ id: 'orb_mouth', x: -1.5, z: 6 }, { id: 'orb_camp', x: 13, z: 92 }, { id: 'orb_trench', x: -10, z: 150 }],
   pages: [{ id: 'p_orb_1', x: -23, z: 69 }, { id: 'p_orb_2', x: 7.5, z: 68 }, { id: 'p_orb_3', x: 46, z: 114 }, { id: 'p_orb_4', x: -13, z: 154 }],

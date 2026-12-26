@@ -13,7 +13,9 @@ import { tracker } from './face/FaceTracker';
 import { setPointerUI } from './ui/dwell';
 import { hideScreens, showCalibration, showMenu, showResults, showShal } from './ui/screens';
 import { SHAL_CHOICE } from './game/HallScene';
-import { showScene } from './game/stage';
+import { showScene, sleepStage } from './game/stage';
+import { hud } from './ui/hud';
+import { t } from './i18n';
 import { playOrbulak } from './flows/orbulak';
 import { playAbylai } from './flows/abylai';
 import { playBokeikhan } from './flows/bokeikhan';
@@ -43,11 +45,34 @@ export function initFlow(s: Scenes, ui: HTMLElement) {
   toMenu();
 }
 
+/** 3D-режим «Рух сынағы»: грузится отдельным файлом, 2D-игра на это время спит */
+async function toSouls() {
+  if (busy) return;
+  busy = true;
+  if (usesCamera() && tracker.state !== 'ready') await showCalibration();
+  hideScreens();
+  sleepStage(true);
+  const back = () => {
+    sleepStage(false);
+    toMenu();
+  };
+  try {
+    const { playSouls } = await import('./souls');
+    await playSouls(back);
+  } catch (e) {
+    // нет WebGL2 или файл не загрузился — возвращаемся в меню, классическая игра работает
+    console.error(e);
+    document.querySelector('.souls-host')?.remove();
+    back();
+    hud.toast(t('souls_err'));
+  }
+}
+
 function toMenu() {
   busy = false;
   showScene('dungeon');
   scenes.dungeon.showAttract();
-  showMenu({ play: () => void toHall() });
+  showMenu({ play: () => void toHall(), souls: () => void toSouls() });
 }
 
 async function toHall() {
