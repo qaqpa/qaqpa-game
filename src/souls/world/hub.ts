@@ -27,7 +27,7 @@ export const hub: LevelDef = {
     sunDir: [0.34, 0.36, 0.86],
     sun: { color: 0x9dbcf0, power: 2.1 },
     env: 1.25,
-    hemi: { sky: 0x4a6694, ground: 0x1c1a22, power: 0.75 },
+    hemi: { sky: 0x4a6694, ground: 0x1c1a22, power: 1.05 },
     fogColor: 0x1a2740,
     fogSun: 0x5878a4,
     fog: [0.055, 0.2, -7, 0.0035],

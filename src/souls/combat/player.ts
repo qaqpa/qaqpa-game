@@ -24,6 +24,8 @@ export class Player extends Fighter {
   power = 1;
   /** прибавка за верные ответы у врат */
   buff = 0;
+  /** доля урона, которую снимает поддержка после гибелей у босса */
+  mercy = 0;
   flasks: number = P.flasks;
   lock: Enemy | null = null;
   /** управление отдано игроку (не катсцена) */
@@ -63,6 +65,7 @@ export class Player extends Fighter {
     this.act = null;
     this.flasks = P.flasks;
     this.buff = 0;
+    this.mercy = 0;
     this.lock = null;
     this.charge = 0;
   }
@@ -320,6 +323,7 @@ export class Player extends Fighter {
     const dir = Math.atan2(from.x - this.pos.x, from.z - this.pos.z), front = Math.abs(angleDelta(this.yaw, dir)) < 1.25;
     const a = this.act;
     if (soulsInput.face) dmg *= SOULS.assist.damageTaken;
+    dmg *= 1 - this.mercy;
     if (a?.clip === 'parry' && front && by && !h.heavy) {
       const s = a.t * a.dur;
       if (s >= P.parryWindow[0] && s <= P.parryWindow[1] + 0.1) {

@@ -17,6 +17,8 @@ export class Rig {
   pitch = 0.18;
   private dist: number = C.dist;
   private y = 0;
+  /** смещение вбок: при захвате цели больше, чтобы герой не закрывал врага */
+  private side: number = C.side;
   private focus = new THREE.Vector3();
   private t = 0;
   /** постановочный план (катсцена): откуда и куда смотреть, с плавным наездом */
@@ -68,7 +70,7 @@ export class Rig {
       const to = Math.atan2(dx, dz);
       this.yaw += angleDelta(this.yaw, to) * (1 - Math.exp(-dt * (d < 1.6 ? 2 : 6)));
       const tall = lock.scale > 1.25 ? 0.05 : 0;
-      this.pitch = damp(this.pitch, clamp(0.2 - tall + Math.atan2(p.pos.y - lock.pos.y, Math.max(3, d)) * 0.6, -0.2, 0.6), 4, dt);
+      this.pitch = damp(this.pitch, clamp(0.23 - tall + Math.atan2(p.pos.y - lock.pos.y, Math.max(3, d)) * 0.6, -0.2, 0.6), 4, dt);
     } else {
       this.yaw -= inp.x;
       this.pitch = clamp(this.pitch + inp.y, -0.62, 1.05);
@@ -87,9 +89,11 @@ export class Rig {
     this.focus.z = damp(this.focus.z, p.pos.z, 16, dt);
     this.y = damp(this.y, p.pos.y, 9, dt);
     const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
-    const far = C.dist * (lock ? 1 + (bossScale - 1) * 0.9 : 1) + (Math.hypot(p.vel.x, p.vel.z) > 5 ? 0.35 : 0);
-    pivot.set(this.focus.x - cy * C.side * 0.6, this.y + C.height, this.focus.z + sy * C.side * 0.6);
-    want.set(pivot.x - sy * cp * far - cy * C.side * 0.4, pivot.y + sp * far, pivot.z - cy * cp * far + sy * C.side * 0.4);
+    const far = C.dist * (lock ? 1.1 + (bossScale - 1) * 1.1 : 1) + (Math.hypot(p.vel.x, p.vel.z) > 5 ? 0.35 : 0);
+    this.side = damp(this.side, lock ? C.side * 2.3 : C.side, 4, dt);
+    const side = this.side;
+    pivot.set(this.focus.x - cy * side * 0.6, this.y + C.height + (lock ? 0.16 : 0), this.focus.z + sy * side * 0.6);
+    want.set(pivot.x - sy * cp * far - cy * side * 0.4, pivot.y + sp * far, pivot.z - cy * cp * far + sy * side * 0.4);
     const free = level.cameraFree(pivot, want) * far;
     // приближается быстро, отъезжает плавно
     this.dist = free < this.dist ? damp(this.dist, free, 26, dt) : damp(this.dist, free, 3.2, dt);

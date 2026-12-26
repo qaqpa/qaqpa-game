@@ -108,14 +108,23 @@ export const orbulak: LevelDef = {
       const [ax, az, ar] = MAIN[i], [bx, bz, br] = MAIN[i + 1], dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), k = Math.ceil(len / 1.5);
       for (let j = 0; j < k; j++) {
         const t = j / k, z0 = az + dz * t, off = (ar + (br - ar) * t) * 0.62 + Math.sin(z0 * 0.16) * 0.9;
-        const cx = ax + dx * t + (dz / len) * off, cz = z0 - (dx / len) * off, y = l.heightAt(cx, cz) + 0.2;
+        const cx = ax + dx * t + (dz / len) * off, cz = z0 - (dx / len) * off;
+        // уровень воды: чуть выше самого высокого места русла поперёк течения
+        const y = Math.max(...[-0.7, 0, 0.7].map((o) => l.heightAt(cx + (dz / len) * o, cz - (dx / len) * o))) + 0.07;
         for (const s of [-1, 1]) {
           wPos.push(cx + (dz / len) * 1.7 * s, y, cz - (dx / len) * 1.7 * s);
           wUv.push(s * 0.5 + 0.5, n * 0.5);
         }
-        if (n) wIdx.push(n * 2 - 2, n * 2 - 1, n * 2, n * 2 - 1, n * 2 + 1, n * 2);
+        if (n) wIdx.push(n * 2 - 2, n * 2, n * 2 - 1, n * 2 - 1, n * 2, n * 2 + 1);
         n++;
       }
+    }
+    // сгладить перепады уровня вдоль ручья
+    const ys = Array.from({ length: n }, (_, i) => wPos[i * 6 + 1]);
+    for (let i = 0; i < n; i++) {
+      let sum = 0, c = 0;
+      for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++, c++) sum += ys[j];
+      wPos[i * 6 + 1] = wPos[i * 6 + 4] = Math.max(ys[i] - 0.05, sum / c);
     }
     const wg = new THREE.BufferGeometry();
     wg.setAttribute('position', new THREE.Float32BufferAttribute(wPos, 3));

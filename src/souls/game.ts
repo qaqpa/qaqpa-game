@@ -484,6 +484,8 @@ export class SoulsGame {
         { from: V(b.x - 1.8, y + 1.9, b.z - 6.6), to: V(b.x, y + 1.25 * B, b.z) }, 8));
     }
     if (this.disposed) return;
+    p.mercy = Math.min(SOULS.mercy.max, (save.falls[id] ?? 0) * SOULS.mercy.step);
+    if (p.mercy > 0) this.hud.toast(`${t('souls_mercy')} −${Math.round(p.mercy * 100)}%`, 4);
     this.inBoss = true;
     boss.awake = true;
     boss.play('roar', 1.9, { fade: 0.25 });
@@ -556,6 +558,8 @@ export class SoulsGame {
     this.hud.setPrompt(null);
     if (save.ruh > 0) save.drop = { level: this.level!.def.id, x: this.safe.x, z: this.safe.z, ruh: save.ruh };
     save.ruh = 0;
+    const lv = this.level!.def.id;
+    if (this.inBoss) save.falls[lv] = (save.falls[lv] ?? 0) + 1;
     store();
     setMusic('off');
     snd.death();
@@ -602,7 +606,7 @@ export class SoulsGame {
         snd.bell();
       } });
     }
-    for (const p of l.def.pages) if (this.pageMeshes.has(p.id)) out.push({ id: p.id, pos: V(p.x, l.heightAt(p.x, p.z), p.z), r: 1.7, label: t('souls_i_page'), act: () => this.takePage(p.id) });
+    for (const p of l.def.pages) if (this.pageMeshes.has(p.id)) out.push({ id: p.id, pos: V(p.x, l.heightAt(p.x, p.z), p.z), r: 2.2, label: t('souls_i_page'), act: () => this.takePage(p.id) });
     const danger = this.battle.enemies.some((e) => e.awake && !e.dead && e.pos.distanceTo(this.player.pos) < 14);
     if (!danger) for (const c of l.campfires) out.push({ id: c.id, pos: c.pos, r: 2, label: t(save.fires.includes(c.id) ? 'souls_i_rest' : 'souls_i_light'), act: () => this.rest(c.id, c.pos) });
     for (const m of l.marks) {
@@ -617,7 +621,7 @@ export class SoulsGame {
       const g = l.def.boss.gate;
       // вдоль всей ширины завесы
       const x = THREE.MathUtils.clamp(this.player.pos.x, g.x - g.w / 2, g.x + g.w / 2);
-      out.push({ id: 'gate', pos: V(x, l.heightAt(x, g.z), g.z), r: 1.9, label: t('souls_i_gate'), act: () => this.enterGate() });
+      out.push({ id: 'gate', pos: V(x, l.heightAt(x, g.z), g.z), r: 3, label: t('souls_i_gate'), act: () => this.enterGate() });
     }
     return out;
   }

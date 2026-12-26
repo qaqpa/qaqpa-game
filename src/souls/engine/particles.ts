@@ -13,7 +13,7 @@ export interface Emit {
   alpha?: number;
   gravity?: number;
   drag?: number;
-  /** 0 — мягкий круг, 1 — клуб дыма, 2 — штрих/лист */
+  /** 0 — мягкий круг, 1 — клуб дыма, 2 — лист, 3 — искра (штрих вдоль полёта) */
   shape?: number;
 }
 
@@ -39,14 +39,17 @@ class Pool {
     this.geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
     this.geo.setAttribute('aCol', new THREE.BufferAttribute(this.col, 4).setUsage(THREE.DynamicDrawUsage));
     this.geo.setAttribute('aMisc', new THREE.BufferAttribute(this.misc, 3).setUsage(THREE.DynamicDrawUsage));
+    this.geo.setAttribute('aVel', new THREE.BufferAttribute(this.vel, 3).setUsage(THREE.DynamicDrawUsage));
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
       uniforms: { ...air, uH: { value: 800 } },
-      vertexShader: `attribute vec4 aCol; attribute vec3 aMisc; varying vec4 vC; varying vec3 vM; varying vec3 vWPos; uniform float uH;
-        void main(){ vC=aCol; vM=aMisc; vWPos=position; vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_PointSize=aCol.a<=0.?0.:clamp(aMisc.x*uH/max(-mv.z,.2),1.,900.); vC.a*=smoothstep(.35,1.4,-mv.z); }`,
-      fragmentShader: `precision highp float; varying vec4 vC; varying vec3 vM; varying vec3 vWPos; uniform float uTime; ${FOG_PARS} ${GLSL_NOISE}
+      vertexShader: `attribute vec4 aCol; attribute vec3 aMisc; attribute vec3 aVel; varying vec4 vC; varying vec3 vM; varying vec2 vDir; varying vec3 vWPos; uniform float uH;
+        void main(){ vC=aCol; vM=aMisc; vWPos=position; vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_PointSize=aCol.a<=0.?0.:clamp(aMisc.x*uH/max(-mv.z,.2),1.,900.); vC.a*=smoothstep(.35,1.4,-mv.z);
+          vDir=vec2(1.,0.); if(aMisc.z>2.5){ vec4 q=projectionMatrix*modelViewMatrix*vec4(position+aVel*.02,1.); vec2 d=q.xy/q.w-gl_Position.xy/gl_Position.w; d.x*=projectionMatrix[1][1]/projectionMatrix[0][0]; vDir=length(d)>1e-5?normalize(d):vec2(1.,0.); vDir.y=-vDir.y; } }`,
+      fragmentShader: `precision highp float; varying vec4 vC; varying vec3 vM; varying vec2 vDir; varying vec3 vWPos; uniform float uTime; ${FOG_PARS} ${GLSL_NOISE}
         void main(){ vec2 p=gl_PointCoord*2.-1.; float a; if(vM.z<.5) a=pow(max(0.,1.-dot(p,p)),1.6);
           else if(vM.z<1.5){ float n=fbm3(vec3(p*1.5+vM.y*17.,vM.y*9.+uTime*.12)); a=smoothstep(1.,.15,length(p)+(.5-n)*1.1)*.9*n*1.7; }
+          else if(vM.z>2.5){ vec2 r=vec2(dot(p,vDir),dot(p,vec2(-vDir.y,vDir.x))); a=pow(max(0.,1.-dot(r*vec2(1.,9.),r*vec2(1.,9.))),1.2)*(.55+.45*r.x); }
           else { float s=sin(vM.y*6.28+uTime*3.),c=cos(vM.y*6.28+uTime*3.); p=mat2(c,-s,s,c)*p; a=smoothstep(1.,.6,length(p*vec2(1.,2.6))); }
           vec3 fc; float f=fogAmount(vWPos,fc); ${additive ? 'gl_FragColor=vec4(vC.rgb*a*vC.a*(1.-f),1.);' : 'gl_FragColor=vec4(mix(vC.rgb,fc,f),clamp(a*vC.a,0.,1.));'} if(a*vC.a<.004) discard; }`,
     });
@@ -101,7 +104,7 @@ class Pool {
       const t = dyn[d] / dyn[d + 1];
       col[i * 4 + 3] = dyn[d + 5] * Math.min(1, t * 2.2) * Math.min(1, (1 - t) * 9);
     }
-    for (const n of ['position', 'aCol', 'aMisc']) this.geo.attributes[n].needsUpdate = true;
+    for (const n of ['position', 'aCol', 'aMisc', 'aVel']) this.geo.attributes[n].needsUpdate = true;
   }
 
   dispose() {
@@ -135,11 +138,10 @@ export class Particles {
   sparks(p: THREE.Vector3, dir: THREE.Vector3, n = 14, color: THREE.ColorRepresentation = 0xffb45a) {
     for (let i = 0; i < n; i++) {
       const s = 2 + Math.random() * 6;
-      this.glow.emit({ x: p.x, y: p.y, z: p.z, vx: (dir.x + (Math.random() - 0.5) * 1.6) * s, vy: (dir.y + Math.random() * 1.1) * s * 0.7, vz: (dir.z + (Math.random() - 0.5) * 1.6) * s, life: 0.2 + Math.random() * 0.45, size: 0.035 + Math.random() * 0.04, color, gravity: 13, drag: 1.5 });
+      this.glow.emit({ x: p.x, y: p.y, z: p.z, vx: (dir.x + (Math.random() - 0.5) * 1.6) * s, vy: (dir.y + Math.random() * 1.1) * s * 0.7, vz: (dir.z + (Math.random() - 0.5) * 1.6) * s, life: 0.2 + Math.random() * 0.45, size: 0.12 + Math.random() * 0.2, color, gravity: 13, drag: 1.5, shape: 3 });
       this.glow.boost(5);
     }
-    this.glow.emit({ x: p.x, y: p.y, z: p.z, life: 0.09, size: 0.7, color, alpha: 0.9 });
-    this.glow.boost(2);
+    this.glow.emit({ x: p.x, y: p.y, z: p.z, life: 0.09, size: 0.45, color, alpha: 0.7 });
   }
 
   /** Пыль из-под ног / от удара по земле */
@@ -154,7 +156,7 @@ export class Particles {
   spirit(p: THREE.Vector3, n = 20, color: THREE.ColorRepresentation = 0xffd27a, spread = 0.5) {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.28;
-      this.glow.emit({ x: p.x + Math.cos(a) * spread * Math.random(), y: p.y + Math.random() * 1.3, z: p.z + Math.sin(a) * spread * Math.random(), vx: Math.cos(a) * 0.4, vy: 0.7 + Math.random() * 1.6, vz: Math.sin(a) * 0.4, life: 0.8 + Math.random() * 1.2, size: 0.05 + Math.random() * 0.07, color, drag: 0.6 });
+      this.glow.emit({ x: p.x + Math.cos(a) * spread * Math.random(), y: p.y + Math.random() * 1.3, z: p.z + Math.sin(a) * spread * Math.random(), vx: Math.cos(a) * 0.4, vy: 0.7 + Math.random() * 1.6, vz: Math.sin(a) * 0.4, life: 0.8 + Math.random() * 1.2, size: 0.02 + Math.random() * 0.035, color, drag: 0.6 });
       this.glow.boost(3);
     }
   }

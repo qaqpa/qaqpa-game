@@ -1,5 +1,5 @@
 /* Интерфейс 3D-режима «Рух сынағы» */
-.souls-host { position: fixed; inset: 0; background: #000; z-index: 40; overflow: hidden; touch-action: none; user-select: none; --gold: #d9b56a; --ink: #0b0908; font-family: 'Alegreya', Georgia, serif; color: #efe6d4; }
+.souls-host { position: fixed; inset: 0; background: #000; z-index: 40; overflow: hidden; touch-action: none; user-select: none; --gold: #d9b56a; --ink: #0b0908; font-family: 'Alegreya', Georgia, serif; color: #efe6d4; font-variant-numeric: lining-nums; }
 .souls-host canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
 .souls { position: absolute; inset: 0; pointer-events: none; }
 .souls > * { position: absolute; }
@@ -21,7 +21,7 @@
 .sl-flask svg { width: 100%; height: 100%; fill: #7a4a22; stroke: #d9b56a; stroke-width: 1.2; filter: drop-shadow(0 2px 6px #000); }
 .sl-flask.empty svg { fill: #2a221c; stroke: #7a6a50; }
 .sl-flask span { position: absolute; right: -10px; bottom: -4px; font-size: 25px; font-weight: 700; text-shadow: 0 1px 4px #000, 0 0 2px #000; }
-.sl-ruh { right: max(3.2vw, env(safe-area-inset-right)); bottom: 6vh; min-width: 130px; padding: 6px 16px; text-align: right; font-size: 26px; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, transparent, rgb(8 6 5 / 72%) 30%); border-right: 2px solid var(--gold); text-shadow: 0 1px 3px #000; }
+.sl-ruh { right: max(3.2vw, env(safe-area-inset-right)); bottom: 6vh; min-width: 130px; padding: 6px 16px; text-align: right; font-size: 26px; font-variant-numeric: lining-nums tabular-nums; background: linear-gradient(90deg, transparent, rgb(8 6 5 / 72%) 30%); border-right: 2px solid var(--gold); text-shadow: 0 1px 3px #000; }
 .sl-ruh small { margin-right: 10px; font-size: 16px; color: var(--gold); }
 
 .sl-boss { left: 50%; bottom: 10vh; width: min(62vw, 900px); transform: translateX(-50%); opacity: 0; transition: opacity 0.8s; }
@@ -106,7 +106,7 @@
 .sl-card { padding: 20px 24px; background: rgb(10 8 6 / 72%); border: 1px solid rgb(217 181 106 / 28%); font-size: 20px; line-height: 1.35; }
 .sl-card p { margin: 0 0 10px; font-size: 18px; color: #cfc2a6; }
 .sl-card .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgb(217 181 106 / 16%); }
-.sl-card .row b { color: #f4d694; font-variant-numeric: tabular-nums; }
+.sl-card .row b { color: #f4d694; font-variant-numeric: lining-nums tabular-nums; }
 .sl-card .note { margin-top: 10px; color: #a8dc9c; } .sl-card .note.no { color: #e8a088; }
 .sl-btns { display: grid; gap: 10px; align-content: start; }
 .sl-panel.pages { grid-template-columns: minmax(320px, 640px) 1fr; }

@@ -136,6 +136,8 @@ export const SOULS = {
   level: { hp: 14, stamina: 9, damage: 0.12, baseCost: 120, costGrowth: 1.22 },
   /** за каждый верный ответ у врат босса */
   quizDamage: 0.12,
+  /** поддержка аруахов: каждая гибель у босса уменьшает получаемый от него урон, но не больше max */
+  mercy: { step: 0.12, max: 0.48 },
   enemy: {
     aggro: 13,
     leash: 34,

@@ -15,13 +15,15 @@ export interface SoulsSave {
   last: Record<string, string>;
   /** что уже показывали: разговоры, подсказки, выход босса */
   seen: string[];
+  /** сколько раз герой пал у босса главы (включает поддержку) */
+  falls: Record<string, number>;
   /** сколько раз отвечали на вопрос (чтобы чередовать) */
   asked: Record<string, number>;
   quality: 'auto' | QualityId;
 }
 
 const KEY = 'qaqpa.souls.v1';
-const fresh = (): SoulsSave => ({ ruh: 0, stats: { hp: 0, stamina: 0, damage: 0 }, done: [], pages: [], fires: [], buff: {}, drop: null, last: {}, seen: [], asked: {}, quality: 'auto' });
+const fresh = (): SoulsSave => ({ ruh: 0, stats: { hp: 0, stamina: 0, damage: 0 }, done: [], pages: [], fires: [], buff: {}, drop: null, last: {}, seen: [], falls: {}, asked: {}, quality: 'auto' });
 
 function load(): SoulsSave {
   try {

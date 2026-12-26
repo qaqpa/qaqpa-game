@@ -382,10 +382,11 @@ export class Level {
   makeVeil(x: number, z: number, yaw: number, w: number, h: number, color: THREE.ColorRepresentation): THREE.Mesh {
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.NormalBlending, uniforms: { ...air, c: { value: new THREE.Color(color) }, k: { value: 1 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `precision highp float; varying vec2 vUv; uniform vec3 c; uniform float uTime,k; float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+      // издалека завеса тает, вблизи — плотная стена тумана
+      vertexShader: 'varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=smoothstep(75.,24.,-mv.z); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: `precision highp float; varying vec2 vUv; varying float vD; uniform vec3 c; uniform float uTime,k; float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
         float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y); } float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+3.; a*=.5; } return s; }
-        void main(){ vec2 p=vUv*vec2(3.,4.); float t=uTime*.22; float q=fb(p+vec2(t*.4,-t)); float f=fb(p*1.3+q*2.4+vec2(-t*.6,-t*1.4)); float e=smoothstep(0.,.14,vUv.x)*smoothstep(1.,.86,vUv.x)*smoothstep(1.,.78,vUv.y); float a=clamp(f*1.7-.12,0.,1.)*e*k; gl_FragColor=vec4(c*(.45+f*1.35),a*.94); }`,
+        void main(){ vec2 p=vUv*vec2(3.,4.); float t=uTime*.22; float q=fb(p+vec2(t*.4,-t)); float f=fb(p*1.3+q*2.4+vec2(-t*.6,-t*1.4)); float e=smoothstep(0.,.14,vUv.x)*smoothstep(1.,.86,vUv.x)*smoothstep(1.,.78,vUv.y); float a=clamp(f*1.7-.12,0.,1.)*e*k; gl_FragColor=vec4(c*(.45+f*1.35),a*.94*vD); }`,
     });
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h).translate(0, h / 2, 0), mat);
     mesh.position.set(x, this.heightAt(x, z), z);
