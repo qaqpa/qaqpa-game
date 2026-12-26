@@ -93,6 +93,8 @@
 .sl-panel .sl-opt.right { background: #28522e; border-color: #8fd08a; opacity: 1; }
 .sl-panel .sl-opt.wrong { background: #5c1c1c; border-color: #e08070; opacity: 1; }
 .sl-panel .sl-opt.dim { opacity: 0.25; }
+/* во время вопроса кнопка полного экрана не закрывает вариант в углу */
+body:has(.sl-panel.quiz) .fs-btn { display: none; }
 .sl-panel:is(.explain, .page) { place-content: center; justify-items: center; gap: 22px; padding: 4vh 5vw; background: rgb(4 3 3 / 78%); }
 .explain .q { max-width: 860px; text-align: center; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.4; }
 .explain .q small { font-size: 25px; } .explain .ok { color: #9fe09a; } .explain .no { color: #f0a080; }
