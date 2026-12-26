@@ -386,7 +386,8 @@ export class SoulsGame {
     } });
     if (this.disposed) return;
     this.panels.close();
-    if (r === 'home') return void this.load('hub');
+    if (r === 'quit') return this.exit();
+    if (r === 'home' || r === 'reset') return void this.load('hub');
     p.stop(0.45);
     this.endScene();
   }

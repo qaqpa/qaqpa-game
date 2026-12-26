@@ -20,7 +20,7 @@ export const otrar: LevelDef = {
     sunDir: [-0.5, 0.42, 0.72],
     sun: { color: 0x9ab4e6, power: 2.6 },
     env: 1.5,
-    hemi: { sky: 0x56688e, ground: 0x4a3020, power: 1.3 },
+    hemi: { sky: 0x56688e, ground: 0x4a3020, power: 2 },
     fogColor: 0x2a2220,
     fogSun: 0x8a5a3a,
     fog: [0.03, 0.13, 0, 0.008],

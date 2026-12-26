@@ -155,7 +155,7 @@ export class Materials {
         vertPars: 'varying vec2 vWat;',
         vertex: 'vWat=uv;',
         fragPars: `varying vec2 vWat; ${GLSL_NOISE} float wh_(vec2 p){ float t=uTime; return vnoise(vec3(p.x*3.,p.y*2.+t*2.6,t*.5))*.6+vnoise(vec3(p.x*8.,p.y*5.+t*4.5,t))*.4; }`,
-        color: `vec2 wp_=vec2(vWat.x*3.4,vWat.y*3.); float w0_=wh_(wp_); float sh_=min(vWat.x,1.-vWat.x); float foam_=smoothstep(.2,.03,sh_+(w0_-.5)*.2)+smoothstep(.72,.9,w0_)*.8;
+        color: `vec2 wp_=vec2(vWat.x*3.4,vWat.y*3.); float w0_=wh_(wp_); float sh_=min(vWat.x,1.-vWat.x); float foam_=smoothstep(.2,.03,sh_+(w0_-.5)*.2)+smoothstep(.8,.96,w0_)*.45;
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.75,.8,.8),clamp(foam_,0.,1.)*.75); diffuseColor.a*=smoothstep(0.,.1,sh_);`,
         rough: 'roughnessFactor=mix(roughnessFactor,.8,clamp(foam_,0.,1.));',
         normal: `{ float e_=.03; vec2 g_=vec2(wh_(wp_+vec2(e_,0.))-w0_,wh_(wp_+vec2(0.,e_))-w0_)/e_; normal=normalize((viewMatrix*vec4(normalize(vec3(-g_.x*.16,1.,-g_.y*.16)),0.)).xyz); }`,

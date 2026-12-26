@@ -38,7 +38,8 @@ export class Panels {
     this.onKey = onKey;
     setPointerUI(true);
     // первая кнопка в фокусе — удобно с клавиатуры и геймпада
-    requestAnimationFrame(() => p.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }));
+    // (в вопросе не выделяем ничего: подсветка выглядела бы подсказкой)
+    if (cls !== 'quiz') requestAnimationFrame(() => p.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }));
     return p;
   }
 
@@ -101,7 +102,7 @@ export class Panels {
   }
 
   /** Костёр: укрепить Рух, читать страницы, уйти */
-  rest(o: { hub: boolean; onLevel: () => void }): Promise<'go' | 'home'> {
+  rest(o: { hub: boolean; onLevel: () => void }): Promise<'go' | 'home' | 'quit' | 'reset'> {
     return new Promise((done) => {
       const main = () => {
         const p = this.show('rest');
@@ -109,6 +110,13 @@ export class Panels {
         const b = el('div', 'sl-btns');
         b.append(button(t('souls_rest_level'), () => (sfx.ui(), level()), 'btn'), button(`${t('souls_rest_pages')} · ${save.pages.length}`, () => (sfx.ui(), void this.pages(main)), 'btn'));
         if (!o.hub) b.append(button(t('souls_rest_home'), () => (sfx.ui(), done('home')), 'btn'));
+        // пауза доступна и отсюда: в режиме камеры клавиши Esc нет
+        b.append(button(t('souls_pause'), async () => {
+          sfx.ui();
+          const r = await this.pause({ inLevel: !o.hub });
+          if (r === 'resume') main();
+          else done(r);
+        }, 'btn'));
         b.append(button(t('souls_rest_go'), () => (sfx.ui(), done('go')), 'btn btn-primary'));
         p.append(lvl, b);
       };
