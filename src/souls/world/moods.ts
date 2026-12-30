@@ -31,8 +31,8 @@ export const MOODS = {
   }),
   /** закат */
   dusk: day({
-    sky: { top: 0x2c3a6a, horizon: 0xc88c6c, glow: 0xff9440, sun: 0xffc070, sunSize: 0.0011, clouds: 0.5, cloudDark: 0x4a3048, cloudLit: 0xffa468, stars: 0 },
-    sunDir: [0.42, 0.2, 0.88], sun: { color: 0xffb070, power: 5.6 }, env: 0.9, hemi: { sky: 0x8a80b0, ground: 0x7a5228, power: 0.8 }, fogColor: 0x7c6468, fogSun: 0xe89a58, fog: [0.012, 0.12, 0, 0.003], grade: { exposure: 0.98, shadows: 0x5e6898, lights: 0xac9672, saturation: 0.96, bloom: 0.13, rays: 1 }, weather: 'leaves',
+    sky: { top: 0x2c3a6a, horizon: 0xc89a84, glow: 0xffa868, sun: 0xffc070, sunSize: 0.0011, clouds: 0.5, cloudDark: 0x4a3048, cloudLit: 0xf0b090, stars: 0 },
+    sunDir: [0.42, 0.2, 0.88], sun: { color: 0xffc898, power: 5.2 }, env: 0.9, hemi: { sky: 0x8a80b0, ground: 0x7a5228, power: 0.8 }, fogColor: 0x7c7078, fogSun: 0xd8a478, fog: [0.012, 0.12, 0, 0.003], grade: { exposure: 0.98, shadows: 0x5e6898, lights: 0xa8987c, saturation: 0.9, bloom: 0.13, rays: 1 }, weather: 'leaves',
   }),
   /** туманное утро */
   mist: day({

@@ -117,9 +117,9 @@ body:has(.sl-panel.quiz) .fs-btn { display: none; }
 .sl-pages h3 { grid-column: 1 / -1; margin: 8px 0 0; font: 600 25px 'Cormorant', serif; color: #f4d694; }
 .sl-panel.pause { grid-template: auto auto / minmax(240px, 330px) minmax(320px, 620px); place-content: center; gap: 14px 30px; padding: 2vh 4vw; background: rgb(4 3 3 / 80%); }
 .pause > h2 { grid-column: 1 / -1; }
-.sl-set { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
+.sl-set { display: grid; grid-template-columns: minmax(130px, max-content) 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
 .sl-set .g .btn { flex: 1 0 auto; white-space: nowrap; }
-.sl-set span { overflow-wrap: anywhere; }
+.sl-set span { max-width: 170px; }
 .sl-set .g { display: flex; flex-wrap: wrap; gap: 6px; }
 .sl-panel .btn-opt { min-height: 42px; padding: 7px 15px; font-size: 18px; }
 .sl-panel .btn-opt.selected { background: #6a4a1c; border-color: var(--gold); color: #fff; }

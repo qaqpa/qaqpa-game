@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
-export type SurfaceId = 'rock' | 'ground' | 'grass' | 'path' | 'brick' | 'wood' | 'stone' | 'plaster';
+export type SurfaceId = 'rock' | 'ground' | 'grass' | 'path' | 'brick' | 'wood' | 'stone' | 'plaster' | 'snow';
 
 export interface Surface {
   a: THREE.Texture;
@@ -53,6 +53,9 @@ const DEF: Record<SurfaceId, string> = {
   vec4 B(vec2 u){ vec2 g=vec2(4.,8.); vec2 p=u*g+(vec2(fb(u,6.,3),fb(u+.5,6.,3))-.5)*.22; float r=floor(p.y); p.x+=mod(r,2.)*.5; vec2 i=floor(p),f=fract(p); vec2 e=min(f,1.-f); return vec4(smoothstep(.01,.1,min(e.x*2.,e.y)),hh(mod(vec2(i.x,r),g)+1.),f); }
   float H(vec2 u){ vec4 b=B(u); return b.x*(.5+.15*b.y)+rg(u,8.,5)*.3+.05; }
   vec4 C(vec2 u,float h){ vec4 b=B(u); vec3 c=mix(vec3(.13,.12,.115),mix(vec3(.33,.32,.31),vec3(.46,.43,.38),b.y),b.x*.7+.3*h); c=mix(c,vec3(.17,.2,.12),smoothstep(.58,.8,fb(u,5.,5))*.6); return vec4(c,.86-.15*b.x); }`,
+  snow: `#define S 2.6
+  float H(vec2 u){ vec2 w=wp(u,4.,.18); float dr=fb(vec2(w.x*.6,w.y*2.4),5.,4); return dr*.75+.18*fb(u,28.,4)+.07*fb(u,120.,2); }
+  vec4 C(vec2 u,float h){ float m=fb(u,5.,5); vec3 c=mix(vec3(.5,.56,.66),vec3(.86,.89,.93),h*.75+m*.35); return vec4(c,.78-.2*step(.86,vn(u*256.,256.))); }`,
   plaster: `#define S 3.5
   float H(vec2 u){ vec3 v=voro(wp(u,6.,.1),7.); return fb(u,8.,6)*.7+.3*smoothstep(.0,.05,v.y-v.x); }
   vec4 C(vec2 u,float h){ float m=fb(u,3.,6); vec3 c=mix(vec3(.3,.23,.16),vec3(.53,.42,.3),m*.6+h*.4); c*=.75+.4*fb(u+.4,9.,4); return vec4(c,.97); }`,

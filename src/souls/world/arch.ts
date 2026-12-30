@@ -17,7 +17,10 @@ const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.
 
 export function put(l: Level, p: Prop, x: number, z: number, ry = 0, o: { y?: number; s?: number; solid?: boolean; rz?: number } = {}) {
   const s = o.s ?? 1;
-  for (const q of p.parts) l.add(q.g, q.m, x, z, { ry, y: o.y ?? 0, s, rz: o.rz });
+  // на склоне постройка садится по нижнему краю основания, чтобы не висеть в воздухе
+  const w = (p.box ? Math.max(p.box[0], p.box[1]) : p.r ?? 0) * s, h0 = l.heightAt(x, z);
+  const sink = w > 0.8 ? Math.max(-2.4, Math.min(0, ...[0, 1, 2, 3, 4, 5].map((i) => l.heightAt(x + Math.sin(i) * w, z + Math.cos(i) * w) - h0))) : 0;
+  for (const q of p.parts) l.add(q.g, q.m, x, z, { ry, y: (o.y ?? 0) + sink, s, rz: o.rz });
   if (o.solid !== false) {
     if (p.r) l.circle(x, z, p.r * s, (p.top ?? 4) * s);
     if (p.box) l.box(x, z, p.box[0] * s, p.box[1] * s, ry, (p.top ?? 5) * s);
@@ -233,7 +236,7 @@ export function timberHouse(m: Materials, w: number, d: number, seed: number): P
     holes.push(box(0.85, 0.1, 0.24, x, h + 0.5, d / 2 + 0.04), box(0.85, 0.1, 0.24, x, h + 1.45, d / 2 + 0.04), box(0.3, 0.9, 0.1, x - 0.52, h + 0.55, d / 2 + 0.08), box(0.3, 0.9, 0.1, x + 0.52, h + 0.55, d / 2 + 0.08), box(0.05, 0.9, 0.2, x, h + 0.55, d / 2 + 0.03), box(0.6, 0.05, 0.2, x, h + 1, d / 2 + 0.03));
     panes.push(box(0.62, 0.86, 0.12, x, h + 0.58, d / 2 + 0.02));
   }
-  return { parts: [{ g: wornBox(w, y2, d, seed, 0, 0), m: m.world({ surface: 'plaster', scale: 3, tint: 0xe8dcc4 }) }, { g: merge(wood), m: m.world({ surface: 'wood', scale: 1.6, tint: 0x6a4a34 }) }, { g: roof, m: m.world({ surface: 'brick', scale: 1.6, tint: 0xc87858 }) }, { g: merge(holes), m: m.world({ surface: 'wood', scale: 1.2, tint: 0x4a3224 }) }, { g: merge(panes), m: seed % 2 ? m.plain(0x12100e, 0.3) : m.plain(0x140c08, 1, 0, 0xff8a34, 0.3) }], box: [w / 2, d / 2], top: 6 };
+  return { parts: [{ g: wornBox(w, y2, d, seed, 0, 0), m: m.world({ surface: 'plaster', scale: 3, tint: 0xe8dcc4 }) }, { g: merge(wood), m: m.world({ surface: 'wood', scale: 1.6, tint: 0x6a4a34 }) }, { g: roof, m: m.world({ surface: 'brick', scale: 1.6, tint: 0xc87858 }) }, { g: merge(holes), m: m.world({ surface: 'wood', scale: 1.2, tint: 0xa87c54 }) }, { g: merge(panes), m: seed % 2 ? m.plain(0x12100e, 0.3) : m.plain(0x140c08, 1, 0, 0xff8a34, 0.3) }], box: [w / 2, d / 2], top: 6 };
 }
 export function palisade(m: Materials, w: number, seed: number, h = 2.6): Prop {
   const r = rng(seed), out: G[] = [];

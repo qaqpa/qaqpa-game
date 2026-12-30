@@ -60,7 +60,7 @@ export interface LevelDef {
   height: (x: number, z: number, d: number, y: number) => number;
   /** веса поверхностей [основа, тропа, скала] */
   mix: (x: number, z: number, d: number) => [number, number, number];
-  ground: { surfaces: ['ground' | 'grass' | 'path' | 'rock' | 'brick' | 'plaster', 'path' | 'ground' | 'stone', 'rock']; tints: [number, number, number]; wet: number };
+  ground: { surfaces: ['ground' | 'grass' | 'path' | 'rock' | 'brick' | 'plaster' | 'snow', 'path' | 'ground' | 'stone', 'rock']; tints: [number, number, number]; wet: number };
   grass?: GrassLook & { where: (x: number, z: number, d: number) => number };
   start: [x: number, z: number, yaw: number];
   campfires: { id: string; x: number; z: number }[];

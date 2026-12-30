@@ -57,7 +57,8 @@ export class Ancestors {
     this.mat.uniforms.uT.value = this.t;
     this.mat.uniforms.uK.value = rise * Math.max(0, 1 - Math.max(0, this.t - 1.1) / 0.6);
     for (let i = 0; i < COUNT; i++) {
-      const a = this.yaw + (i / COUNT) * Math.PI * 2 + 0.6, r = 1.5 + out * 2.2;
+      // полукругом впереди и по бокам — камеру не закрывают
+      const a = this.yaw + (i / (COUNT - 1) - 0.5) * 3.9, r = 1.5 + out * 2.2;
       this.q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, a);
       this.m4.compose(new THREE.Vector3(this.at.x + Math.sin(a) * r, this.at.y + (1 - rise) * -0.6 + out * 0.1, this.at.z + Math.cos(a) * r), this.q, new THREE.Vector3(1.12, 1.12, 1.12));
       this.mesh.setMatrixAt(i, this.m4);

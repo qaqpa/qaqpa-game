@@ -45,7 +45,7 @@ const SOIL: Record<SoilId, { ground: LevelDef['ground']; grass?: { low: number; 
   desert: { ground: { surfaces: ['ground', 'path', 'rock'], tints: [0xf4d8a8, 0xf0d0a0, 0xe0c49c], wet: 0 }, grass: { low: 0x5a4c24, high: 0xc8b070, height: 0.4, amount: 0.22 }, rock: 0xecd4ac, top: 0xb89868 },
   wheat: { ground: { surfaces: ['grass', 'path', 'rock'], tints: [0xdcc488, 0xd4bc98, 0xc8c0b0], wet: 0 }, grass: { low: 0x5a4418, high: 0xf0cc70, height: 0.95, amount: 1 }, rock: 0xd4ccbc, top: 0x6a6a34 },
   mud: { ground: { surfaces: ['ground', 'path', 'rock'], tints: [0xb0a084, 0xb8a488, 0xa8a49c], wet: 0.95 }, grass: { low: 0x26341a, high: 0x7c9450, height: 0.5, amount: 0.65 }, rock: 0xb8b4ac, top: 0x3c4c28 },
-  snow: { ground: { surfaces: ['plaster', 'path', 'rock'], tints: [0xf4f8ff, 0xb8b0a8, 0xc4c8d0], wet: 0 }, grass: { low: 0x5a5444, high: 0xb8ac8c, height: 0.45, amount: 0.25 }, rock: 0xc4c8d0, top: 0xe8eef8 },
+  snow: { ground: { surfaces: ['snow', 'path', 'rock'], tints: [0xf4f8ff, 0xb8b0a8, 0xc4c8d0], wet: 0 }, grass: { low: 0x5a5444, high: 0xb8ac8c, height: 0.45, amount: 0.25 }, rock: 0xc4c8d0, top: 0xe8eef8 },
   pave: { ground: { surfaces: ['ground', 'stone', 'rock'], tints: [0xd8c8b0, 0xd8ccb8, 0xc0b4a4], wet: 0.5 }, rock: 0xc8bca8, top: 0x4c4c3c },
 };
 
@@ -209,7 +209,7 @@ function build(l: Level, s: RealmSpec, c: Culture, R: (typeof ROUTES)[RouteId], 
   const placed: [number, number][] = [];
   camps.forEach(([x, z, a]) => {
     const d = l.edge(x, z);
-    if (d < -2.4 || d > (cliffs ? 0.6 : 9) || (d > -3 && city) || !free(x, z, 1.6) || isSea(x, z) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 6)) return;
+    if (d < -2.4 || d > (cliffs ? -0.6 : 9) || (d > -3 && city) || !free(x, z, 1.6) || isSea(x, z) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 6)) return;
     if (d < 1.5 && near(main, x, z).d < 5) return;
     placed.push([x, z]);
     put(l, c.camp(m, placed.length), x, z, a, { solid: d < 2.5 });
