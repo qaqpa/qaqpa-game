@@ -3,10 +3,12 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { air } from '../engine/atmosphere';
 import type { Materials } from '../engine/materials';
+import type { OrnamentId } from '../engine/textures';
 import { clamp, rng, smooth } from '../engine/noise';
 import { Flames, type Particles } from '../engine/particles';
 import type { Grade } from '../engine/post';
 import type { Quality } from '../engine/quality';
+import { Rain } from '../engine/rain';
 import { Sky, type SkyLook } from '../engine/sky';
 import { rod } from '../actors/gear';
 import type { KitId } from '../actors/looks';
@@ -29,7 +31,7 @@ export interface Look {
   fog: [number, number, number, number];
   wind: [number, number];
   grade: Grade;
-  weather: 'embers' | 'dust' | 'snow' | 'leaves';
+  weather: 'embers' | 'dust' | 'snow' | 'leaves' | 'rain' | 'petals';
 }
 
 export type EnemyType = 'sword' | 'spear' | 'archer' | 'heavy';
@@ -45,6 +47,10 @@ export interface Spawn {
 
 export interface LevelDef {
   id: string;
+  /** облик героя в этой главе (по умолчанию — сарбаз) */
+  hero?: KitId;
+  /** узор на тканях (по умолчанию — қошқар мүйіз) */
+  style?: OrnamentId;
   look: Look;
   bounds: [x0: number, z0: number, x1: number, z1: number];
   paths: PathPoint[][];
@@ -54,7 +60,7 @@ export interface LevelDef {
   height: (x: number, z: number, d: number, y: number) => number;
   /** веса поверхностей [основа, тропа, скала] */
   mix: (x: number, z: number, d: number) => [number, number, number];
-  ground: { surfaces: ['ground' | 'grass' | 'path' | 'rock' | 'brick', 'path' | 'ground' | 'stone', 'rock']; tints: [number, number, number]; wet: number };
+  ground: { surfaces: ['ground' | 'grass' | 'path' | 'rock' | 'brick' | 'plaster', 'path' | 'ground' | 'stone', 'rock']; tints: [number, number, number]; wet: number };
   grass?: GrassLook & { where: (x: number, z: number, d: number) => number };
   start: [x: number, z: number, yaw: number];
   campfires: { id: string; x: number; z: number }[];
@@ -98,6 +104,7 @@ export class Level {
 
   constructor(readonly def: LevelDef, readonly m: Materials, readonly q: Quality, renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
     const L = def.look;
+    m.setStyle(def.style ?? 'steppe');
     air.uSunDir.value.set(...L.sunDir).normalize();
     air.uFogColor.value.set(L.fogColor);
     air.uFogSun.value.set(L.fogSun);
@@ -125,6 +132,11 @@ export class Level {
     this.soften();
     this.terrain();
     if (def.grass) this.grass(def.grass);
+    if (L.weather === 'rain') {
+      const rain = new Rain(Math.round(2600 * this.q.density), 0xb8c8d8);
+      this.owned.push(rain);
+      this.root.add(rain.mesh);
+    }
     for (const c of def.campfires) this.campfire(c.id, c.x, c.z);
     def.build(this);
     if (def.boss) this.fogGate(def.boss.gate);
@@ -508,6 +520,8 @@ export class Level {
         if (R() < 0.45) fx.soft.emit({ x, y: hero.y + 3 + R() * 3, z, vx: wx * 0.5, vy: -0.45, vz: wz * 0.5, life: 5, size: 0.035, color: 0x9a948c, alpha: 0.7, drag: 0.2, shape: 2 });
       } else if (w === 'snow') {
         fx.soft.emit({ x, y: hero.y + 2.5 + R() * 4, z, vx: wx * 1.1, vy: -0.9 - R() * 0.5, vz: wz * 1.1, life: 5, size: 0.03 + R() * 0.03, color: 0xdfe8f4, alpha: 0.8, drag: 0.15 });
+      } else if (w === 'petals') {
+        fx.soft.emit({ x, y: hero.y + 1.5 + R() * 4, z, vx: wx * 1.3 + (R() - 0.5), vy: -0.45, vz: wz * 1.3 + (R() - 0.5), life: 6, size: 0.04 + R() * 0.02, color: R() < 0.5 ? 0xf4c8d4 : 0xe89cb0, alpha: 0.9, drag: 0.15, shape: 2 });
       } else if (w === 'leaves') {
         if (R() < 0.6) fx.soft.emit({ x, y: hero.y + 0.6 + R() * 2.5, z, vx: wx * 3 + R(), vy: 0.2 + (R() - 0.5), vz: wz * 3, life: 3.5, size: 0.045, color: R() < 0.5 ? 0xc89a4a : 0x8a7034, alpha: 0.85, gravity: 0.25, drag: 0.2, shape: 2 });
         fx.glow.emit({ x, y: hero.y + 0.4 + R() * 3, z, vx: wx * 0.6, vy: 0.08, vz: wz * 0.6, life: 4, size: 0.016 + R() * 0.014, color: 0xffcf80, alpha: 0.7, drag: 0.1 });

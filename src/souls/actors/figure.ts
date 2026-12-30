@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { Materials } from '../engine/materials';
 import { buildBody, type Look } from './body';
 import { Cape } from './cape';
-import { helmet, plume, shield, weapon, type Prop, type WeaponId, type WeaponModel } from './gear';
+import { helmet, plume, shield, weapon, type Prop, type ShieldShape, type WeaponId, type WeaponModel } from './gear';
 import { F, type Pose } from './pose';
 import { ANKLE, ARM_DIR, B, BIND, BONES, createSkeleton, FORE_ARM, PARENT, SHIN, THIGH, UPPER_ARM } from './rig';
 
@@ -60,7 +60,7 @@ function solve2(root: Vec, target: Vec, pole: Vec, l1: number, l2: number, joint
 export interface FigureOptions {
   look: Look;
   weapon: WeaponId;
-  shield?: { color: number; trim: number };
+  shield?: { color: number; trim: number; shape?: ShieldShape };
   /** вторая рука держит древко на таком расстоянии от первой */
   twoHand?: number;
   detail: number;
@@ -119,7 +119,7 @@ export class Figure {
     this.hand = attach(this.weapon.props, right ? B.haR : B.haL, false, new Q().setFromAxisAngle(new V(0, 0, 1), right ? -Math.PI / 4 : Math.PI / 4), d.clone().multiplyScalar(0.075));
     if (o.shield) {
       const n = new V(Math.SQRT1_2, Math.SQRT1_2, 0);
-      attach(shield(o.shield.color, o.shield.trim, m), B.haL, false, new Q().setFromUnitVectors(new V(0, 1, 0), n), n.clone().multiplyScalar(0.055).addScaledVector(ARM_DIR.L, -0.03));
+      attach(shield(o.shield.color, o.shield.trim, m, o.shield.shape), B.haL, false, new Q().setFromUnitVectors(new V(0, 1, 0), n), n.clone().multiplyScalar(0.055).addScaledVector(ARM_DIR.L, -0.03));
     }
     // торсық — кожаная фляга с қымызом: видна только когда герой пьёт
     const fg = new THREE.SphereGeometry(0.05, 12, 10).scale(1, 1.25, 0.7).translate(0, 0, 0.05);
@@ -129,7 +129,7 @@ export class Figure {
     bones[B.haL].add(this.flask);
 
     if (o.look.cape !== undefined) {
-      this.cape = new Cape(m.body('fur', o.look.cape), (o.look.scale ?? 1) * (o.look.bulk ?? 1), o.look.scale ?? 1);
+      this.cape = new Cape(m.body(o.look.furCollar !== undefined ? 'fur' : 'cloth', o.look.cape), (o.look.scale ?? 1) * (o.look.bulk ?? 1), o.look.scale ?? 1);
       this.cape.mesh.castShadow = true;
     }
   }

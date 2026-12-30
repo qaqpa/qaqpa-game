@@ -1,9 +1,8 @@
 // Облик воинов: цвета и снаряжение. Воины эпохи показаны нейтрально и с уважением.
-import type { FigureOptions } from './figure';
-
-type Kit = Omit<FigureOptions, 'detail'>;
+import { WORLD_KIT, type Kit } from './worldLooks';
 
 export const KIT = {
+  ...WORLD_KIT,
   /** Безымянный сарбаз — герой игрока */
   hero: {
     look: { id: 'hero', coat: 0x27406a, trim: 0xd2a544, hem: 0.44, trousers: 0x2c2622, boots: 0x3c2414, armor: 'lamellar', armorColor: 0x9a958a, hat: 'dulyga', plume: 0x8c1822, beard: 'short', furCollar: 0x6a6055, cape: 0x4a443c },

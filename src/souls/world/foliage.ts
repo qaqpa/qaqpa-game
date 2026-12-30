@@ -5,7 +5,7 @@ import { GLSL_NOISE, rng } from '../engine/noise';
 
 /** Карточка еловой ветви: рисуется на канве */
 let needleTex: THREE.Texture | null = null;
-function needles(): THREE.Texture {
+export function needles(): THREE.Texture {
   if (needleTex) return needleTex;
   const S = 256, c = document.createElement('canvas');
   c.width = c.height = S;
@@ -41,7 +41,12 @@ function needles(): THREE.Texture {
 }
 
 export function needleMaterial(tint: number, snow = 0): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: tint, map: needles(), alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.92 });
+  return leafMaterial(needles(), tint, snow);
+}
+
+/** Листва из карточек с картинкой: качается на ветру, снег ложится пятнами */
+export function leafMaterial(map: THREE.Texture, tint: number, snow = 0): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({ color: tint, map, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.92 });
   m.alphaToCoverage = true;
   return patch(m, {
     key: `needle${snow > 0}`,
@@ -49,6 +54,9 @@ export function needleMaterial(tint: number, snow = 0): THREE.MeshStandardMateri
     fragPars: GLSL_NOISE,
     color: `#include <map_fragment>
       diffuseColor.rgb*=.45+.75*vnoise(vWPos*.6)*(.5+vBind.y*.09); ${snow > 0 ? `diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.68,.78),${snow.toFixed(2)}*smoothstep(.35,.8,vnoise(vWPos*2.4)+.15));` : ''}`,
+    // нормаль кроны одинакова с обеих сторон карточки — иначе половина листьев чёрная
+    normal: 'normal*=faceDirection;',
+    emissive: `{ vec3 vd=normalize(vWPos-cameraPosition); totalEmissiveRadiance+=diffuseColor.rgb*uFogSun*pow(max(dot(vd,uSunDir),0.),3.)*.7; }`,
   });
 }
 
@@ -105,6 +113,7 @@ export class Grass {
         transformed=vec3(p.x+q.x,f.x+q.y-.02,p.y+q.z); if(k<.02) transformed=vec3(0.,-999.,0.); vT=aT; vR=aBase.w+w*.8; }`,
       fragPars: 'uniform vec3 cL,cH; varying float vT; varying float vR;',
       color: `diffuseColor.rgb=mix(cL,cH*(.55+.6*vR),vT*vT*.85+.15*vT);`,
+      normal: 'normal*=faceDirection;',
       // просвет солнца сквозь траву
       emissive: `{ vec3 vd=normalize(vWPos-cameraPosition); totalEmissiveRadiance+=diffuseColor.rgb*uFogSun*pow(max(dot(vd,uSunDir),0.),4.)*vT*1.3; }`,
     });

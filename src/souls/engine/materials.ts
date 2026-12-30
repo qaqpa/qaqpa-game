@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { patch } from './atmosphere';
 import { GLSL_NOISE } from './noise';
-import { bakeSurface, ornamentTexture, type Surface, type SurfaceId } from './textures';
+import { bakeSurface, ornamentTexture, type OrnamentId, type Surface, type SurfaceId } from './textures';
 
 const TRI = /* glsl */ `
 struct Tri { vec4 a; vec3 n; float h; };
@@ -27,12 +27,22 @@ export interface Swatch {
 }
 
 export class Materials {
-  readonly ornament: THREE.Texture;
+  private ornaments = new Map<OrnamentId, THREE.Texture>();
+  private style: OrnamentId = 'steppe';
   private surfaces = new Map<SurfaceId, Surface>();
   private cache = new Map<string, THREE.Material>();
 
-  constructor(private renderer: THREE.WebGLRenderer, private size: number) {
-    this.ornament = ornamentTexture(renderer);
+  constructor(private renderer: THREE.WebGLRenderer, private size: number) {}
+
+  /** Чей узор на тканях и щитах: задаёт уровень до постройки */
+  setStyle(id: OrnamentId) {
+    this.style = id;
+  }
+
+  get ornament() {
+    let t = this.ornaments.get(this.style);
+    if (!t) this.ornaments.set(this.style, (t = ornamentTexture(this.renderer, this.style)));
+    return t;
   }
 
   surface(id: SurfaceId): Surface {
@@ -101,14 +111,15 @@ export class Materials {
   }
 
   /** Материал персонажей: узор и рельеф считаются по «позе привязки», поэтому не плывут при движении */
-  body(kind: 'cloth' | 'lamellar' | 'leather' | 'fur' | 'skin' | 'metal' | 'hair', color: THREE.ColorRepresentation, trim: THREE.ColorRepresentation = 0xc9a24a, hem = 0): THREE.MeshStandardMaterial {
-    const key = `b:${kind}:${new THREE.Color(color).getHexString()}:${new THREE.Color(trim).getHexString()}:${hem}`;
+  body(kind: 'cloth' | 'lamellar' | 'mail' | 'leather' | 'fur' | 'skin' | 'metal' | 'hair', color: THREE.ColorRepresentation, trim: THREE.ColorRepresentation = 0xc9a24a, hem = 0): THREE.MeshStandardMaterial {
+    const key = `b:${this.style}:${kind}:${new THREE.Color(color).getHexString()}:${new THREE.Color(trim).getHexString()}:${hem}`;
     return this.cached(key, () => {
       const P: Record<typeof kind, { r: number; m: number; h: string; amp: number; c: string }> = {
         cloth: { r: 0.92, m: 0, amp: 0.0035, h: 'fbm3(p*vec3(9.,2.5,9.))*1.4+.1*sin(p.y*700.)*sin((p.x+p.z)*700.)*fine_', c: 'c*=.55+.75*fbm3(p*5.); c=mix(c,vec3(.12,.1,.08),smoothstep(.55,.95,fbm3(p*3.+4.))*.5*smoothstep(1.1,.2,p.y));' },
         lamellar: { r: 0.42, m: 0.85, amp: 0.011, h: 'lam_(p)', c: 'float l=lam_(p); c*=mix(.18,1.15,smoothstep(.15,.8,l))*(.6+.6*fbm3(p*7.)); c=mix(c,vec3(.13,.06,.03),smoothstep(.5,.8,fbm3(p*11.))*.55);' },
+        mail: { r: 0.48, m: 0.8, amp: 0.004, h: 'mail_(p)', c: 'c*=mix(.35,1.1,mail_(p))*(.65+.5*fbm3(p*7.));' },
         leather: { r: 0.62, m: 0, amp: 0.004, h: 'fbm3(p*22.)+.5*fbm3(p*70.)', c: 'c*=.5+.9*fbm3(p*8.);' },
-        fur: { r: 1, m: 0, amp: 0.016, h: 'fbm3(p*vec3(70.,26.,70.))+.6*fbm3(p*vec3(160.,60.,160.))', c: 'c*=.35+1.2*fbm3(p*vec3(80.,30.,80.));' },
+        fur: { r: 1, m: 0, amp: 0.011, h: 'fbm3(p*vec3(60.,26.,60.))+.6*fbm3(p*vec3(140.,60.,140.))*fine_', c: 'c*=.6+.7*fbm3(p*vec3(60.,24.,60.));' },
         skin: { r: 0.55, m: 0, amp: 0.0016, h: 'fbm3(p*60.)+.5*fbm3(p*190.)', c: 'c*=.75+.45*fbm3(p*14.); c=mix(c,vec3(.45,.13,.08),.25*fbm3(p*30.));' },
         metal: { r: 0.3, m: 1, amp: 0.0018, h: 'fbm3(p*30.)+.6*fbm3(p*110.)', c: 'float w=fbm3(p*18.); c*=.55+.7*w; c=mix(c,vec3(.12,.06,.03),smoothstep(.55,.8,fbm3(p*9.+3.))*.6);' },
         hair: { r: 0.6, m: 0, amp: 0.008, h: 'fbm3(p*vec3(120.,14.,120.))', c: 'c*=.4+1.1*fbm3(p*vec3(130.,12.,130.));' },
@@ -122,6 +133,8 @@ export class Materials {
           // пластины доспеха: ширина кромки растёт с расстоянием, поэтому вдали нет мерцающих точек
           float lam_(vec3 p){ float row=p.y*24.; float r=floor(row); float a=atan(p.x,p.z)*13.; if(abs(p.x)>.24){ a=p.z*48.; } a+=mod(r,2.)*.5; vec2 f=vec2(fract(a)-.5,fract(row)); float w=clamp(px_*26.,0.,.5);
             float e=smoothstep(.5,.4-w*.6,abs(f.x))*smoothstep(-w*.4,.16+w,f.y); float bev=.5+.5*smoothstep(1.,.25,f.y); float hole=smoothstep(.09,.05,length(vec2(f.x*.9,(f.y-.72)*1.1)))*fine_; return mix(e*bev-hole*.5,.55,smoothstep(.25,.9,px_*24.)); }
+          // кольчуга: ряды колец
+          float mail_(vec3 p){ vec2 q=vec2(atan(p.x,p.z)*15.,p.y*95.); if(abs(p.x)>.24) q.x=p.z*80.; q.x+=mod(floor(q.y),2.)*.5; vec2 f=fract(q)-.5; float d=abs(length(f*vec2(1.,.9))-.33); return mix(smoothstep(.2,.02,d),.55,smoothstep(.2,.6,px_*95.)); }
           float bh_(vec3 p){ return ${d.h}; }`,
         color: `px_=max(length(dFdx(vBind)),length(dFdy(vBind))); near_=smoothstep(.012,.003,px_); fine_=smoothstep(.0028,.0012,px_); vec3 p=vBind; vec3 c=diffuseColor.rgb; ${d.c}
           orn_=0.; ${hem > 0 ? `
@@ -170,7 +183,7 @@ export class Materials {
 
   /** Полотно с орнаментом: флаги, ковры, щиты (нужны uv) */
   fabric(color: THREE.ColorRepresentation, trim: THREE.ColorRepresentation, repeat: [number, number], wave = 0): THREE.MeshStandardMaterial {
-    return this.cached(`f:${color}:${trim}:${repeat}:${wave}`, () => {
+    return this.cached(`f:${this.style}:${color}:${trim}:${repeat}:${wave}`, () => {
       const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide });
       mat.defines = { ...mat.defines, USE_UV: '' };
       mat.userData.uv = true;
@@ -188,6 +201,7 @@ export class Materials {
 
   dispose() {
     this.cache.forEach((m) => m.dispose());
+    this.ornaments.forEach((o) => o.dispose());
     this.surfaces.forEach((s) => {
       s.a.dispose();
       s.n.dispose();

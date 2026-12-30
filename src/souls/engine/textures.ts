@@ -93,7 +93,94 @@ export function bakeSurface(renderer: THREE.WebGLRenderer, id: SurfaceId, size: 
 }
 
 // ───────── Орнамент «қошқар мүйіз» (канва) — для ковров, щитов, кайм одежды ─────────
-export function ornamentTexture(renderer: THREE.WebGLRenderer): THREE.Texture {
+// У каждой культуры свой узор: steppe — қошқар мүйіз, meander — греческий, waves — японские волны, lattice — корейская решётка,
+// lozenge — европейские ромбы, star — восьмиконечные звёзды, lotus — лепестки лотоса.
+export type OrnamentId = 'steppe' | 'meander' | 'waves' | 'lattice' | 'lozenge' | 'star' | 'lotus';
+
+const DRAW: Record<Exclude<OrnamentId, 'steppe'>, (g: CanvasRenderingContext2D) => void> = {
+  meander: (g) => {
+    g.lineWidth = 10;
+    g.lineCap = 'butt';
+    for (const x of [0, 128]) {
+      g.beginPath();
+      [[0, 106], [16, 106], [16, 24], [112, 24], [112, 88], [48, 88], [48, 56], [80, 56]].forEach(([a, b], i) => (i ? g.lineTo(x + a, b) : g.moveTo(x + a, b)));
+      g.moveTo(x + 16, 106);
+      g.lineTo(x + 128, 106);
+      g.stroke();
+    }
+  },
+  waves: (g) => {
+    g.lineWidth = 6;
+    for (let row = 0; row < 4; row++) for (let i = -1; i < 5; i++) {
+      const x = i * 64 + (row % 2) * 32 + 32, y = 40 + row * 28;
+      g.globalCompositeOperation = 'source-over';
+      g.fillStyle = '#000';
+      g.beginPath();
+      g.arc(x, y, 34, Math.PI, 0);
+      g.fill();
+      for (const r of [31, 20, 9]) {
+        g.beginPath();
+        g.arc(x, y, r, Math.PI, 0);
+        g.stroke();
+      }
+    }
+  },
+  lattice: (g) => {
+    g.lineWidth = 8;
+    for (const x of [0, 128]) {
+      g.strokeRect(x + 40, 40, 48, 48);
+      g.beginPath();
+      for (const [a, b, c, d] of [[0, 64, 40, 64], [88, 64, 128, 64], [64, 14, 64, 40], [64, 88, 64, 114], [20, 14, 20, 114], [108, 14, 108, 114]]) {
+        g.moveTo(x + a, b);
+        g.lineTo(x + c, d);
+      }
+      g.stroke();
+      g.fillRect(x + 54, 54, 20, 20);
+    }
+  },
+  lozenge: (g) => {
+    g.lineWidth = 7;
+    for (const x of [64, 192]) {
+      g.beginPath();
+      g.moveTo(x, 14); g.lineTo(x + 58, 64); g.lineTo(x, 114); g.lineTo(x - 58, 64); g.closePath();
+      g.stroke();
+      g.beginPath();
+      g.moveTo(x, 40); g.lineTo(x + 26, 64); g.lineTo(x, 88); g.lineTo(x - 26, 64);
+      g.fill();
+    }
+  },
+  star: (g) => {
+    g.lineWidth = 7;
+    for (const x of [64, 192]) {
+      for (const a of [0, Math.PI / 4]) {
+        g.save();
+        g.translate(x, 64);
+        g.rotate(a);
+        g.strokeRect(-31, -31, 62, 62);
+        g.restore();
+      }
+      g.beginPath();
+      g.arc(x, 64, 12, 0, 7);
+      g.fill();
+      g.beginPath();
+      g.moveTo(x + 44, 64); g.lineTo(x + 84, 64);
+      g.stroke();
+    }
+  },
+  lotus: (g) => {
+    g.lineWidth = 6;
+    for (const x of [32, 96, 160, 224]) for (const w of [26, 13]) {
+      g.beginPath();
+      g.moveTo(x - w, 112);
+      g.quadraticCurveTo(x - w * 1.1, 52, x, w > 20 ? 18 : 50);
+      g.quadraticCurveTo(x + w * 1.1, 52, x + w, 112);
+      if (w > 20) g.stroke();
+      else g.fill();
+    }
+  },
+};
+
+export function ornamentTexture(renderer: THREE.WebGLRenderer, id: OrnamentId = 'steppe'): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 128;
@@ -111,7 +198,11 @@ export function ornamentTexture(renderer: THREE.WebGLRenderer): THREE.Texture {
     g.bezierCurveTo(cx + dir * 24, 62, cx + dir * 30, 46, cx + dir * 40, 48);
     g.stroke();
   };
-  for (const cx of [64, 192]) {
+  if (id !== 'steppe') {
+    g.fillStyle = '#fff';
+    DRAW[id](g);
+    g.fillStyle = '#fff';
+  } else for (const cx of [64, 192]) {
     horn(cx, 1);
     horn(cx, -1);
     g.fillStyle = '#fff';

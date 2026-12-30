@@ -5,7 +5,7 @@ import { noise3 } from '../engine/noise';
 import { ARM_DIR, B, BIND } from './rig';
 import { sculpt, type LayerSpec, type Prim, type V3 } from './sdf';
 
-export type HatId = 'dulyga' | 'mongol' | 'tymaq' | 'kalpak' | 'hood';
+export type HatId = 'dulyga' | 'mongol' | 'tymaq' | 'kalpak' | 'hood' | 'saka' | 'tiara' | 'corinthian' | 'kabuto' | 'jingasa' | 'kettle' | 'nasal' | 'greathelm' | 'nemes' | 'turban' | 'tugu' | 'crown' | 'bare';
 
 export interface Look {
   /** ключ кэша геометрии */
@@ -19,7 +19,8 @@ export interface Look {
   hem: number;
   trousers: number;
   boots: number;
-  armor: 'none' | 'leather' | 'lamellar';
+  /** plate — гладкая кираса (бронза, сталь), mail — кольчуга, linen — стёганый лён */
+  armor: 'none' | 'leather' | 'lamellar' | 'plate' | 'mail' | 'linen';
   armorColor?: number;
   hat: HatId;
   hatColor?: number;
@@ -29,6 +30,12 @@ export interface Look {
   furCollar?: number;
   cape?: number;
   capeTrim?: number;
+  /** открытые руки и ноги (Древняя Греция, Египет) */
+  bareArms?: boolean;
+  bareLegs?: boolean;
+  /** длинные волосы */
+  hair?: number;
+  skin?: number;
 }
 
 const arr = (v: THREE.Vector3): V3 => [v.x, v.y, v.z];
@@ -165,6 +172,7 @@ function coat(o: Look): LayerSpec {
       ...torsoPrims(k, 0.012),
       ...both((s) => {
         const [a, b, c] = arm(s);
+        if (o.bareArms) return [{ a: arr(a), b: lerpV(a, b, 0.42), ra: 0.079 * k, rb: 0.084 * k }];
         return [
           { a: arr(a), b: arr(b), ra: 0.077 * k, rb: 0.062 * k },
           { a: arr(b), b: arr(c), ra: 0.062 * k, rb: 0.052 },
@@ -193,13 +201,48 @@ function collar(k: number): LayerSpec {
   };
 }
 
-/** Кираса с наплечниками и набедренниками */
+function bareArms(k: number): LayerSpec {
+  return {
+    cell: 0.014, k: 0.022, bones: ARM_BONES,
+    prims: both((s) => {
+      const [a, b, c] = arm(s);
+      return [
+        { a: arr(a), b: lerpV(a, b, 0.45), ra: 0.058 * k, rb: 0.056 * k },
+        { a: lerpV(a, b, 0.45), b: arr(b), ra: 0.056 * k, rb: 0.043 },
+        { a: arr(b), b: lerpV(b, c, 0.35), ra: 0.043, rb: 0.049 },
+        { a: lerpV(b, c, 0.35), b: arr(c), ra: 0.049, rb: 0.031 },
+      ];
+    }),
+  };
+}
+
+/** Волосы до лопаток */
+function hair(): LayerSpec {
+  return {
+    cell: 0.012, k: 0.03, bones: [B.head, B.neck, B.chest],
+    bump: (x, y, z) => 0.007 * noise3(x * 80, y * 9, z * 80),
+    prims: [
+      { a: [0, 1.7, -0.02], ra: 0, r: [0.097, 0.105, 0.108] },
+      { a: [0, 1.68, 0.115], ra: 0, r: [0.062, 0.085, 0.06], cut: true, k: 0.03 },
+      { a: [0, 1.66, -0.08], b: [0, 1.4, -0.13], ra: 0.075, rb: 0.055, sz: 0.55 },
+      ...both((s) => [{ a: [0.085 * s, 1.66, -0.01], b: [0.095 * s, 1.47, 0.0], ra: 0.026, rb: 0.017 }]),
+    ],
+  };
+}
+
+/** Кираса с наплечниками и набедренниками. smooth — цельная бронза или сталь с рельефом груди */
 function cuirass(o: Look): LayerSpec {
   const k = o.bulk ?? 1;
   const sw = skirtWeight(1.0, 0.62);
+  const smooth = o.armor === 'plate' || o.armor === 'linen';
   return {
     cell: 0.0155, k: 0.016, bones: TORSO_BONES,
     bump: (x, y, z) => {
+      if (smooth) {
+        if (y < 1.0 || Math.abs(x) > 0.24) return y < 1.0 ? 0.006 * Math.cos(Math.atan2(x, z) * 22) : 0.004 * Math.cos(y * 95);
+        const f = z > 0 ? 1 : 0.25, g = (px: number, py: number, r: number) => Math.exp(-((Math.abs(x) - px) ** 2 + (y - py) ** 2) / (r * r));
+        return o.armor === 'linen' ? 0.003 * Math.cos(y * 60) : f * (0.016 * g(0.07, 1.33, 0.055) + 0.008 * g(0.035, 1.2, 0.025) + 0.008 * g(0.035, 1.14, 0.025) - 0.006 * Math.exp(-((x / 0.008) ** 2)));
+      }
       const row = y * 26;
       const a = Math.abs(x) > 0.24 ? z * 40 : Math.atan2(x, z) * 14;
       return 0.0035 * (1 - (row - Math.floor(row))) + 0.0012 * Math.cos((a + (Math.floor(row) % 2) * 0.5) * Math.PI * 2);
@@ -293,17 +336,25 @@ export interface Part {
 export function buildBody(o: Look, m: Materials, detail: number): Part[] {
   const k = o.bulk ?? 1;
   const armored = o.armor !== 'none';
+  const plate = o.armor === 'plate' || o.armor === 'linen';
+  const skin = o.skin ?? 0xb07a52;
   const parts: Part[] = [
-    { geometry: geo('face', face, Math.max(1, detail)), material: m.body('skin', 0xb07a52) },
-    { geometry: geo('hands', hands, detail), material: m.body('skin', 0xa87149) },
-    { geometry: geo(`legs${k}`, () => legs(k), detail), material: m.body('cloth', o.trousers) },
-    { geometry: geo('boots', boots, detail), material: m.body('leather', o.boots) },
-    { geometry: geo(`coat${k}${o.hem}`, () => coat(o), detail), material: m.body('cloth', o.coat, o.trim, o.hem) },
+    { geometry: geo('face', face, Math.max(1, detail)), material: m.body('skin', skin) },
+    { geometry: geo('hands', hands, detail), material: m.body('skin', skin) },
+    { geometry: geo(`legs${k}`, () => legs(k), detail), material: o.bareLegs ? m.body('skin', skin) : m.body('cloth', o.trousers) },
+    { geometry: geo('boots', boots, detail), material: m.body(o.bareLegs && plate ? 'metal' : 'leather', o.boots) },
+    { geometry: geo(`coat${k}${o.hem}${!!o.bareArms}`, () => coat(o), detail), material: m.body('cloth', o.coat, o.trim, o.hem) },
     { geometry: geo(`belt${k}${armored}`, () => belt(k, armored ? 0.044 : 0.026), detail), material: m.body('leather', 0x3a2013) },
-    { geometry: geo('bracers', bracers, detail), material: o.armor === 'lamellar' ? m.body('metal', o.armorColor ?? 0x8a8780) : m.body('leather', 0x4a2c18) },
+    { geometry: geo('bracers', bracers, detail), material: ['lamellar', 'plate', 'mail'].includes(o.armor) ? m.body('metal', o.armorColor ?? 0x8a8780) : m.body('leather', 0x4a2c18) },
   ];
-  if (armored) parts.push({ geometry: geo(`cuirass${k}`, () => cuirass(o), detail), material: o.armor === 'lamellar' ? m.body('lamellar', o.armorColor ?? 0x9a958a) : m.body('lamellar', o.armorColor ?? 0x6a4024) });
+  if (o.bareArms) parts.push({ geometry: geo(`arms${k}`, () => bareArms(k), detail), material: m.body('skin', skin) });
+  if (armored) {
+    const color = o.armorColor ?? (o.armor === 'leather' ? 0x6a4024 : 0x9a958a);
+    const kind = o.armor === 'plate' ? 'metal' : o.armor === 'mail' ? 'mail' : o.armor === 'linen' ? 'cloth' : 'lamellar';
+    parts.push({ geometry: geo(`cuirass${k}${plate ? o.armor : ''}`, () => cuirass(o), detail), material: kind === 'cloth' ? m.body('cloth', color, o.trim) : m.body(kind, color) });
+  }
   if (o.beard !== 'none') parts.push({ geometry: geo(`beard${o.beard}`, () => beard(o.beard as 'short' | 'long'), Math.max(1, detail)), material: m.body('hair', o.beardColor ?? 0x15100c) });
+  if (o.hair !== undefined) parts.push({ geometry: geo('hair', hair, Math.max(1, detail)), material: m.body('hair', o.hair) });
   if (o.furCollar !== undefined) parts.push({ geometry: geo(`collar${k}`, () => collar(k), detail), material: m.body('fur', o.furCollar) });
   if (o.hat === 'tymaq' || o.hat === 'hood') parts.push({ geometry: geo(`hat${o.hat}`, () => furHat(o.hat as 'tymaq' | 'hood'), detail), material: m.body('fur', o.hatColor ?? 0x4a3018) });
   return parts;
