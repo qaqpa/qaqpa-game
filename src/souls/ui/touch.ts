@@ -55,7 +55,7 @@ export class SoulsTouch {
     right.addEventListener('pointerup', rend);
     right.addEventListener('pointercancel', rend);
     const btns = el('div', 'btns');
-    const defs: [Action | 'block' | 'sprint', string][] = [['light', '⚔'], ['roll', '»'], ['heavy', '⚒'], ['block', '⛨'], ['parry', '✦'], ['heal', '✚'], ['lock', '⌖'], ['interact', '✋'], ['pause', '❚❚'], ['sprint', '⇈']];
+    const defs: [Action | 'block' | 'sprint', string][] = [['light', '⚔'], ['roll', '»'], ['heavy', '⚒'], ['block', '⛨'], ['parry', '✦'], ['heal', '✚'], ['art', '✸'], ['lock', '⌖'], ['interact', '✋'], ['pause', '❚❚'], ['sprint', '⇈']];
     for (const [a, icon] of defs) {
       const b = el('button', `tb ${a}`, icon);
       b.setAttribute('aria-label', a);

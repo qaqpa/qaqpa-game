@@ -35,6 +35,12 @@ export class Enemy extends Fighter {
   /** полоска «догоняет» урон */
   hpLag = 1;
   private deadT = 0;
+  /** сумма последних попаданий — показывается у полоски здоровья */
+  sum = 0;
+  sumT = 0;
+  /** дозорный ходит туда-сюда, пока не заметит героя */
+  private patrol = 0;
+  private patrolT = Math.random() * 3;
   readonly trail: Trail | null;
   readonly boss: BossDef | null;
   readonly elite: boolean;
@@ -55,6 +61,7 @@ export class Enemy extends Fighter {
     this.place(x, z, yaw, level);
     this.home.copy(this.pos);
     this.homeYaw = yaw;
+    if (this.spawn?.type === 'sword' && !this.elite && Math.sin(x * 12.9 + z * 7.7) > 0) this.patrol = 1;
   }
 
   reset(level: Level) {
@@ -66,6 +73,11 @@ export class Enemy extends Fighter {
     this.wait = 0.6;
     this.place(this.home.x, this.home.z, this.homeYaw, level);
     this.figure.setVisible(true);
+  }
+
+  /** сколько равновесия осталось до оглушения: 1..0 */
+  get poiseLeft() {
+    return this.stunned ? 0 : 1 - Math.min(1, this.poise / this.brain.poise);
   }
 
   get attacking() {
@@ -89,6 +101,7 @@ export class Enemy extends Fighter {
     const p = b.player;
     const dx = p.pos.x - this.pos.x, dz = p.pos.z - this.pos.z, dist = Math.hypot(dx, dz), dir = Math.atan2(dx, dz);
     this.barT -= dt;
+    if ((this.sumT -= dt) <= 0) this.sum = 0;
     this.staggerGuard -= dt;
     this.poise = Math.max(0, this.poise - dt * this.brain.poise * 0.09);
     this.hpLag = damp(this.hpLag, this.hp / this.maxHp, 3, dt);
@@ -108,7 +121,7 @@ export class Enemy extends Fighter {
 
     this.advance(dt * (this.act?.move ? this.speedK : 1));
     if (!this.awake) {
-      this.vel.set(0, 0, 0);
+      this.guardWalk(dt);
       const near = SOULS.enemy.aggro * (this.brain.stance === 'bow' ? 1.35 : 1);
       if (!this.boss && !p.dead && p.control && (dist < 3.2 || (dist < near && Math.abs(angleDelta(this.yaw, dir)) < 1.35 && b.level.sees(this.pos, p.pos)))) this.wake(b);
     } else if (this.act) this.perform(dt, b, dist, dir);
@@ -133,7 +146,8 @@ export class Enemy extends Fighter {
       p.pos.z += (dz / dist) * (pd - dist) * (1 - k);
     }
     this.integrate(dt, b.level);
-    const want = this.awake && !this.act ? angleDelta(this.yaw, dir) : 0;
+    // на посту медленно оглядывается, в бою не сводит глаз с героя
+    const want = this.awake ? (this.act ? 0 : angleDelta(this.yaw, dir)) : Math.sin(b.time * 0.55 + this.home.x) * 0.75;
     this.lookYaw = damp(this.lookYaw, Math.max(-0.9, Math.min(0.9, want)), 6, dt);
     this.render(dt, b.level, dist);
   }
@@ -150,6 +164,23 @@ export class Enemy extends Fighter {
       }
       this.trail.update(dt);
     }
+  }
+
+  /** Дозор: несколько шагов в сторону, пауза, обратно */
+  private guardWalk(dt: number) {
+    if (!this.patrol || this.act) return void this.vel.set(0, 0, 0);
+    this.patrolT -= dt;
+    if (this.patrolT > 0) return this.go(this.yaw, 0, dt);
+    const s = this.patrol * 2.6, a = this.homeYaw + Math.PI / 2;
+    const dx = this.home.x + Math.sin(a) * s - this.pos.x, dz = this.home.z + Math.cos(a) * s - this.pos.z;
+    if (Math.hypot(dx, dz) < 0.35 || this.patrolT < -7) {
+      this.patrol *= -1;
+      this.patrolT = rand(1.5, 4);
+      return;
+    }
+    const d = Math.atan2(dx, dz);
+    this.turn(d, 2.6, dt);
+    this.go(d, Math.abs(angleDelta(this.yaw, d)) < 0.7 ? 1.05 : 0, dt);
   }
 
   private go(dir: number, speed: number, dt: number) {
@@ -304,14 +335,19 @@ export class Enemy extends Fighter {
 
   takeHit(dmg: number, from: Fighter, b: Battle, h: Hit) {
     if (this.dead || (this.act?.clip === 'roar' && this.act.t < 0.9)) return;
-    const crit = from.act?.clip === 'riposte' || this.stunned;
-    if (crit && from.act?.clip !== 'riposte') dmg *= 1.4;
+    const dir = Math.atan2(from.pos.x - this.pos.x, from.pos.z - this.pos.z);
+    const art = from.act?.clip === 'art', back = !art && !this.stunned && Math.abs(angleDelta(this.yaw, dir)) > 2.2;
+    const crit = from.act?.clip === 'riposte' || this.stunned || back;
+    if (this.stunned && from.act?.clip !== 'riposte') dmg *= 1.4;
     // удар в спину ничего не подозревающему воину
     if (!this.awake) dmg *= 1.8;
+    else if (back) dmg *= SOULS.backstab;
+    if (!art) b.player.gain(crit ? SOULS.art.crit : SOULS.art.hit);
     this.wake(b);
     this.hp -= dmg;
     this.barT = 5;
-    const dir = Math.atan2(from.pos.x - this.pos.x, from.pos.z - this.pos.z);
+    this.sum += dmg;
+    this.sumT = 1.8;
     b.impact(this, from.pos, crit ? 'crit' : 'hit');
     this.hitReact(dir, this.boss ? 0.5 : 1);
     const push = (this.boss ? 0.5 : 2.4) * (h.dmg > 1.3 ? 1.6 : 1);
@@ -339,7 +375,14 @@ export class Enemy extends Fighter {
       return;
     }
     if (this.stunned) return;
-    this.poise += dmg;
+    // удар Аруаха валит с ног, а командира лишает половины равновесия
+    if (h.knock && !this.boss) {
+      this.yaw = dir;
+      this.play('knockdown', 1.9, { fade: 0.08 });
+      this.wait = 0.8;
+      return;
+    }
+    this.poise += h.knock ? this.brain.poise * 0.5 : dmg;
     if (this.poise >= this.brain.poise && this.staggerGuard <= 0) {
       this.poise = 0;
       if (this.boss) {
@@ -359,10 +402,12 @@ export class Enemy extends Fighter {
     this.dead = true;
     this.barT = 1.2;
     if (this.trail) this.trail.active = false;
-    this.play('death', this.boss ? 2.6 : 1.7, { stay: true, fade: 0.08 });
+    const front = Math.abs(angleDelta(this.yaw, Math.atan2(b.player.pos.x - this.pos.x, b.player.pos.z - this.pos.z))) < 1.4;
+    this.play(!this.boss && front && Math.random() < 0.55 ? 'deathBack' : 'death', this.boss ? 2.6 : 1.7, { stay: true, fade: 0.08 });
     v0.copy(this.pos);
     b.fx.spirit(v0, this.boss ? 120 : 26, 0xffd27a, this.boss ? 1.4 : 0.6);
     if (quiet) return;
+    b.player.gain(SOULS.art.kill);
     b.freeze = this.boss ? 0.5 : 0.1;
     snd.fall();
     b.onKill(this);

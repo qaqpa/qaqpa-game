@@ -187,5 +187,15 @@
   "souls_credits_sub": "Rakhmet for playing! Remember your history.",
   "souls_done": "Passed",
   "souls_unverified": "Text pending textbook review",
-  "souls_mercy": "The ancestors support you: damage taken"
+  "souls_mercy": "The ancestors support you: damage taken",
+  "souls_world": "World History",
+  "souls_world_note": "3D · 6 countries, 18 great battles",
+  "souls_country": "Choose a chapter",
+  "souls_i_world": "Return to the Hall of Nations",
+  "souls_rest_world": "To the Hall of Nations",
+  "souls_c_art": "Power of Aruakh",
+  "souls_tut_art": "The power of Aruakh is full! {art} — the ancestors strike with you",
+  "souls_load_tip5": "Rolling at the last moment slows time",
+  "souls_load_tip6": "A blow from behind is much stronger",
+  "souls_load_tip7": "A heavy attack right after a block hits harder"
 }

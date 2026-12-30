@@ -14,9 +14,9 @@ const PITCH: Record<string, number> = { aksakal: 0.7, sarbaz: 1.1, sabalaq: 1.25
 /** Название клавиши или кнопки для действия — по текущему устройству */
 export function keyName(a: Action | 'move' | 'look' | 'block' | 'sprint'): string {
   const d = soulsInput.device;
-  const keys: Record<typeof a, string> = { move: 'WASD', look: t('souls_mouse'), light: `${t('souls_lmb')} / J`, heavy: 'K', roll: 'Space', parry: 'F', heal: 'R', lock: 'Q', interact: 'E', pause: 'Esc', block: `${t('souls_rmb')} / C`, sprint: 'Shift' };
-  const pad: Record<typeof a, string> = { move: 'L', look: 'R', light: 'RB', heavy: 'RT', roll: 'B', parry: 'LT', heal: 'X', lock: 'R3', interact: 'A', pause: 'Start', block: 'LB', sprint: 'Y' };
-  const touch: Record<typeof a, string> = { move: '◉', look: '↔', light: '⚔', heavy: '⚒', roll: '»', parry: '✦', heal: '✚', lock: '⌖', interact: '✋', pause: '❚❚', block: '⛨', sprint: '»' };
+  const keys: Record<typeof a, string> = { move: 'WASD', look: t('souls_mouse'), light: `${t('souls_lmb')} / J`, heavy: 'K', roll: 'Space', parry: 'F', heal: 'R', lock: 'Q', interact: 'E', pause: 'Esc', art: 'X', block: `${t('souls_rmb')} / C`, sprint: 'Shift' };
+  const pad: Record<typeof a, string> = { move: 'L', look: 'R', light: 'RB', heavy: 'RT', roll: 'B', parry: 'LT', heal: 'X', lock: 'R3', interact: 'A', pause: 'Start', art: 'Y', block: 'LB', sprint: 'L3' };
+  const touch: Record<typeof a, string> = { move: '◉', look: '↔', light: '⚔', heavy: '⚒', roll: '»', parry: '✦', heal: '✚', lock: '⌖', interact: '✋', pause: '❚❚', art: '✸', block: '⛨', sprint: '⇈' };
   return d === 'pad' ? pad[a] : d === 'touch' ? touch[a] : keys[a];
 }
 
@@ -31,6 +31,7 @@ export class SoulsHud {
   private bars = el('div', 'sl-bars');
   private hp = this.bar('hp');
   private st = this.bar('st');
+  private art = el('div', 'sl-art', '<i></i>');
   private flask = el('div', 'sl-flask');
   private ruh = el('div', 'sl-ruh');
   private boss = el('div', 'sl-boss');
@@ -48,8 +49,8 @@ export class SoulsHud {
 
   constructor(parent: HTMLElement) {
     this.flask.innerHTML = `<svg viewBox="0 0 24 30"><path d="M9 1h6v4l5 7c2 3 3 6 2 10-1 5-5 7-10 7S3 27 2 22c-1-4 0-7 2-10l5-7z"/></svg><span></span>`;
-    this.boss.innerHTML = `<div class="n"></div><div class="b"><i class="lag"></i><i class="f"></i></div>`;
-    this.bars.append(this.hp.root, this.st.root);
+    this.boss.innerHTML = `<div class="n"></div><div class="sum"></div><div class="b"><i class="lag"></i><i class="f"></i></div><div class="ps"><i></i></div>`;
+    this.bars.append(this.hp.root, this.st.root, this.art);
     this.root.append(el('div', 'sl-bar-top'), el('div', 'sl-bar-bot'), this.bars, this.flask, this.ruh, this.boss, this.lockEl, this.prompt, this.hint, this.toastEl, this.banner, this.sub);
     parent.append(this.root);
     this.sub.addEventListener('click', () => this.skipLine?.());
@@ -92,6 +93,11 @@ export class SoulsHud {
       this.flask.lastElementChild!.textContent = String(p.flasks);
       this.flask.classList.toggle('empty', p.flasks === 0);
     });
+    this.set('art', pc(p.spirit), () => ((this.art.firstElementChild as HTMLElement).style.transform = pc(p.spirit)));
+    this.set('artf', p.spirit >= 1 ? keyName('art') : '', () => {
+      this.art.classList.toggle('full', p.spirit >= 1);
+      this.art.dataset.key = keyName('art');
+    });
     this.ruhShown += (ruh - this.ruhShown) * Math.min(1, dt * 5);
     if (Math.abs(ruh - this.ruhShown) < 0.6) this.ruhShown = ruh;
     this.set('ruh', String(Math.round(this.ruhShown)), () => (this.ruh.innerHTML = `<small>${t('souls_ruh')}</small>${Math.round(this.ruhShown)}`));
@@ -109,13 +115,15 @@ export class SoulsHud {
       if (!project(v)) continue;
       let d = this.pool[n];
       if (!d) {
-        this.pool.push((d = el('div', 'sl-ehp', '<i class="lag"></i><i class="f"></i>')));
+        this.pool.push((d = el('div', 'sl-ehp', '<i class="lag"></i><i class="f"></i><u></u>')));
         this.root.append(d);
       }
       d.style.display = '';
       d.style.transform = `translate(${((v.x + 1) / 2) * w}px,${((1 - v.y) / 2) * h}px) translate(-50%,-50%)`;
       (d.firstElementChild as HTMLElement).style.transform = pc(Math.max(0, e.hpLag));
-      (d.lastElementChild as HTMLElement).style.transform = pc(Math.max(0, e.hp / e.maxHp));
+      (d.children[1] as HTMLElement).style.transform = pc(Math.max(0, e.hp / e.maxHp));
+      const sum = e.sumT > 0 ? String(Math.round(e.sum)) : '';
+      if (d.lastElementChild!.textContent !== sum) d.lastElementChild!.textContent = sum;
       n++;
     }
     for (let i = n; i < this.pool.length; i++) this.pool[i].style.display = 'none';
@@ -128,12 +136,14 @@ export class SoulsHud {
     this.set('lock', String(on), () => (this.lockEl.style.display = on ? 'block' : 'none'));
   }
 
-  setBoss(name: string | null, frac = 1, lag = 1) {
+  setBoss(name: string | null, frac = 1, lag = 1, poise = 1, sum = 0) {
     this.set('bn', String(name), () => {
       this.boss.classList.toggle('on', name !== null);
       if (name) this.boss.querySelector('.n')!.textContent = name;
     });
     if (name === null) return;
+    this.set('ps', poise.toFixed(2), () => ((this.boss.querySelector('.ps i') as HTMLElement).style.transform = `scaleX(${poise.toFixed(2)})`));
+    this.set('sum', String(Math.round(sum)), () => (this.boss.querySelector('.sum')!.textContent = sum ? String(Math.round(sum)) : ''));
     (this.boss.querySelector('.f') as HTMLElement).style.transform = `scaleX(${Math.max(0, frac).toFixed(3)})`;
     (this.boss.querySelector('.lag') as HTMLElement).style.transform = `scaleX(${Math.max(0, lag).toFixed(3)})`;
   }

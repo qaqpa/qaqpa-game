@@ -1,0 +1,407 @@
+{
+  "id": "egypt",
+  "name": { "kk": "Египет", "ru": "Египет", "en": "Egypt" },
+  "blurb": { "kk": "Перғауын күймелерінен мәмлүк сұлтандарына дейін", "ru": "От колесниц фараона до мамлюкских султанов", "en": "From the pharaoh’s chariots to the Mamluk sultans" },
+  "speakers": {
+    "ramesses": { "kk": "II Рамсес", "ru": "Рамсес II", "en": "Ramesses II" },
+    "saladin": { "kk": "Салах ад-Дин", "ru": "Салах ад-Дин (Саладин)", "en": "Saladin" },
+    "baybars": { "kk": "Бейбарыс", "ru": "Бейбарс", "en": "Baybars" }
+  },
+  "chapters": {
+    "kadesh": {
+      "title": { "kk": "Кадеш", "ru": "Кадеш", "en": "Kadesh" },
+      "year": "c. 1274 BC",
+      "place": { "kk": "Оронт өзені, Сирия", "ru": "Река Оронт, Сирия", "en": "The Orontes River, Syria" },
+      "boss": { "kk": "Хетт күймешілерінің қолбасшысы", "ru": "Командир хеттских колесничих", "en": "Commander of the Hittite Charioteers" },
+      "questions": [
+        "kadesh_q1",
+        "kadesh_q2",
+        "kadesh_q3",
+        "kadesh_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Шамамен б.з.д. 1274 жыл. Перғауынның әскері Кадеш қаласына жақындады. Хетт күймелері кенеттен шабуыл жасады.", "ru": "Около 1274 года до н. э. Войско фараона подошло к Кадешу. Хеттские колесницы ударили внезапно.", "en": "About 1274 BC. The pharaoh’s army has reached Kadesh. Hittite chariots strike without warning." }
+        },
+        {
+          "speaker": "ramesses",
+          "text": { "kk": "Лагерь қоршауда. Менімен бірге өзенге дейін жарып шық!", "ru": "Лагерь окружён. Прорывайся к реке вместе со мной!", "en": "The camp is surrounded. Break through to the river with me!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Кадеш — хетт қаласы!", "ru": "Кадеш — город хеттов!", "en": "Kadesh is a Hittite city!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Ал біз Ніл елінен келдік.", "ru": "А мы пришли из страны Нила.", "en": "And we come from the land of the Nile." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Күймелер, айналып өтіңдер!", "ru": "Колесницы, в обход!", "en": "Chariots, around them!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Рамсес қоршаудан шығып, көмек жеткенше төтеп берді. Екі жақ та толық жеңіске жеткен жоқ. Кейін олар бейбіт келісім жасасты.", "ru": "Рамсес прорвал окружение и продержался до подкрепления. Полной победы не одержал никто. Позже стороны заключили мир.", "en": "Ramesses broke the encirclement and held until reinforcements came. Neither side won outright. Later they made peace." }
+        },
+        {
+          "speaker": "ramesses",
+          "text": { "kk": "Шайқасты бәрі ұмытса да, бейбіт келісім есте қалады.", "ru": "Битвы забудут, а мирный договор останется.", "en": "Battles are forgotten, but a peace treaty remains." }
+        }
+      ],
+      "pages": {
+        "kadesh_p1": {
+          "title": { "kk": "Бейбіт келісім", "ru": "Мирный договор", "en": "The Peace Treaty" },
+          "text": { "kk": "Шамамен он бес жылдан кейін II Рамсес пен хетт патшасы III Хаттусили бейбіт келісім жасасты. Бұл — мәтіні сақталған ең көне бейбіт келісімдердің бірі.", "ru": "Примерно через пятнадцать лет Рамсес II и хеттский царь Хаттусили III заключили мир. Это один из древнейших мирных договоров, текст которых сохранился.", "en": "About fifteen years later Ramesses II and the Hittite king Hattusili III made peace. It is one of the oldest peace treaties whose text survives." },
+          "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+          "verified": false
+        },
+        "kadesh_p2": {
+          "title": { "kk": "Күймелер шайқасы", "ru": "Битва колесниц", "en": "A Battle of Chariots" },
+          "text": { "kk": "Кадеш — тарихтағы ең ірі күйме шайқастарының бірі. Хетт күймелерінде үш адам, мысыр күймелерінде екі адам болған.", "ru": "Кадеш — одна из крупнейших битв колесниц. На хеттской колеснице ехали трое, на египетской — двое.", "en": "Kadesh was one of the largest chariot battles. Hittite chariots carried three men, Egyptian ones two." },
+          "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+          "verified": false
+        },
+        "kadesh_p3": {
+          "title": { "kk": "Абу-Симбел", "ru": "Абу-Симбел", "en": "Abu Simbel" },
+          "text": { "kk": "II Рамсес Абу-Симбелде жартасқа қашалған ғибадатханалар салдырды.", "ru": "Рамсес II построил в Абу-Симбеле храмы, вырубленные в скале.", "en": "Ramesses II built temples cut into the rock at Abu Simbel." },
+          "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+          "verified": false
+        }
+      }
+    },
+    "hattin": {
+      "title": { "kk": "Хаттин", "ru": "Хаттин", "en": "Hattin" },
+      "year": "1187",
+      "place": { "kk": "Тиберия көлінің маңы", "ru": "Близ Тивериадского озера", "en": "Near the Sea of Galilee" },
+      "boss": { "kk": "Рыцарь-қолбасшы", "ru": "Командир рыцарей", "en": "Knight Commander" },
+      "questions": [
+        "hattin_q1",
+        "hattin_q2",
+        "hattin_q3",
+        "hattin_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1187 жылғы шілде. Аптап ыстық. Рыцарьлар әскері сусыз дала арқылы келе жатыр.", "ru": "Июль 1187 года. Зной. Войско рыцарей идёт через безводную равнину.", "en": "July 1187. Burning heat. The army of knights is crossing a waterless plain." }
+        },
+        {
+          "speaker": "saladin",
+          "text": { "kk": "Су жолы біздің қолымызда. Төбеге дейін ілгеріле!", "ru": "Путь к воде в наших руках. Иди к холму!", "en": "The way to the water is ours. Advance to the hill!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Рыцарь ант берген жерінен кетпейді.", "ru": "Рыцарь не уходит оттуда, где дал клятву.", "en": "A knight does not leave where he swore his oath." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Батылдықты құрметтеймін.", "ru": "Я уважаю храбрость.", "en": "I respect courage." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Туды қорғаңдар!", "ru": "Защищайте знамя!", "en": "Defend the banner!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Шөлдеген рыцарьлар Хаттин төбесінде жеңіліске ұшырап, Иерусалим королі тұтқынға түсті. Күзде қала Салах ад-Динге берілді.", "ru": "Измученные жаждой рыцари были разбиты у холмов Хаттина, король Иерусалима попал в плен. Осенью город сдался Салах ад-Дину.", "en": "Exhausted by thirst, the knights were defeated at the Horns of Hattin and the King of Jerusalem was captured. In the autumn the city surrendered to Saladin." }
+        },
+        {
+          "speaker": "saladin",
+          "text": { "kk": "Жеңген адам мейірімді бола білсін.", "ru": "Победитель должен уметь быть милосердным.", "en": "A victor must know how to show mercy." }
+        }
+      ],
+      "pages": {
+        "hattin_p1": {
+          "title": { "kk": "Айюб әулеті", "ru": "Династия Айюбидов", "en": "The Ayyubid Dynasty" },
+          "text": { "kk": "Салах ад-Дин Айюб әулетінің негізін қалады. Ол Египет пен Сирияны біріктірді.", "ru": "Салах ад-Дин основал династию Айюбидов. Он объединил Египет и Сирию.", "en": "Saladin founded the Ayyubid dynasty. He united Egypt and Syria." },
+          "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+          "verified": false
+        },
+        "hattin_p2": {
+          "title": { "kk": "Мейірім", "ru": "Милосердие", "en": "Mercy" },
+          "text": { "kk": "1187 жылы Иерусалим алынғанда жаппай қырғын болған жоқ: тұрғындардың көбі төлем төлеп, қаладан шықты.", "ru": "Когда в 1187 году Иерусалим был взят, резни не было: многие жители вышли из города за выкуп.", "en": "When Jerusalem was taken in 1187 there was no massacre: many inhabitants left the city after paying a ransom." },
+          "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+          "verified": false
+        },
+        "hattin_p3": {
+          "title": { "kk": "Ричард пен Салах ад-Дин", "ru": "Ричард и Салах ад-Дин", "en": "Richard and Saladin" },
+          "text": { "kk": "Хаттиннен кейін Үшінші крест жорығы басталды. 1192 жылы Салах ад-Дин мен Арыстан жүрек Ричард бітім жасасты.", "ru": "После Хаттина начался Третий крестовый поход. В 1192 году Салах ад-Дин и Ричард Львиное Сердце заключили перемирие.", "en": "After Hattin came the Third Crusade. In 1192 Saladin and Richard the Lionheart made a truce." },
+          "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+          "verified": false
+        }
+      }
+    },
+    "ainjalut": {
+      "title": { "kk": "Айн-Джалут", "ru": "Айн-Джалут", "en": "Ain Jalut" },
+      "year": "1260",
+      "place": { "kk": "Галилеядағы бұлақ маңы", "ru": "У источника в Галилее", "en": "By a spring in Galilee" },
+      "boss": { "kk": "Моңғол жасағының қолбасшысы", "ru": "Командир монгольского отряда", "en": "Mongol Detachment Commander" },
+      "questions": [
+        "ainjalut_q1",
+        "ainjalut_q2",
+        "ainjalut_q3",
+        "ainjalut_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1260 жылғы қыркүйек. Бағдат құлаған. Моңғол әскерінің алдында енді Египет тұр.", "ru": "Сентябрь 1260 года. Багдад уже пал. Перед монгольским войском теперь стоит Египет.", "en": "September 1260. Baghdad has already fallen. Now Egypt stands before the Mongol army." }
+        },
+        {
+          "speaker": "baybars",
+          "text": { "kk": "Мен даланың әдісін білемін: өзім далада туғанмын. Оларды аңғарға тарт!", "ru": "Я знаю приёмы степи: я сам родом из неё. Замани их в долину!", "en": "I know the ways of the steppe: I was born there. Lure them into the valley!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Бізді әлі ешкім тоқтатқан жоқ.", "ru": "Нас ещё никто не остановил.", "en": "No one has stopped us yet." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Бүгін тоқтайсыңдар.", "ru": "Сегодня остановим.", "en": "Today we will." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Садақтарды тартыңдар!", "ru": "Натянуть луки!", "en": "Draw your bows!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Сұлтан Құтыз бен Бейбарыстың әскері жеңіске жетті. Моңғолдардың Египетке жолы жабылды.", "ru": "Войско султана Кутуза и Бейбарса победило. Путь монголов в Египет был закрыт.", "en": "The army of Sultan Qutuz and Baybars won. The Mongol road to Egypt was closed." }
+        },
+        {
+          "speaker": "baybars",
+          "text": { "kk": "Дала баласы Ніл елін қорғады.", "ru": "Сын степи защитил страну Нила.", "en": "A son of the steppe has defended the land of the Nile." }
+        }
+      ],
+      "pages": {
+        "ainjalut_p1": {
+          "title": { "kk": "Дала баласы", "ru": "Сын степи", "en": "Son of the Steppe" },
+          "text": { "kk": "Бейбарыс — қыпшақ. Ол бала кезінде құлдыққа сатылып, Египетте мәмлүк жауынгері болды.", "ru": "Бейбарс — кипчак. Ребёнком его продали в рабство, и в Египте он стал воином-мамлюком.", "en": "Baybars was a Kipchak. Sold into slavery as a boy, he became a Mamluk warrior in Egypt." },
+          "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+          "verified": false
+        },
+        "ainjalut_p2": {
+          "title": { "kk": "Мәмлүктер", "ru": "Мамлюки", "en": "The Mamluks" },
+          "text": { "kk": "Мәмлүктер — құлдықтан шыққан кәсіби жауынгерлер. 1250 жылы олар Египетте билікті алды. Көбі қыпшақ болды.", "ru": "Мамлюки — профессиональные воины, вышедшие из рабства. В 1250 году они взяли власть в Египте. Многие были кипчаками.", "en": "The Mamluks were professional warriors who had risen from slavery. In 1250 they took power in Egypt. Many were Kipchaks." },
+          "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+          "verified": false
+        },
+        "ainjalut_p3": {
+          "title": { "kk": "Сұлтан Бейбарыс", "ru": "Султан Бейбарс", "en": "Sultan Baybars" },
+          "text": { "kk": "Шайқастан кейін Бейбарыс Египет пен Сирияның сұлтаны болды. Ол 1277 жылға дейін билік етті.", "ru": "После битвы Бейбарс стал султаном Египта и Сирии. Он правил до 1277 года.", "en": "After the battle Baybars became sultan of Egypt and Syria. He ruled until 1277." },
+          "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "kadesh_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кадеш", "ru": "Кадеш", "en": "Kadesh" },
+      "prompt": { "kk": "Кадеште мысырлықтар кіммен соғысты?", "ru": "С кем египтяне сражались при Кадеше?", "en": "Whom did the Egyptians fight at Kadesh?" },
+      "options": [
+        { "kk": "Хеттермен", "ru": "С хеттами", "en": "The Hittites" },
+        { "kk": "Римдіктермен", "ru": "С римлянами", "en": "The Romans" },
+        { "kk": "Парсылармен", "ru": "С персами", "en": "The Persians" },
+        { "kk": "Гректермен", "ru": "С греками", "en": "The Greeks" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Кадеш: Мысыр мен Хетт державасы", "ru": "Кадеш: Египет и Хеттская держава", "en": "Kadesh: Egypt and the Hittite Empire" },
+      "explanation": { "kk": "Хетт державасының орталығы қазіргі Түркия жерінде болған.", "ru": "Центр Хеттской державы был на территории нынешней Турции.", "en": "The Hittite heartland lay in what is now Türkiye." },
+      "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+      "verified": false
+    },
+    "kadesh_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кадеш", "ru": "Кадеш", "en": "Kadesh" },
+      "prompt": { "kk": "Мысыр әскерін қай перғауын басқарды?", "ru": "Какой фараон командовал египетским войском?", "en": "Which pharaoh led the Egyptian army?" },
+      "options": [
+        { "kk": "II Рамсес", "ru": "Рамсес II", "en": "Ramesses II" },
+        { "kk": "Тутанхамон", "ru": "Тутанхамон", "en": "Tutankhamun" },
+        { "kk": "Хеопс", "ru": "Хеопс", "en": "Khufu" },
+        { "kk": "Клеопатра", "ru": "Клеопатра", "en": "Cleopatra" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "II Рамсес", "ru": "Рамсес II", "en": "Ramesses II" },
+      "explanation": { "kk": "Хеопс мың жылдан астам бұрын, ал Клеопатра мың жылдан астам кейін өмір сүрді.", "ru": "Хеопс жил более чем на тысячу лет раньше, Клеопатра — более чем на тысячу лет позже.", "en": "Khufu lived over a thousand years earlier, Cleopatra over a thousand years later." },
+      "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+      "verified": false
+    },
+    "kadesh_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кадеш", "ru": "Кадеш", "en": "Kadesh" },
+      "prompt": { "kk": "Кадеш соғысы немен аяқталды?", "ru": "Чем закончилось противостояние?", "en": "How did the conflict end?" },
+      "options": [
+        { "kk": "Бейбіт келісіммен", "ru": "Мирным договором", "en": "With a peace treaty" },
+        { "kk": "Мысырдың құлауымен", "ru": "Падением Египта", "en": "With the fall of Egypt" },
+        { "kk": "Хетт астанасының алынуымен", "ru": "Взятием хеттской столицы", "en": "With the capture of the Hittite capital" },
+        { "kk": "Римнің араласуымен", "ru": "Вмешательством Рима", "en": "With Roman intervention" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "II Рамсес пен III Хаттусили келісімі", "ru": "Договор Рамсеса II и Хаттусили III", "en": "The treaty of Ramesses II and Hattusili III" },
+      "explanation": { "kk": "Келісім мәтіні мысыр және аккад тілдерінде сақталған.", "ru": "Текст сохранился на египетском и аккадском языках.", "en": "The text survives in Egyptian and in Akkadian." },
+      "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+      "verified": false
+    },
+    "kadesh_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кадеш", "ru": "Кадеш", "en": "Kadesh" },
+      "prompt": { "kk": "Кадеште негізгі соққы күші не болды?", "ru": "Что было главной ударной силой при Кадеше?", "en": "What was the main striking force at Kadesh?" },
+      "options": [
+        { "kk": "Соғыс күймелері", "ru": "Боевые колесницы", "en": "War chariots" },
+        { "kk": "Соғыс пілдері", "ru": "Боевые слоны", "en": "War elephants" },
+        { "kk": "Зеңбіректер", "ru": "Пушки", "en": "Cannons" },
+        { "kk": "Ауыр рыцарьлар", "ru": "Тяжёлые рыцари", "en": "Heavy knights" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Күймелер — қола дәуірінің соққы күші", "ru": "Колесницы — ударная сила бронзового века", "en": "Chariots were the shock force of the Bronze Age" },
+      "explanation": { "kk": "Зеңбіректер мен рыцарьлар мыңдаған жылдан кейін ғана пайда болды.", "ru": "Пушки и рыцари появились лишь через тысячи лет.", "en": "Cannons and knights appeared only thousands of years later." },
+      "source": "Encyclopaedia Britannica, «Battle of Kadesh»; рельефы и «Поэма о Кадеше» (храмы Рамсеса II)",
+      "verified": false
+    },
+    "hattin_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаттин", "ru": "Хаттин", "en": "Hattin" },
+      "prompt": { "kk": "Хаттин шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Хаттине?", "en": "When was the Battle of Hattin?" },
+      "options": [
+        { "kk": "1187 жылы", "ru": "1187 год", "en": "1187" },
+        { "kk": "1071 жылы", "ru": "1071 год", "en": "1071" },
+        { "kk": "1260 жылы", "ru": "1260 год", "en": "1260" },
+        { "kk": "1099 жылы", "ru": "1099 год", "en": "1099" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Хаттин — 1187 жыл", "ru": "Хаттин — 1187 год", "en": "Hattin — 1187" },
+      "explanation": { "kk": "1099 — бірінші крест жорығының Иерусалимді алуы, 1260 — Айн-Джалут.", "ru": "1099 — взятие Иерусалима в первом крестовом походе, 1260 — Айн-Джалут.", "en": "1099 is the capture of Jerusalem in the First Crusade, 1260 Ain Jalut." },
+      "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+      "verified": false
+    },
+    "hattin_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаттин", "ru": "Хаттин", "en": "Hattin" },
+      "prompt": { "kk": "Хаттинде кім жеңді?", "ru": "Кто победил при Хаттине?", "en": "Who won at Hattin?" },
+      "options": [
+        { "kk": "Салах ад-Дин", "ru": "Салах ад-Дин (Саладин)", "en": "Saladin" },
+        { "kk": "Бейбарыс", "ru": "Бейбарс", "en": "Baybars" },
+        { "kk": "II Рамсес", "ru": "Рамсес II", "en": "Ramesses II" },
+        { "kk": "Арыстан жүрек Ричард", "ru": "Ричард Львиное Сердце", "en": "Richard the Lionheart" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Салах ад-Дин", "ru": "Салах ад-Дин (Саладин)", "en": "Saladin" },
+      "explanation": { "kk": "Ричард Таяу Шығысқа кейін, Үшінші крест жорығымен келді.", "ru": "Ричард прибыл на Ближний Восток позже, с Третьим крестовым походом.", "en": "Richard came to the Near East later, with the Third Crusade." },
+      "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+      "verified": false
+    },
+    "hattin_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаттин", "ru": "Хаттин", "en": "Hattin" },
+      "prompt": { "kk": "Салах ад-Дин қай әулеттің негізін қалады?", "ru": "Какую династию основал Салах ад-Дин?", "en": "Which dynasty did Saladin found?" },
+      "options": [
+        { "kk": "Айюб", "ru": "Айюбидов", "en": "The Ayyubids" },
+        { "kk": "Аббас", "ru": "Аббасидов", "en": "The Abbasids" },
+        { "kk": "Осман", "ru": "Османов", "en": "The Ottomans" },
+        { "kk": "Птолемей", "ru": "Птолемеев", "en": "The Ptolemies" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Айюб әулеті", "ru": "Династия Айюбидов", "en": "The Ayyubid dynasty" },
+      "explanation": { "kk": "Әулет Салах ад-Диннің әкесі Айюбтың атымен аталған.", "ru": "Династия названа по имени отца Салах ад-Дина — Айюба.", "en": "It is named after Saladin’s father, Ayyub." },
+      "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+      "verified": false
+    },
+    "hattin_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаттин", "ru": "Хаттин", "en": "Hattin" },
+      "prompt": { "kk": "Рыцарьлар әскерін не әлсіретті?", "ru": "Что ослабило войско рыцарей?", "en": "What weakened the knights’ army?" },
+      "options": [
+        { "kk": "Аптап пен шөл", "ru": "Зной и жажда", "en": "Heat and thirst" },
+        { "kk": "Қар мен аяз", "ru": "Снег и мороз", "en": "Snow and frost" },
+        { "kk": "Жер сілкінісі", "ru": "Землетрясение", "en": "An earthquake" },
+        { "kk": "Теңіз дауылы", "ru": "Морской шторм", "en": "A storm at sea" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Су жолы жабылды", "ru": "Путь к воде был перекрыт", "en": "The way to water was cut off" },
+      "explanation": { "kk": "Шайқас шілденің басында, сусыз төбелерде өтті.", "ru": "Битва шла в начале июля на безводных холмах.", "en": "It was fought in early July on waterless hills." },
+      "source": "Encyclopaedia Britannica, «Battle of Ḥaṭṭīn», «Saladin»",
+      "verified": false
+    },
+    "ainjalut_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Айн-Джалут", "ru": "Айн-Джалут", "en": "Ain Jalut" },
+      "prompt": { "kk": "Айн-Джалут шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Айн-Джалуте?", "en": "When was the Battle of Ain Jalut?" },
+      "options": [
+        { "kk": "1260 жылы", "ru": "1260 год", "en": "1260" },
+        { "kk": "1187 жылы", "ru": "1187 год", "en": "1187" },
+        { "kk": "1219 жылы", "ru": "1219 год", "en": "1219" },
+        { "kk": "1453 жылы", "ru": "1453 год", "en": "1453" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Айн-Джалут — 1260 жыл", "ru": "Айн-Джалут — 1260 год", "en": "Ain Jalut — 1260" },
+      "explanation": { "kk": "1187 — Хаттин, 1219 — Отырар қоршауының басталуы.", "ru": "1187 — Хаттин, 1219 — начало осады Отрара.", "en": "1187 is Hattin, 1219 the start of the siege of Otrar." },
+      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+      "verified": false
+    },
+    "ainjalut_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Айн-Джалут", "ru": "Айн-Джалут", "en": "Ain Jalut" },
+      "prompt": { "kk": "Бейбарыс қай халықтан шыққан?", "ru": "Из какого народа происходил Бейбарс?", "en": "Which people did Baybars come from?" },
+      "options": [
+        { "kk": "Қыпшақтар", "ru": "Кипчаки", "en": "The Kipchaks" },
+        { "kk": "Гректер", "ru": "Греки", "en": "The Greeks" },
+        { "kk": "Франктер", "ru": "Франки", "en": "The Franks" },
+        { "kk": "Хеттер", "ru": "Хетты", "en": "The Hittites" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Бейбарыс — дала қыпшағы", "ru": "Бейбарс — степной кипчак", "en": "Baybars was a steppe Kipchak" },
+      "explanation": { "kk": "Қыпшақ даласы (Дешті Қыпшақ) қазіргі Қазақстан жерін де қамтыған.", "ru": "Кипчакская степь (Дешт-и-Кыпчак) охватывала и земли нынешнего Казахстана.", "en": "The Kipchak steppe (Dasht-i Qipchaq) included the lands of today’s Kazakhstan." },
+      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+      "verified": false
+    },
+    "ainjalut_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Айн-Джалут", "ru": "Айн-Джалут", "en": "Ain Jalut" },
+      "prompt": { "kk": "Айн-Джалутта қай сұлтан әскер басқарды?", "ru": "Какой султан возглавил войско при Айн-Джалуте?", "en": "Which sultan led the army at Ain Jalut?" },
+      "options": [
+        { "kk": "Құтыз", "ru": "Кутуз", "en": "Qutuz" },
+        { "kk": "Салах ад-Дин", "ru": "Салах ад-Дин", "en": "Saladin" },
+        { "kk": "Мехмед II", "ru": "Мехмед II", "en": "Mehmed II" },
+        { "kk": "Алып Арслан", "ru": "Алп-Арслан", "en": "Alp Arslan" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Сұлтан — Құтыз, қолбасшы — Бейбарыс", "ru": "Султан — Кутуз, полководец — Бейбарс", "en": "Sultan Qutuz, general Baybars" },
+      "explanation": { "kk": "Бейбарыс сол жылы Құтыздан кейін сұлтан болды.", "ru": "Бейбарс стал султаном после Кутуза в том же году.", "en": "Baybars became sultan after Qutuz that same year." },
+      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+      "verified": false
+    },
+    "ainjalut_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Айн-Джалут", "ru": "Айн-Джалут", "en": "Ain Jalut" },
+      "prompt": { "kk": "Мәмлүктер деген кім?", "ru": "Кто такие мамлюки?", "en": "Who were the Mamluks?" },
+      "options": [
+        { "kk": "Құлдықтан шыққан жауынгерлер", "ru": "Воины, вышедшие из рабства", "en": "Warriors who rose from slavery" },
+        { "kk": "Теңіз саудагерлері", "ru": "Морские торговцы", "en": "Sea traders" },
+        { "kk": "Пирамида салушылар", "ru": "Строители пирамид", "en": "Pyramid builders" },
+        { "kk": "Рим сенаторлары", "ru": "Римские сенаторы", "en": "Roman senators" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Мәмлүктер Египетті 1250–1517 жылдары биледі", "ru": "Мамлюки правили Египтом в 1250–1517 годах", "en": "The Mamluks ruled Egypt from 1250 to 1517" },
+      "explanation": { "kk": "1517 жылы Египетті Осман сұлтаны I Селим алды.", "ru": "В 1517 году Египет завоевал османский султан Селим I.", "en": "In 1517 Egypt was conquered by the Ottoman sultan Selim I." },
+      "source": "Encyclopaedia Britannica, «Battle of ʿAyn Jālūt», «Baybars I»",
+      "verified": false
+    }
+  }
+}

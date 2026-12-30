@@ -1,7 +1,7 @@
 // «Рух сынағы»: главный цикл 3D-режима. Загружает уровни, связывает героя, врагов, камеру, интерфейс и сюжет.
 import * as THREE from 'three';
 import { SOULS } from '../config';
-import { L, t } from '../i18n';
+import { L, t, type Localized } from '../i18n';
 import { soulsInput } from '../input/soulsInput';
 import { input } from '../input/InputManager';
 import { settings } from '../save/state';
@@ -9,14 +9,15 @@ import { add, save, store } from '../save/souls';
 import { setMusic } from '../audio/music';
 import { el } from '../ui/dom';
 import { setPointerUI } from '../ui/dwell';
-import { souls, type SoulsLine } from '../content/souls';
+import { countries, homeOf, MAIN, souls, worldHall, type SoulsLine } from '../content/souls';
 import { ambience, snd } from './audio';
 import { Rig } from './camera';
+import { Ancestors } from './combat/ancestors';
 import { Battle } from './combat/battle';
 import { Enemy } from './combat/enemy';
 import { Fighter } from './combat/fighter';
 import { Player } from './combat/player';
-import { BOSSES, TYPES } from './combat/roster';
+import { bossOf, TYPES } from './combat/roster';
 import { clearBodyCache } from './actors/body';
 import { rod, merge } from './actors/gear';
 import { air } from './engine/atmosphere';
@@ -30,11 +31,18 @@ import { Panels } from './ui/panels';
 import { SoulsTouch } from './ui/touch';
 import { hub } from './world/hub';
 import { Level, type LevelDef } from './world/level';
+import { nations } from './world/nations';
 import { orbulak } from './world/orbulak';
 import { otrar } from './world/otrar';
+import { REALMS } from './world/realms';
 import { steppe } from './world/steppe';
 
-const LEVELS: Record<string, LevelDef> = { hub, otrar, orbulak, steppe };
+const LEVELS: Record<string, LevelDef> = { hub, world: nations, otrar, orbulak, steppe };
+/** залы с вратами: здесь нет врагов, а у входа встречает Шежіреші */
+const HALLS: Record<string, { title: Localized; first: SoulsLine[]; final: SoulsLine[] }> = { hub: souls.hub, world: worldHall };
+const WORLD = countries.flatMap((c) => Object.keys(c.chapters));
+const titleOf = (id: string) => L((HALLS[id] ?? souls.chapters[id]).title);
+const mainDone = () => save.done.filter((d) => MAIN.includes(d)).length;
 const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
@@ -58,6 +66,7 @@ export class SoulsGame {
   private battle!: Battle;
   private player!: Player;
   private npc: Fighter | null = null;
+  private ancestors!: Ancestors;
   private boss: Enemy | null = null;
   private pageMeshes = new Map<string, THREE.Object3D>();
   private qid: QualityId;
@@ -144,10 +153,10 @@ export class SoulsGame {
     this.renderer.shadowMap.needsUpdate = true;
   }
 
-  async start() {
+  async start(at: 'hub' | 'world' = 'hub') {
     this.last = performance.now();
     this.raf = requestAnimationFrame(this.loop);
-    await this.load('hub');
+    await this.load(at);
   }
 
   // ───────────────────────── загрузка уровня ─────────────────────────
@@ -160,7 +169,7 @@ export class SoulsGame {
     this.hud.setBoss(null);
     this.hud.setPrompt(null);
     const ch = souls.chapters[id];
-    this.loadEl.innerHTML = `<div class="y">${ch ? ch.year : 'QAQPA'}</div><h1>${ch ? L(ch.title) : L(souls.hub.title)}</h1><div class="orn"></div><div class="tip">${t(`souls_load_tip${1 + Math.floor(Math.random() * 4)}` as 'souls_load_tip1')}</div>`;
+    this.loadEl.innerHTML = `<div class="y">${ch ? ch.year : 'QAQPA'}</div><h1>${titleOf(id)}</h1><div class="orn"></div><div class="tip">${t(`souls_load_tip${1 + Math.floor(Math.random() * 7)}` as 'souls_load_tip1')}</div>`;
     this.loadEl.classList.remove('out');
     setMusic('off');
     this.stopAmbience?.();
@@ -169,7 +178,7 @@ export class SoulsGame {
     if (token !== this.tasks || this.disposed) return;
     this.unload();
 
-    const def = LEVELS[id], look = def.look;
+    const def = LEVELS[id] ?? REALMS[id](), look = def.look;
     this.scene.clear();
     this.fx = new Particles(this.q.density);
     this.level = new Level(def, this.materials, this.q, this.renderer, this.scene);
@@ -184,10 +193,12 @@ export class SoulsGame {
 
     this.battle = new Battle(this.level, this.fx, this.materials, this.scene);
     const hi = this.qid !== 'low';
-    this.player = new Player(id === 'steppe' ? 'abylai' : 'hero', this.materials, this.scene, hi ? 0.8 : 0.62);
+    this.player = new Player(def.hero ?? 'hero', this.materials, this.scene, hi ? 0.8 : 0.62);
     this.player.setStats(save.stats);
     this.player.revive();
     this.battle.player = this.player;
+    this.ancestors = new Ancestors(def.hero ?? 'hero', this.materials, this.scene);
+    this.player.onArt = () => this.ancestors.call(this.player.pos, this.player.yaw);
     this.player.onDeath = () => void this.onDeath();
     this.player.onHurt = (k) => (this.post.hurt = Math.max(this.post.hurt, 0.35 + k * 0.6));
     this.battle.onKill = (e) => this.onKill(e);
@@ -201,7 +212,7 @@ export class SoulsGame {
     this.boss = null;
     this.inBoss = this.won = this.dead = false;
     if (def.boss && !save.done.includes(id)) {
-      const b = new Enemy(BOSSES[id].kit, BOSSES[id], this.materials, this.scene, hi ? 0.75 : 0.55, null);
+      const b = new Enemy(bossOf(id).kit, bossOf(id), this.materials, this.scene, hi ? 0.75 : 0.55, null);
       b.post(def.boss.x, def.boss.z, Math.PI, this.level);
       b.onPhase2 = () => this.onPhase2();
       this.boss = b;
@@ -209,7 +220,7 @@ export class SoulsGame {
     } else this.level.setGate(false);
     if (def.boss && save.done.includes(id)) this.openExit();
     this.npc = null;
-    if (id === 'hub') {
+    if (HALLS[id]) {
       const m = this.level.marks.find((x) => x.id === 'npc')!;
       this.npc = new Fighter('aksakal', this.materials, this.scene, hi ? 0.75 : 0.55, 'calm');
       this.npc.place(m.pos.x, m.pos.z, -2.2, this.level);
@@ -240,7 +251,7 @@ export class SoulsGame {
     await this.renderer.compileAsync(this.scene, this.rig.cam).catch(() => undefined);
     if (token !== this.tasks || this.disposed) return;
     this.draw();
-    this.stopAmbience = ambience({ wind: id === 'steppe' ? 1.2 : id === 'otrar' ? 0.7 : 1, fire: id === 'otrar' ? 1 : id === 'hub' ? 0.4 : 0.2, pitch: id === 'hub' ? 1.3 : 1 });
+    this.stopAmbience = ambience({ wind: id === 'steppe' ? 1.2 : def.walled ? 0.7 : 1, fire: look.weather === 'embers' ? 1 : HALLS[id] ? 0.4 : 0.2, pitch: HALLS[id] ? 1.3 : 1, rain: look.weather === 'rain' ? 1 : 0 });
     setMusic('calm');
     this.loadEl.classList.add('out');
     await this.opening(id);
@@ -255,6 +266,7 @@ export class SoulsGame {
     this.battle.enemies.forEach((e) => e.dispose());
     this.battle.dispose();
     this.player.dispose();
+    this.ancestors.dispose();
     this.npc?.dispose();
     this.fx.dispose();
     this.level.dispose();
@@ -308,11 +320,12 @@ export class SoulsGame {
       const a = at.clone().addScaledVector(f, 13).addScaledVector(side, 2.4).setY(at.y + 6.5), b = at.clone().addScaledVector(f, -4.6).addScaledVector(side, -0.6).setY(at.y + 2);
       this.rig.play({ from: a, to: at.clone().addScaledVector(f, 26).setY(at.y + 3) }, { from: b, to: at.clone().addScaledVector(f, 6).setY(at.y + 1.6) }, 11);
     };
-    if (id === 'hub') {
-      const m = this.npc!;
-      if (add(save.seen, 'hub')) await this.scenePlay(souls.hub.first, fly);
-      else if (save.done.length >= 3 && add(save.seen, 'final')) {
-        await this.scenePlay(souls.hub.final, () => this.rig.play({ from: V(-9, l.heightAt(0, 0) + 5, -9), to: V(0, 2.5, 8) }, { from: V(3, l.heightAt(0, 0) + 2.2, -5), to: m.pos.clone().setY(m.pos.y + 1.5) }, 14));
+    const hall = HALLS[id];
+    if (hall) {
+      const m = this.npc!, all = id === 'hub' ? MAIN : WORLD, last = id === 'hub' ? 'final4' : 'finalWorld';
+      if (add(save.seen, id)) await this.scenePlay(hall.first, fly);
+      else if (all.every((c) => save.done.includes(c)) && add(save.seen, last)) {
+        await this.scenePlay(hall.final, () => this.rig.play({ from: V(-9, l.heightAt(0, 0) + 5, -9), to: V(0, 2.5, 8) }, { from: V(3, l.heightAt(0, 0) + 2.2, -5), to: m.pos.clone().setY(m.pos.y + 1.5) }, 14));
         credits = true;
         this.hud.title(t('souls_credits'), t('souls_credits_sub'), 'win', 7);
         snd.bell();
@@ -323,14 +336,15 @@ export class SoulsGame {
     }
     if (this.disposed) return;
     this.endScene();
-    const again = id === 'hub' ? L(souls.hub.title) : L(ch.title);
-    if (!credits && (id === 'hub' || !this.battle.time || this.battle.time > 2)) setTimeout(() => !this.disposed && this.hud.title(again, ch ? ch.year : '', 'area', 4), 200);
+    const again = titleOf(id);
+    if (!credits && (hall || !this.battle.time || this.battle.time > 2)) setTimeout(() => !this.disposed && this.hud.title(again, ch ? ch.year : '', 'area', 4), 200);
     this.tut = save.seen.includes('tut') ? 99 : 0;
     if (this.tut === 0) this.hud.showHint(fill('souls_tut_move'), 9);
   }
 
   /** Обучающие подсказки по мере игры */
   private tutorial() {
+    if (this.player.spirit >= 1 && !soulsInput.face && add(save.seen, 'tutArt')) this.hud.showHint(fill('souls_tut_art'), 9);
     if (this.tut >= 4) return;
     const near = this.battle.enemies.some((e) => e.awake && !e.dead);
     if (settings.control !== 'keyboard') {
@@ -371,7 +385,7 @@ export class SoulsGame {
       await this.breathe(700);
       snd.bell();
       this.fx.spirit(v0.copy(pos), 70, 0xffa040, 0.9);
-      this.hud.title(t('souls_fire_lit'), l.def.id === 'hub' ? L(souls.hub.title) : L(souls.chapters[l.def.id].title), 'fire', 3.4);
+      this.hud.title(t('souls_fire_lit'), titleOf(l.def.id), 'fire', 3.4);
       await this.breathe(2300);
     }
     if (this.disposed) return;
@@ -385,7 +399,7 @@ export class SoulsGame {
     // камера сбоку: герой и огонь справа, меню слева
     const from = V(base.x - s * 2.1 - c * 2.7, base.y + 1.45, base.z - c * 2.1 + s * 2.7), to = V(pos.x - c * -1.1, base.y + 0.75, pos.z + s * -1.1);
     this.rig.play({ from: this.rig.cam.position.clone(), to: this.rig.cam.getWorldDirection(v1).multiplyScalar(4).add(this.rig.cam.position).clone() }, { from, to }, 1.8);
-    const r = await this.panels.rest({ hub: l.def.id === 'hub', onLevel: () => {
+    const r = await this.panels.rest({ level: l.def.id, onLevel: () => {
       p.setStats(save.stats);
       p.hp = p.maxHp;
       p.stamina = p.maxStamina;
@@ -394,7 +408,7 @@ export class SoulsGame {
     if (this.disposed) return;
     this.panels.close();
     if (r === 'quit') return this.exit();
-    if (r === 'home' || r === 'reset') return void this.load('hub');
+    if (r === 'home' || r === 'reset') return void this.load(r === 'home' ? homeOf(l.def.id) : 'hub');
     p.stop(0.45);
     this.endScene();
   }
@@ -438,9 +452,21 @@ export class SoulsGame {
     n.yaw = Math.atan2(p.pos.x - n.pos.x, p.pos.z - n.pos.z);
     p.yaw = n.yaw + Math.PI;
     const s = Math.sin(n.yaw), c = Math.cos(n.yaw);
-    await this.scenePlay(souls.hub.talk[Math.min(3, save.done.length)], () => this.rig.play(
+    await this.scenePlay(this.level!.def.id === 'world' ? worldHall.talk : souls.hub.talk[Math.min(souls.hub.talk.length - 1, mainDone())], () => this.rig.play(
       { from: V(n.pos.x + s * 2.1 + c * 1.1, n.pos.y + 1.75, n.pos.z + c * 2.1 - s * 1.1), to: V(n.pos.x, n.pos.y + 1.5, n.pos.z) },
       { from: V(n.pos.x + s * 1.7 + c * 0.8, n.pos.y + 1.65, n.pos.z + c * 1.7 - s * 0.8), to: V(n.pos.x, n.pos.y + 1.54, n.pos.z) }, 9));
+    this.endScene();
+  }
+
+  /** Врата страны: выбрать одну из трёх глав */
+  private async pickChapter(country: string) {
+    this.busy = true;
+    this.setControl(false);
+    this.hud.setPrompt(null);
+    const id = await this.panels.country(country);
+    if (this.disposed) return;
+    this.panels.close();
+    if (id) return void this.load(id, save.last[id]);
     this.endScene();
   }
 
@@ -507,9 +533,11 @@ export class SoulsGame {
   private onPhase2() {
     const id = this.level!.def.id, ch = souls.chapters[id], boss = this.boss!;
     void this.hud.say([ch.rage], { bark: true });
+    // на помощь командиру приходят мечники его же войска
+    const kit = this.level!.def.spawns.find((s) => s.type === 'sword')?.kit ?? 'dzSword';
     if (boss.boss!.rage === 'guards')
       for (const s of [-1, 1]) {
-        const e = new Enemy('dzSword', { ...TYPES.sword, hp: 38, damage: 11, ruh: 10 }, this.materials, this.scene, 0.45, { kit: 'dzSword', type: 'sword', x: 0, z: 0, elite: false });
+        const e = new Enemy(kit, { ...TYPES.sword, hp: 38, damage: 11, ruh: 10 }, this.materials, this.scene, 0.45, { kit, type: 'sword', x: 0, z: 0, elite: false });
         e.post(boss.pos.x + s * 5, Math.min(boss.pos.z + 4, this.level!.def.boss!.z + 12), Math.PI, this.level!);
         this.battle.enemies.push(e);
         e.wake(this.battle, false);
@@ -619,10 +647,14 @@ export class SoulsGame {
     if (!danger) for (const c of l.campfires) out.push({ id: c.id, pos: c.pos, r: 2, label: t(save.fires.includes(c.id) ? 'souls_i_rest' : 'souls_i_light'), act: () => this.rest(c.id, c.pos) });
     for (const m of l.marks) {
       if (m.id === 'npc') out.push({ id: 'npc', pos: m.pos, r: 2, label: t('souls_i_talk'), act: () => this.talk() });
-      if (m.id === 'exit') out.push({ id: 'exit', pos: m.pos, r: 2.2, label: t('souls_i_home'), act: () => void this.load('hub', 'hub') });
+      if (m.id === 'exit') out.push({ id: 'exit', pos: m.pos, r: 2.2, label: t(homeOf(id) === 'world' ? 'souls_i_world' : 'souls_i_home'), act: () => void this.load(homeOf(id), homeOf(id)) });
       if (m.id.startsWith('portal:')) {
         const to = m.id.slice(7), ch = souls.chapters[to];
-        out.push({ id: m.id, pos: m.pos, r: 2.1, label: `${L(ch.title)} · ${ch.year}${save.done.includes(to) ? ` ✓` : ''}`, act: () => void this.load(to, save.last[to]) });
+        out.push({ id: m.id, pos: m.pos, r: 2.1, label: `${titleOf(to)}${ch ? ` · ${ch.year}` : ''}${save.done.includes(to) ? ` ✓` : ''}`, act: () => void this.load(to, save.last[to]) });
+      }
+      if (m.id.startsWith('country:')) {
+        const c = countries.find((x) => x.id === m.id.slice(8))!, ids = Object.keys(c.chapters), n = ids.filter((x) => save.done.includes(x)).length;
+        out.push({ id: m.id, pos: m.pos, r: 2.1, label: `${L(c.name)} · ${n} / ${ids.length}`, act: () => this.pickChapter(c.id) });
       }
     }
     if (l.def.boss && this.boss && !this.boss.dead && !this.inBoss) {
@@ -718,6 +750,7 @@ export class SoulsGame {
     p.integrate(dt, l);
     p.animate(dt, l);
     p.afterPose(dt);
+    this.ancestors.update(dt);
     b.update(dt);
     if (this.npc) {
       this.npc.lookYaw = Math.max(-0.8, Math.min(0.8, Math.atan2(Math.sin(Math.atan2(p.pos.x - this.npc.pos.x, p.pos.z - this.npc.pos.z) - this.npc.yaw), Math.cos(Math.atan2(p.pos.x - this.npc.pos.x, p.pos.z - this.npc.pos.z) - this.npc.yaw))));
@@ -743,7 +776,7 @@ export class SoulsGame {
     const fight = b.enemies.some((e) => e.awake && !e.dead && !e.boss && e.pos.distanceTo(p.pos) < 20);
     this.calmT = fight ? 5 : this.calmT - dt;
     if (!this.busy && !this.dead) setMusic(this.inBoss ? 'boss' : this.calmT > 0 ? 'battle' : 'calm');
-    if (this.boss && this.inBoss) this.hud.setBoss(L(souls.chapters[l.def.id].boss), this.boss.hp / this.boss.maxHp, this.boss.hpLag);
+    if (this.boss && this.inBoss) this.hud.setBoss(L(souls.chapters[l.def.id].boss), this.boss.hp / this.boss.maxHp, this.boss.hpLag, this.boss.poiseLeft, this.boss.sumT > 0 ? this.boss.sum : 0);
     this.post.hurt = Math.max(0, this.post.hurt - dt * 1.6);
     const low = p.dead ? 1 : p.hp / p.maxHp < 0.3 ? 0.35 : 0;
     this.post.fade += (low - this.post.fade) * Math.min(1, dt * 2);
@@ -804,6 +837,11 @@ export class SoulsGame {
       b.freeze -= dt;
       k *= 0.08;
     }
+    // идеальный кувырок: мир ненадолго замирает
+    if (b.slowT > 0) {
+      b.slowT -= dt;
+      k *= SOULS.dodge.slow;
+    }
     let left = dt * k;
     while (left > 1e-5) {
       const h = Math.min(left, 1 / 40);
@@ -818,12 +856,12 @@ export class SoulsGame {
   private async pause() {
     this.frozen = true;
     soulsInput.setActive(false);
-    const r = await this.panels.pause({ inLevel: this.level!.def.id !== 'hub' });
+    const r = await this.panels.pause({ level: this.level!.def.id });
     this.panels.close();
     this.frozen = false;
     this.last = performance.now();
     if (r === 'quit') return this.exit();
-    if (r === 'home' || r === 'reset') return void this.load('hub');
+    if (r === 'home' || r === 'reset') return void this.load(r === 'home' ? homeOf(this.level!.def.id) : 'hub');
     this.setControl(true);
   }
 

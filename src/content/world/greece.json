@@ -1,0 +1,407 @@
+{
+  "id": "greece",
+  "name": { "kk": "Грекия", "ru": "Греция", "en": "Greece" },
+  "blurb": { "kk": "Парсы жорықтарынан Ескендірге дейін", "ru": "От персидских войн до Александра", "en": "From the Persian Wars to Alexander" },
+  "speakers": {
+    "miltiades": { "kk": "Мильтиад", "ru": "Мильтиад", "en": "Miltiades" },
+    "leonidas": { "kk": "Леонид патша", "ru": "Царь Леонид", "en": "King Leonidas" },
+    "alexander": { "kk": "Александр Македонский (Ескендір)", "ru": "Александр Македонский", "en": "Alexander the Great" }
+  },
+  "chapters": {
+    "marathon": {
+      "title": { "kk": "Марафон", "ru": "Марафон", "en": "Marathon" },
+      "year": "490 BC",
+      "place": { "kk": "Аттика жағалауы", "ru": "Берег Аттики", "en": "The coast of Attica" },
+      "boss": { "kk": "Парсы сақшыларының қолбасшысы", "ru": "Командир персидской стражи", "en": "Persian Guard Commander" },
+      "questions": [
+        "marathon_q1",
+        "marathon_q2",
+        "marathon_q3",
+        "marathon_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Б.з.д. 490 жыл. Парсы кемелері Марафон жазығына келіп тоқтады.", "ru": "490 год до н. э. Персидские корабли пристали к Марафонской равнине.", "en": "490 BC. Persian ships have landed on the plain of Marathon." }
+        },
+        {
+          "speaker": "miltiades",
+          "text": { "kk": "Афина мен Платея бір сапта тұр. Жағалауға жол аш!", "ru": "Афины и Платеи стоят в одном строю. Пробейся к берегу!", "en": "Athens and Plataea stand in one line. Break through to the shore!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Сендер тым азсыңдар.", "ru": "Вас слишком мало.", "en": "You are too few." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Бірақ біз сапты бұзбаймыз.", "ru": "Но мы держим строй.", "en": "But we hold the line." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Қалқандарды жабыңдар!", "ru": "Сомкнуть щиты!", "en": "Close the shields!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Гректер жүгіріп шабуылдап, парсы әскерін кемелеріне дейін ығыстырды.", "ru": "Греки атаковали бегом и оттеснили персидское войско к кораблям.", "en": "The Greeks charged at a run and drove the Persian army back to its ships." }
+        },
+        {
+          "speaker": "miltiades",
+          "text": { "kk": "Бұл жеңісті қалалар ұмытпайды.", "ru": "Города не забудут эту победу.", "en": "The cities will not forget this victory." }
+        }
+      ],
+      "pages": {
+        "marathon_p1": {
+          "title": { "kk": "Он стратег", "ru": "Десять стратегов", "en": "Ten Generals" },
+          "text": { "kk": "Афина әскерін он стратег басқарды. Геродоттың айтуынша, шайқасқа шығуға Мильтиад көндірген.", "ru": "Афинским войском командовали десять стратегов. По рассказу Геродота, дать бой убедил Мильтиад.", "en": "Ten generals led the Athenian army. According to Herodotus, it was Miltiades who persuaded them to fight." },
+          "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+          "verified": false
+        },
+        "marathon_p2": {
+          "title": { "kk": "Жүгірген жаршы", "ru": "Гонец-бегун", "en": "The Runner" },
+          "text": { "kk": "Геродот жаршы Фидиппидтің Афинадан Спартаға көмек сұрап жүгіргенін жазады. Марафоннан Афинаға жеңіс хабарын жеткізген жүгіруші туралы аңыз кейін пайда болды.", "ru": "Геродот пишет, что гонец Фидиппид бегал из Афин в Спарту просить помощи. Легенда о бегуне с вестью о победе из Марафона в Афины появилась позже.", "en": "Herodotus writes that the runner Pheidippides ran from Athens to Sparta to ask for help. The legend of a runner bringing news of victory from Marathon came later." },
+          "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+          "verified": false
+        },
+        "marathon_p3": {
+          "title": { "kk": "Марафон жүгірісі", "ru": "Марафонский бег", "en": "The Marathon Race" },
+          "text": { "kk": "1896 жылы Афинада өткен алғашқы заманауи Олимпиада ойындарына марафон жүгірісі енгізілді.", "ru": "Марафонский бег включили в программу первых современных Олимпийских игр в Афинах в 1896 году.", "en": "The marathon race was included in the first modern Olympic Games in Athens in 1896." },
+          "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+          "verified": false
+        }
+      }
+    },
+    "thermopylae": {
+      "title": { "kk": "Фермопил", "ru": "Фермопилы", "en": "Thermopylae" },
+      "year": "480 BC",
+      "place": { "kk": "Тау мен теңіз арасындағы өткел", "ru": "Проход между горами и морем", "en": "The pass between mountain and sea" },
+      "boss": { "kk": "«Өлмейтіндер» жасағының басшысы", "ru": "Командир отряда «бессмертных»", "en": "Commander of the Immortals" },
+      "questions": [
+        "thermopylae_q1",
+        "thermopylae_q2",
+        "thermopylae_q3",
+        "thermopylae_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Б.з.д. 480 жыл. Ксеркстің орасан әскері Фермопил өткеліне жетті.", "ru": "480 год до н. э. Огромное войско Ксеркса подошло к Фермопильскому проходу.", "en": "480 BC. The vast army of Xerxes has reached the pass of Thermopylae." }
+        },
+        {
+          "speaker": "leonidas",
+          "text": { "kk": "Тар жерде сан маңызды емес. Өткелді ұста!", "ru": "В теснине число ничего не решает. Держи проход!", "en": "In the narrows numbers mean nothing. Hold the pass!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Жолдан кетіңдер.", "ru": "Уйдите с дороги.", "en": "Stand aside." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Біздің жеріміз осы жерден басталады.", "ru": "Здесь начинается наша земля.", "en": "Our land begins here." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Тау соқпағынан келіңдер!", "ru": "Обходите по тропе!", "en": "Take the mountain path!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Гректер екі күн төтеп берді. Үшінші күні Эфиальт парсыларға тау соқпағын көрсетіп, Леонид пен оның жауынгерлері қаза тапты. Бірақ олардың ерлігі бүкіл Элладаны біріктірді.", "ru": "Два дня греки держались. На третий Эфиальт показал персам горную тропу, и Леонид с воинами погибли. Но их стойкость объединила Элладу.", "en": "The Greeks held for two days. On the third Ephialtes showed the Persians a mountain path, and Leonidas and his men fell. But their courage united Greece." }
+        },
+        {
+          "speaker": "leonidas",
+          "text": { "kk": "Бізді есте сақтасаңдар, өткел әлі біздікі.", "ru": "Пока нас помнят, проход остаётся нашим.", "en": "As long as we are remembered, the pass is ours." }
+        }
+      ],
+      "pages": {
+        "thermopylae_p1": {
+          "title": { "kk": "Үш жүз және одақтастар", "ru": "Триста и союзники", "en": "The Three Hundred and Their Allies" },
+          "text": { "kk": "Леонид 300 спарталықты бастап келді. Олармен бірге басқа грек қалаларының мыңдаған жауынгері болды. Соңғы күні қасында феспиялықтар қалды.", "ru": "Леонид привёл 300 спартанцев. Вместе с ними стояли тысячи воинов из других греческих городов. В последний день рядом остались феспийцы.", "en": "Leonidas brought 300 Spartans. With them stood thousands of men from other Greek cities. On the last day the Thespians stayed beside them." },
+          "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+          "verified": false
+        },
+        "thermopylae_p2": {
+          "title": { "kk": "Ыстық қақпа", "ru": "Горячие ворота", "en": "The Hot Gates" },
+          "text": { "kk": "«Фермопил» — «ыстық қақпа» деген сөз: ол жерде ыстық бұлақтар бар.", "ru": "«Фермопилы» значит «горячие ворота»: рядом бьют тёплые источники.", "en": "“Thermopylae” means “hot gates”: there are warm springs nearby." },
+          "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+          "verified": false
+        },
+        "thermopylae_p3": {
+          "title": { "kk": "Саламин", "ru": "Саламин", "en": "Salamis" },
+          "text": { "kk": "Сол жылы грек флоты тар Саламин бұғазында парсы флотын жеңді.", "ru": "В том же году греческий флот победил персидский в узком Саламинском проливе.", "en": "That same year the Greek fleet defeated the Persian fleet in the narrow strait of Salamis." },
+          "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+          "verified": false
+        }
+      }
+    },
+    "gaugamela": {
+      "title": { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" },
+      "year": "331 BC",
+      "place": { "kk": "Месопотамия жазығы", "ru": "Равнина Месопотамии", "en": "The plains of Mesopotamia" },
+      "boss": { "kk": "Патша сақшыларының қолбасшысы", "ru": "Командир царской стражи", "en": "Commander of the Royal Guard" },
+      "questions": [
+        "gaugamela_q1",
+        "gaugamela_q2",
+        "gaugamela_q3",
+        "gaugamela_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Б.з.д. 331 жыл. Дарий III-тің әскері кең жазықта күтіп тұр.", "ru": "331 год до н. э. Войско Дария III ждёт на широкой равнине.", "en": "331 BC. The army of Darius III waits on a wide plain." }
+        },
+        {
+          "speaker": "alexander",
+          "text": { "kk": "Фаланга шепті ұстайды. Сен саңылау тап та, жарып өт!", "ru": "Фаланга удержит строй. Найди брешь и прорывайся!", "en": "The phalanx will hold. Find the gap and break through!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Бұл жазық сендердің қабірлерің болады.", "ru": "Эта равнина вас не отпустит.", "en": "This plain will not let you go." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Біз алға ғана жүреміз.", "ru": "Мы идём только вперёд.", "en": "We only go forward." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Күймелерді жіберіңдер!", "ru": "Колесницы вперёд!", "en": "Send the chariots!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Александр атты әскермен парсы шебінің ортасын жарып өтті, Дарий шегінді. Көп ұзамай Вавилон қақпасын ашты.", "ru": "Александр с конницей прорвал центр персидского строя, и Дарий отступил. Вскоре Вавилон открыл ворота.", "en": "Alexander’s cavalry broke the centre of the Persian line and Darius withdrew. Soon Babylon opened its gates." }
+        },
+        {
+          "speaker": "alexander",
+          "text": { "kk": "Алдымызда — Вавилон.", "ru": "Впереди — Вавилон.", "en": "Babylon lies ahead." }
+        }
+      ],
+      "pages": {
+        "gaugamela_p1": {
+          "title": { "kk": "Македон фалангасы", "ru": "Македонская фаланга", "en": "The Macedonian Phalanx" },
+          "text": { "kk": "Македон жаяу әскері тығыз сапта ұзын найза — сарисса ұстап соғысты.", "ru": "Македонская пехота сражалась плотным строем с длинными копьями — сариссами.", "en": "Macedonian infantry fought in close order with long pikes called sarissas." },
+          "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+          "verified": false
+        },
+        "gaugamela_p2": {
+          "title": { "kk": "Аристотельдің шәкірті", "ru": "Ученик Аристотеля", "en": "Aristotle’s Pupil" },
+          "text": { "kk": "Жас Александрдың ұстазы философ Аристотель болды.", "ru": "Наставником юного Александра был философ Аристотель.", "en": "The philosopher Aristotle was the young Alexander’s teacher." },
+          "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+          "verified": false
+        },
+        "gaugamela_p3": {
+          "title": { "kk": "Александрия", "ru": "Александрия", "en": "Alexandria" },
+          "text": { "kk": "Александр Египетте Александрия қаласын негіздеді. Кейін ол ежелгі дүниенің басты ғылым орталықтарының біріне айналды.", "ru": "В Египте Александр основал город Александрию. Позже она стала одним из главных научных центров древности.", "en": "In Egypt Alexander founded the city of Alexandria. It later became one of the great centres of learning of the ancient world." },
+          "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "marathon_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Марафон", "ru": "Марафон", "en": "Marathon" },
+      "prompt": { "kk": "Марафон шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Марафоне?", "en": "When was the Battle of Marathon?" },
+      "options": [
+        { "kk": "Б.з.д. 490 жылы", "ru": "490 год до н. э.", "en": "490 BC" },
+        { "kk": "Б.з.д. 480 жылы", "ru": "480 год до н. э.", "en": "480 BC" },
+        { "kk": "Б.з.д. 331 жылы", "ru": "331 год до н. э.", "en": "331 BC" },
+        { "kk": "Б.з.д. 753 жылы", "ru": "753 год до н. э.", "en": "753 BC" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Марафон — б.з.д. 490 жыл", "ru": "Марафон — 490 год до н. э.", "en": "Marathon — 490 BC" },
+      "explanation": { "kk": "480 — Фермопил мен Саламин, 331 — Гавгамела, 753 — Римнің аңыз бойынша негізделуі.", "ru": "480 — Фермопилы и Саламин, 331 — Гавгамелы, 753 — легендарное основание Рима.", "en": "480 is Thermopylae and Salamis, 331 is Gaugamela, 753 is the legendary founding of Rome." },
+      "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+      "verified": false
+    },
+    "marathon_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Марафон", "ru": "Марафон", "en": "Marathon" },
+      "prompt": { "kk": "Марафонда афиналықтарға қай қала көмекке келді?", "ru": "Какой город пришёл на помощь афинянам при Марафоне?", "en": "Which city came to help the Athenians at Marathon?" },
+      "options": [
+        { "kk": "Платея", "ru": "Платеи", "en": "Plataea" },
+        { "kk": "Спарта", "ru": "Спарта", "en": "Sparta" },
+        { "kk": "Троя", "ru": "Троя", "en": "Troy" },
+        { "kk": "Карфаген", "ru": "Карфаген", "en": "Carthage" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Афинамен бірге Платея соғысты", "ru": "Вместе с Афинами сражались Платеи", "en": "Plataea fought beside Athens" },
+      "explanation": { "kk": "Спартаны діни мереке кідіртті: олар шайқастан кейін келді.", "ru": "Спартанцев задержал религиозный праздник: они пришли уже после битвы.", "en": "A religious festival delayed the Spartans: they arrived after the battle." },
+      "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+      "verified": false
+    },
+    "marathon_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Марафон", "ru": "Марафон", "en": "Marathon" },
+      "prompt": { "kk": "Марафонға әскер жіберген парсы патшасы кім?", "ru": "Какой персидский царь послал войско к Марафону?", "en": "Which Persian king sent the army to Marathon?" },
+      "options": [
+        { "kk": "Дарий I", "ru": "Дарий I", "en": "Darius I" },
+        { "kk": "Ксеркс I", "ru": "Ксеркс I", "en": "Xerxes I" },
+        { "kk": "Дарий III", "ru": "Дарий III", "en": "Darius III" },
+        { "kk": "Кир II", "ru": "Кир II", "en": "Cyrus II" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Жорықты Дарий I ұйымдастырды", "ru": "Поход организовал Дарий I", "en": "The campaign was sent by Darius I" },
+      "explanation": { "kk": "Он жылдан кейін Грекияға Дарийдің ұлы Ксеркс жорық жасады.", "ru": "Через десять лет в Грецию вторгся сын Дария Ксеркс.", "en": "Ten years later Darius’s son Xerxes invaded Greece." },
+      "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+      "verified": false
+    },
+    "marathon_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Марафон", "ru": "Марафон", "en": "Marathon" },
+      "prompt": { "kk": "Қай спорт түрі осы шайқастың құрметіне аталған?", "ru": "Какой вид спорта назван в честь этой битвы?", "en": "Which sport is named after this battle?" },
+      "options": [
+        { "kk": "Марафон жүгірісі", "ru": "Марафонский бег", "en": "Marathon running" },
+        { "kk": "Диск лақтыру", "ru": "Метание диска", "en": "Discus throw" },
+        { "kk": "Күрес", "ru": "Борьба", "en": "Wrestling" },
+        { "kk": "Күйме жарысы", "ru": "Гонки колесниц", "en": "Chariot racing" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Марафон жүгірісі — шайқас орнының атымен", "ru": "Марафонский бег назван по месту битвы", "en": "The marathon is named after the battlefield" },
+      "explanation": { "kk": "Қазіргі марафонның қашықтығы — 42 км 195 м.", "ru": "Современная дистанция марафона — 42 км 195 м.", "en": "The modern marathon distance is 42.195 km." },
+      "source": "Геродот, «История», кн. VI, 102–120; Encyclopaedia Britannica, «Battle of Marathon»",
+      "verified": false
+    },
+    "thermopylae_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Фермопил", "ru": "Фермопилы", "en": "Thermopylae" },
+      "prompt": { "kk": "Фермопилде спарталықтарды кім басқарды?", "ru": "Кто командовал спартанцами при Фермопилах?", "en": "Who led the Spartans at Thermopylae?" },
+      "options": [
+        { "kk": "Леонид", "ru": "Леонид", "en": "Leonidas" },
+        { "kk": "Перикл", "ru": "Перикл", "en": "Pericles" },
+        { "kk": "Мильтиад", "ru": "Мильтиад", "en": "Miltiades" },
+        { "kk": "Ликург", "ru": "Ликург", "en": "Lycurgus" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Спарта патшасы Леонид", "ru": "Царь Спарты Леонид", "en": "Leonidas, king of Sparta" },
+      "explanation": { "kk": "Мильтиад Марафонда жеңді, Перикл кейін Афинаны басқарды, Ликург — Спартаның аңыздағы заң шығарушысы.", "ru": "Мильтиад победил при Марафоне, Перикл позже руководил Афинами, Ликург — легендарный законодатель Спарты.", "en": "Miltiades won at Marathon, Pericles later led Athens, Lycurgus was Sparta’s legendary lawgiver." },
+      "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+      "verified": false
+    },
+    "thermopylae_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Фермопил", "ru": "Фермопилы", "en": "Thermopylae" },
+      "prompt": { "kk": "Гректер неге Фермопилді таңдады?", "ru": "Почему греки выбрали именно Фермопилы?", "en": "Why did the Greeks choose Thermopylae?" },
+      "options": [
+        { "kk": "Тар өткелде жау санын пайдалана алмайды", "ru": "В узком проходе враг не мог использовать численность", "en": "In a narrow pass the enemy could not use its numbers" },
+        { "kk": "Онда үлкен қамал болды", "ru": "Там стояла большая крепость", "en": "There was a great fortress there" },
+        { "kk": "Ол жер Афинаның қасында", "ru": "Это место рядом с Афинами", "en": "It was next to Athens" },
+        { "kk": "Парсы жері сол жерде бітетін", "ru": "Там кончались персидские владения", "en": "The Persian lands ended there" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Тар жер аз әскерге көмектеседі", "ru": "Теснина помогает малому войску", "en": "A narrow place helps a small army" },
+      "explanation": { "kk": "Бір жағында тау, екінші жағында теңіз болды.", "ru": "С одной стороны были горы, с другой — море.", "en": "There were mountains on one side and the sea on the other." },
+      "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+      "verified": false
+    },
+    "thermopylae_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Фермопил", "ru": "Фермопилы", "en": "Thermopylae" },
+      "prompt": { "kk": "Сол жылы гректер парсы флотын қай жерде жеңді?", "ru": "Где в том же году греки разбили персидский флот?", "en": "Where did the Greeks defeat the Persian fleet that year?" },
+      "options": [
+        { "kk": "Саламин", "ru": "Саламин", "en": "Salamis" },
+        { "kk": "Акций", "ru": "Акций", "en": "Actium" },
+        { "kk": "Лепанто", "ru": "Лепанто", "en": "Lepanto" },
+        { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Саламин теңіз шайқасы — б.з.д. 480 жыл", "ru": "Морская битва при Саламине — 480 год до н. э.", "en": "The naval battle of Salamis — 480 BC" },
+      "explanation": { "kk": "Афина флотының стратегиясын Фемистокл жасады.", "ru": "Замысел сражения принадлежал афинянину Фемистоклу.", "en": "The plan was made by the Athenian Themistocles." },
+      "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+      "verified": false
+    },
+    "thermopylae_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Фермопил", "ru": "Фермопилы", "en": "Thermopylae" },
+      "prompt": { "kk": "480 жылғы жорықты қай парсы патшасы басқарды?", "ru": "Какой персидский царь возглавил поход 480 года до н. э.?", "en": "Which Persian king led the campaign of 480 BC?" },
+      "options": [
+        { "kk": "Ксеркс I", "ru": "Ксеркс I", "en": "Xerxes I" },
+        { "kk": "Дарий I", "ru": "Дарий I", "en": "Darius I" },
+        { "kk": "Дарий III", "ru": "Дарий III", "en": "Darius III" },
+        { "kk": "Кир II", "ru": "Кир II", "en": "Cyrus II" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Жорықты Ксеркс I басқарды", "ru": "Поход возглавил Ксеркс I", "en": "Xerxes I led the campaign" },
+      "explanation": { "kk": "Ксеркс — Марафонға әскер жіберген Дарий I-дің ұлы.", "ru": "Ксеркс — сын Дария I, пославшего войско к Марафону.", "en": "Xerxes was the son of Darius I, who sent the army to Marathon." },
+      "source": "Геродот, «История», кн. VII, 201–233; Encyclopaedia Britannica, «Battle of Thermopylae»",
+      "verified": false
+    },
+    "gaugamela_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" },
+      "prompt": { "kk": "Гавгамела шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Гавгамелах?", "en": "When was the Battle of Gaugamela?" },
+      "options": [
+        { "kk": "Б.з.д. 331 жылы", "ru": "331 год до н. э.", "en": "331 BC" },
+        { "kk": "Б.з.д. 490 жылы", "ru": "490 год до н. э.", "en": "490 BC" },
+        { "kk": "Б.з.д. 480 жылы", "ru": "480 год до н. э.", "en": "480 BC" },
+        { "kk": "Б.з.д. 44 жылы", "ru": "44 год до н. э.", "en": "44 BC" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Гавгамела — б.з.д. 331 жыл", "ru": "Гавгамелы — 331 год до н. э.", "en": "Gaugamela — 331 BC" },
+      "explanation": { "kk": "490 — Марафон, 480 — Фермопил, 44 — Цезарьдың өлімі.", "ru": "490 — Марафон, 480 — Фермопилы, 44 — гибель Цезаря.", "en": "490 is Marathon, 480 is Thermopylae, 44 is the death of Caesar." },
+      "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+      "verified": false
+    },
+    "gaugamela_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" },
+      "prompt": { "kk": "Гавгамелада Александрға қарсы кім соғысты?", "ru": "Кто противостоял Александру при Гавгамелах?", "en": "Who faced Alexander at Gaugamela?" },
+      "options": [
+        { "kk": "Дарий III", "ru": "Дарий III", "en": "Darius III" },
+        { "kk": "Дарий I", "ru": "Дарий I", "en": "Darius I" },
+        { "kk": "Ксеркс I", "ru": "Ксеркс I", "en": "Xerxes I" },
+        { "kk": "Ганнибал", "ru": "Ганнибал", "en": "Hannibal" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Дарий III — Ахемен әулетінің соңғы патшасы", "ru": "Дарий III — последний царь династии Ахеменидов", "en": "Darius III was the last Achaemenid king" },
+      "explanation": { "kk": "Дарий I мен Ксеркс жүз елу жылдай бұрын билік еткен.", "ru": "Дарий I и Ксеркс правили примерно на полтора века раньше.", "en": "Darius I and Xerxes ruled about a century and a half earlier." },
+      "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+      "verified": false
+    },
+    "gaugamela_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" },
+      "prompt": { "kk": "Александрдың ұстазы кім болды?", "ru": "Кто был учителем Александра?", "en": "Who was Alexander’s teacher?" },
+      "options": [
+        { "kk": "Аристотель", "ru": "Аристотель", "en": "Aristotle" },
+        { "kk": "Сократ", "ru": "Сократ", "en": "Socrates" },
+        { "kk": "Пифагор", "ru": "Пифагор", "en": "Pythagoras" },
+        { "kk": "Гомер", "ru": "Гомер", "en": "Homer" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Аристотель Александрға сабақ берді", "ru": "Аристотель учил Александра", "en": "Aristotle taught Alexander" },
+      "explanation": { "kk": "Сократ Александр туғанға дейін қайтыс болған; Аристотель Платонның шәкірті еді.", "ru": "Сократ умер до рождения Александра; Аристотель был учеником Платона.", "en": "Socrates died before Alexander was born; Aristotle was a pupil of Plato." },
+      "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+      "verified": false
+    },
+    "gaugamela_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Гавгамела", "ru": "Гавгамелы", "en": "Gaugamela" },
+      "prompt": { "kk": "Македон жауынгерлерінің ұзын найзасы қалай аталады?", "ru": "Как называлось длинное копьё македонских пехотинцев?", "en": "What was the long pike of the Macedonian infantry called?" },
+      "options": [
+        { "kk": "Сарисса", "ru": "Сарисса", "en": "Sarissa" },
+        { "kk": "Гладиус", "ru": "Гладиус", "en": "Gladius" },
+        { "kk": "Катана", "ru": "Катана", "en": "Katana" },
+        { "kk": "Акинак", "ru": "Акинак", "en": "Akinakes" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Сарисса — македон фалангасының найзасы", "ru": "Сарисса — копьё македонской фаланги", "en": "The sarissa was the pike of the phalanx" },
+      "explanation": { "kk": "Гладиус — рим семсері, катана — жапон қылышы, акинак — сақтар мен парсылардың қысқа қылышы.", "ru": "Гладиус — римский меч, катана — японский, акинак — короткий меч саков и персов.", "en": "The gladius is Roman, the katana Japanese, the akinakes was the short sword of the Saka and Persians." },
+      "source": "Арриан, «Поход Александра», кн. III; Encyclopaedia Britannica, «Battle of Gaugamela»",
+      "verified": false
+    }
+  }
+}

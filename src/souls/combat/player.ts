@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { SOULS } from '../../config';
 import { soulsInput } from '../../input/soulsInput';
-import { BLOCK_POSE } from '../actors/clips';
-import type { KitId } from '../actors/looks';
+import { BLADE_BLOCK_POSE, BLOCK_POSE, CLIPS } from '../actors/clips';
+import { KIT, type KitId } from '../actors/looks';
 import type { Materials } from '../engine/materials';
 import { angleDelta, damp } from '../engine/noise';
 import { Trail } from '../engine/particles';
@@ -41,15 +41,28 @@ export class Player extends Fighter {
   private drained = 0;
   /** для режима камеры: пауза между автоударами */
   private autoWait = 0;
+  /** сила «Аруах»: 0..1 */
+  spirit = 0;
+  /** после удара в щит — время на усиленный ответ */
+  private counterT = 0;
+  private countered = false;
+  onArt: () => void = () => undefined;
   onDeath: () => void = () => undefined;
   onHurt: (k: number) => void = () => undefined;
 
   constructor(kit: KitId, m: Materials, scene: THREE.Scene, detail: number) {
     super(kit, m, scene, detail, 'sword');
-    this.guardPose = BLOCK_POSE;
+    // без щита защищается самим клинком, взяв его двумя руками
+    const shield = 'shield' in KIT[kit];
+    this.guardPose = shield ? BLOCK_POSE : BLADE_BLOCK_POSE;
+    if (!shield) this.alt = { parry: CLIPS.bladeParry };
     this.trail = new Trail(0xdfe8ff);
     scene.add(this.trail.mesh);
     this.onStep = (heavy) => snd.step(heavy);
+  }
+
+  gain(k: number) {
+    if (!this.dead) this.spirit = Math.min(1, this.spirit + k);
   }
 
   setStats(s: Stats) {
@@ -139,7 +152,7 @@ export class Player extends Fighter {
     if (!a) return false;
     if (a.clip === 'roll') return a.t > P.rollSafe[0] && a.t < P.rollSafe[1];
     if (a.clip === 'backstep') return a.t < 0.45;
-    return a.clip === 'riposte' || a.clip === 'knockdown' || a.clip === 'touch' || a.clip === 'rest';
+    return a.clip === 'riposte' || a.clip === 'art' || a.clip === 'knockdown' || a.clip === 'touch' || a.clip === 'rest';
   }
 
   get resting() {
@@ -154,6 +167,7 @@ export class Player extends Fighter {
     this.drained -= dt;
     this.calm -= dt;
     this.autoWait -= dt;
+    this.counterT -= dt;
     let speed = 0;
     let guard = false;
 
@@ -202,8 +216,17 @@ export class Player extends Fighter {
         if (st && st.pos.distanceTo(this.pos) < 3.2 + st.radius) this.riposte(st);
         else if (this.sprinting || (a?.clip === 'roll' && t > 0.6)) this.attack('dashAttack', b, camYaw);
         else this.attack(chain && this.combo === 1 ? 'light2' : chain && this.combo === 2 ? 'light3' : 'light1', b, camYaw);
+      } else if (this.spirit >= 1 && (canHit || a?.clip === 'stagger') && inp.take('art')) {
+        this.spirit = 0;
+        this.vel.set(0, 0, 0);
+        const m = move('art');
+        this.play(m.clip, m.dur, { move: m });
+        this.calm = 5;
+        snd.horn();
+        this.onArt();
       } else if (this.stamina > 0 && canHit && inp.take('heavy')) {
         this.charge = 0;
+        this.countered = this.counterT > 0;
         this.attack('heavy', b, camYaw);
       } else if (this.stamina > 0 && free && inp.take('parry')) {
         const t2 = this.lock ?? this.nearest(b, 4);
@@ -267,6 +290,7 @@ export class Player extends Fighter {
         this.autoWait = this.combo === 2 ? 1 : 0.35;
       }
     }
+    if (this.spirit >= 1 && t && !t.dead && t.pos.distanceTo(this.pos) - t.radius < SOULS.art.autoRange) soulsInput.press('art');
     if (this.hp < this.maxHp * a.healBelow && !b.enemies.some((e) => e.attacking && e.pos.distanceTo(this.pos) < 4)) soulsInput.press('heal');
   }
 
@@ -305,7 +329,7 @@ export class Player extends Fighter {
       }
       if (a.t >= (h.at[0] + h.at[1]) / 2 - 0.03 && !a.done.has(key)) {
         a.done.add(key);
-        const charged = a.clip === 'heavy' ? 1 + this.charge * 0.55 : 1;
+        const charged = a.clip === 'heavy' ? (1 + this.charge * 0.55) * (this.countered ? SOULS.counter.damage : 1) : 1;
         b.strike(this, h, this.power * (1 + this.buff) * charged, true);
       }
     });
@@ -321,7 +345,19 @@ export class Player extends Fighter {
   }
 
   takeHit(dmg: number, from: THREE.Vector3, b: Battle, h: Hit, by: Enemy | null): 'dodge' | 'block' | 'hit' {
-    if (this.dead || this.invulnerable || !this.control) return 'dodge';
+    if (this.dead || this.invulnerable || !this.control) {
+      // увернулся в последний миг — время замирает, силы возвращаются
+      const r = this.act;
+      if (!this.dead && this.control && by && r && (r.clip === 'roll' || r.clip === 'backstep') && !r.done.has('perfect')) {
+        r.done.add('perfect');
+        b.slowT = SOULS.dodge.time;
+        this.stamina = Math.min(this.maxStamina, this.stamina + SOULS.dodge.stamina);
+        this.gain(SOULS.art.dodge);
+        b.fx.spirit(a0.copy(this.pos), 22, 0xbfe4ff, 0.5);
+        snd.glint();
+      }
+      return 'dodge';
+    }
     const dir = Math.atan2(from.x - this.pos.x, from.z - this.pos.z), front = Math.abs(angleDelta(this.yaw, dir)) < 1.25;
     const a = this.act;
     if (soulsInput.face) dmg *= SOULS.assist.damageTaken;
@@ -331,6 +367,7 @@ export class Player extends Fighter {
       if (s >= P.parryWindow[0] && s <= P.parryWindow[1] + 0.1) {
         b.impact(this, from, 'parry');
         by.parried();
+        this.gain(SOULS.art.parry);
         this.stamina = Math.min(this.maxStamina, this.stamina + 25);
         return 'block';
       }
@@ -341,6 +378,7 @@ export class Player extends Fighter {
       this.hp -= dmg * P.blockLeak;
       this.push.set(-Math.sin(dir), 0, -Math.cos(dir)).multiplyScalar(push * 1.1);
       b.impact(this, from, 'block');
+      this.counterT = SOULS.counter.window;
       if (this.stamina <= 0) {
         // щит пробит
         this.play('stagger', 1.05);

@@ -1,0 +1,407 @@
+{
+  "id": "france",
+  "name": { "kk": "Франция", "ru": "Франция", "en": "France" },
+  "blurb": { "kk": "Бувиннен Жүз жылдық соғыстың соңына дейін", "ru": "От Бувина до конца Столетней войны", "en": "From Bouvines to the end of the Hundred Years’ War" },
+  "speakers": {
+    "philippe": { "kk": "II Филипп Август", "ru": "Филипп II Август", "en": "Philip II Augustus" },
+    "jeanne": { "kk": "Жанна д’Арк", "ru": "Жанна д’Арк", "en": "Joan of Arc" },
+    "bureau": { "kk": "Жан Бюро", "ru": "Жан Бюро", "en": "Jean Bureau" }
+  },
+  "chapters": {
+    "bouvines": {
+      "title": { "kk": "Бувин", "ru": "Бувин", "en": "Bouvines" },
+      "year": "1214",
+      "place": { "kk": "Фландриядағы көпір маңы", "ru": "У моста во Фландрии", "en": "By a bridge in Flanders" },
+      "boss": { "kk": "Император рыцарьларының қолбасшысы", "ru": "Командир императорских рыцарей", "en": "Commander of the Imperial Knights" },
+      "questions": [
+        "bouvines_q1",
+        "bouvines_q2",
+        "bouvines_q3",
+        "bouvines_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1214 жылғы 27 шілде, жексенбі. Бувин көпірінің маңында одақтастар әскері король Филиппті қуып жетті.", "ru": "27 июля 1214 года, воскресенье. У моста Бувин войско союзников настигло короля Филиппа.", "en": "Sunday, 27 July 1214. By the bridge of Bouvines the allied army has caught up with King Philip." }
+        },
+        {
+          "speaker": "philippe",
+          "text": { "kk": "Көпірді бұзыңдар — шегінетін жер жоқ. Алға!", "ru": "Мост разрушить — отступать некуда. Вперёд!", "en": "Break the bridge — there is no way back. Forward!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Екі тәжге қарсы бір тәж бе?", "ru": "Одна корона против двух?", "en": "One crown against two?" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Бір халық. Осы жеткілікті.", "ru": "Один народ. Этого хватит.", "en": "One people. That is enough." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Императорға жол ашыңдар!", "ru": "Дорогу императору!", "en": "Make way for the Emperor!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "IV Оттон шайқас даласынан қашып кетті. Франция жеңді, Парижде бірнеше күн той болды.", "ru": "Оттон IV бежал с поля боя. Франция победила, и Париж праздновал несколько дней.", "en": "Otto IV fled the field. France had won, and Paris celebrated for days." }
+        },
+        {
+          "speaker": "philippe",
+          "text": { "kk": "Бүгін рыцарьлар мен қала жасақтары бірге жеңді.", "ru": "Сегодня рыцари и городские ополчения победили вместе.", "en": "Today knights and town militias won together." }
+        }
+      ],
+      "pages": {
+        "bouvines_p1": {
+          "title": { "kk": "Одақ", "ru": "Коалиция", "en": "The Coalition" },
+          "text": { "kk": "Филиппке қарсы император IV Оттон, Фландрия графы және Англия королі Иоанн одақ құрды.", "ru": "Против Филиппа объединились император Оттон IV, граф Фландрии и английский король Иоанн.", "en": "Emperor Otto IV, the Count of Flanders and King John of England allied against Philip." },
+          "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+          "verified": false
+        },
+        "bouvines_p2": {
+          "title": { "kk": "Ұлы хартия", "ru": "Великая хартия", "en": "Magna Carta" },
+          "text": { "kk": "Жеңілістен кейін әлсіреген король Иоанн 1215 жылы Англияда Ұлы хартияны бекітуге мәжбүр болды.", "ru": "После поражения ослабленный король Иоанн в 1215 году был вынужден скрепить в Англии Великую хартию вольностей.", "en": "Weakened by the defeat, King John was forced to seal Magna Carta in England in 1215." },
+          "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+          "verified": false
+        },
+        "bouvines_p3": {
+          "title": { "kk": "Туға арналған орын", "ru": "Место знамени", "en": "The Banner" },
+          "text": { "kk": "Француз корольдерінің қасиетті туы — «орифламма» Сен-Дени аббаттығында сақталған.", "ru": "Священное знамя французских королей — орифламма — хранилось в аббатстве Сен-Дени.", "en": "The sacred banner of the French kings, the oriflamme, was kept at the abbey of Saint-Denis." },
+          "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+          "verified": false
+        }
+      }
+    },
+    "orleans": {
+      "title": { "kk": "Орлеан", "ru": "Орлеан", "en": "Orléans" },
+      "year": "1429",
+      "place": { "kk": "Луара жағасы", "ru": "Берег Луары", "en": "The bank of the Loire" },
+      "boss": { "kk": "Бекініс гарнизонының басшысы", "ru": "Начальник гарнизона форта", "en": "Commander of the Fort Garrison" },
+      "questions": [
+        "orleans_q1",
+        "orleans_q2",
+        "orleans_q3",
+        "orleans_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1429 жылғы мамыр. Орлеан жеті айға жуық қоршауда. Қалаға жас қыз Жанна жеткен.", "ru": "Май 1429 года. Орлеан в осаде почти семь месяцев. В город прибыла юная Жанна.", "en": "May 1429. Orléans has been under siege for almost seven months. Young Joan has entered the city." }
+        },
+        {
+          "speaker": "jeanne",
+          "text": { "kk": "Қорықпа! Көпір басындағы бекініс бүгін біздікі болады.", "ru": "Не бойся! Форт у моста сегодня будет нашим.", "en": "Do not be afraid! The fort at the bridge will be ours today." }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Сендерді қыз бастап жүр ме?", "ru": "Вас ведёт девушка?", "en": "A girl leads you?" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Иә. Сондықтан біз қорықпаймыз.", "ru": "Да. Поэтому мы не боимся.", "en": "Yes. That is why we are not afraid." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Көпірді ұстаңдар!", "ru": "Удержать мост!", "en": "Hold the bridge!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Жанна жараланса да, ұрысқа қайта оралды. Бекініс алынып, 8 мамырда ағылшындар қоршауды тоқтатты.", "ru": "Раненая Жанна вернулась в бой. Форт был взят, и 8 мая англичане сняли осаду.", "en": "Though wounded, Joan returned to the fight. The fort was taken, and on 8 May the English lifted the siege." }
+        },
+        {
+          "speaker": "jeanne",
+          "text": { "kk": "Орлеан азат! Енді — Реймске.", "ru": "Орлеан свободен! Теперь — в Реймс.", "en": "Orléans is free! Now to Reims." }
+        }
+      ],
+      "pages": {
+        "orleans_p1": {
+          "title": { "kk": "Орлеан қызы", "ru": "Орлеанская дева", "en": "The Maid of Orléans" },
+          "text": { "kk": "Жанна д’Арк Домреми ауылында туған. Ол Орлеанды азат етуге қатысқанда шамамен 17 жаста болды.", "ru": "Жанна д’Арк родилась в деревне Домреми. Когда она освобождала Орлеан, ей было около 17 лет.", "en": "Joan of Arc was born in the village of Domrémy. She was about 17 when she helped free Orléans." },
+          "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+          "verified": false
+        },
+        "orleans_p2": {
+          "title": { "kk": "Реймстегі тәж кию", "ru": "Коронация в Реймсе", "en": "The Coronation at Reims" },
+          "text": { "kk": "1429 жылғы шілдеде VII Карл Реймсте таққа отырды. Жанна оның қасында тұрды.", "ru": "В июле 1429 года Карл VII короновался в Реймсе. Жанна стояла рядом.", "en": "In July 1429 Charles VII was crowned at Reims. Joan stood beside him." },
+          "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+          "verified": false
+        },
+        "orleans_p3": {
+          "title": { "kk": "Ақталу", "ru": "Оправдание", "en": "Vindication" },
+          "text": { "kk": "1431 жылы Жанна Руанда өлім жазасына кесілді. 1456 жылы үкімнің күші жойылды, 1920 жылы ол әулие деп танылды.", "ru": "В 1431 году Жанну казнили в Руане. В 1456 году приговор отменили, в 1920-м её причислили к лику святых.", "en": "In 1431 Joan was executed at Rouen. The verdict was overturned in 1456, and in 1920 she was declared a saint." },
+          "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+          "verified": false
+        }
+      }
+    },
+    "castillon": {
+      "title": { "kk": "Кастийон", "ru": "Кастийон", "en": "Castillon" },
+      "year": "1453",
+      "place": { "kk": "Дордонь жағасы", "ru": "Берег Дордони", "en": "The bank of the Dordogne" },
+      "boss": { "kk": "Ағылшын рыцарьларының қолбасшысы", "ru": "Командир английских рыцарей", "en": "Commander of the English Knights" },
+      "questions": [
+        "castillon_q1",
+        "castillon_q2",
+        "castillon_q3",
+        "castillon_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1453 жылғы 17 шілде. Француз лагері ормен қоршалып, зеңбіректер сапқа қойылды.", "ru": "17 июля 1453 года. Французский лагерь окружён рвом, пушки выстроены в ряд.", "en": "17 July 1453. The French camp is ringed by a ditch and the cannons are lined up." }
+        },
+        {
+          "speaker": "bureau",
+          "text": { "kk": "Зеңбіректерім дайын. Олар жақындағанша шепті ұста!", "ru": "Мои пушки готовы. Держи линию, пока враг не подойдёт!", "en": "My cannons are ready. Hold the line until they come close!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Аквитания — біздікі!", "ru": "Аквитания наша!", "en": "Aquitaine is ours!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Үш ғасырлық дау бүгін бітеді.", "ru": "Трёхвековой спор закончится сегодня.", "en": "A quarrel of three centuries ends today." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Ормен өтіңдер!", "ru": "Через ров!", "en": "Over the ditch!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Ағылшын шабуылы зеңбірек оғына тап болды, олардың қолбасшысы Джон Толбот қаза тапты. Көп ұзамай Бордо берілді.", "ru": "Английская атака попала под огонь пушек, полководец Джон Толбот погиб. Вскоре сдался Бордо.", "en": "The English attack ran into cannon fire and their commander John Talbot was killed. Bordeaux soon surrendered." }
+        },
+        {
+          "speaker": "bureau",
+          "text": { "kk": "Жүз жылдық соғыс аяқталды.", "ru": "Столетняя война окончена.", "en": "The Hundred Years’ War is over." }
+        }
+      ],
+      "pages": {
+        "castillon_p1": {
+          "title": { "kk": "Ағайынды Бюро", "ru": "Братья Бюро", "en": "The Bureau Brothers" },
+          "text": { "kk": "Жан мен Гаспар Бюро Франция королінің артиллериясын қайта құрды.", "ru": "Жан и Гаспар Бюро преобразовали артиллерию французского короля.", "en": "Jean and Gaspard Bureau reformed the French king’s artillery." },
+          "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+          "verified": false
+        },
+        "castillon_p2": {
+          "title": { "kk": "Жүз он алты жыл", "ru": "Сто шестнадцать лет", "en": "A Hundred and Sixteen Years" },
+          "text": { "kk": "Жүз жылдық соғыс шын мәнінде 116 жылға созылды: 1337 жылдан 1453 жылға дейін, арасында бітім болды.", "ru": "Столетняя война длилась 116 лет — с 1337 по 1453 год, с перемириями.", "en": "The Hundred Years’ War lasted 116 years, from 1337 to 1453, with truces in between." },
+          "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+          "verified": false
+        },
+        "castillon_p3": {
+          "title": { "kk": "Кале", "ru": "Кале", "en": "Calais" },
+          "text": { "kk": "Соғыстан кейін Англияның қолында материкте тек Кале қалды. Француздар оны 1558 жылы қайтарды.", "ru": "После войны у Англии на материке осталось только Кале. Французы вернули его в 1558 году.", "en": "After the war England held only Calais on the continent. The French took it back in 1558." },
+          "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "bouvines_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Бувин", "ru": "Бувин", "en": "Bouvines" },
+      "prompt": { "kk": "Бувин шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Бувине?", "en": "When was the Battle of Bouvines?" },
+      "options": [
+        { "kk": "1214 жылы", "ru": "1214 год", "en": "1214" },
+        { "kk": "1429 жылы", "ru": "1429 год", "en": "1429" },
+        { "kk": "1453 жылы", "ru": "1453 год", "en": "1453" },
+        { "kk": "1066 жылы", "ru": "1066 год", "en": "1066" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Бувин — 1214 жыл", "ru": "Бувин — 1214 год", "en": "Bouvines — 1214" },
+      "explanation": { "kk": "1066 — Гастингс, 1429 — Орлеан, 1453 — Кастийон.", "ru": "1066 — Гастингс, 1429 — Орлеан, 1453 — Кастийон.", "en": "1066 is Hastings, 1429 Orléans, 1453 Castillon." },
+      "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+      "verified": false
+    },
+    "bouvines_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Бувин", "ru": "Бувин", "en": "Bouvines" },
+      "prompt": { "kk": "Бувинде француз әскерін кім басқарды?", "ru": "Кто командовал французами при Бувине?", "en": "Who led the French at Bouvines?" },
+      "options": [
+        { "kk": "II Филипп Август", "ru": "Филипп II Август", "en": "Philip II Augustus" },
+        { "kk": "VII Карл", "ru": "Карл VII", "en": "Charles VII" },
+        { "kk": "XIV Людовик", "ru": "Людовик XIV", "en": "Louis XIV" },
+        { "kk": "Ұлы Карл", "ru": "Карл Великий", "en": "Charlemagne" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "II Филипп Август", "ru": "Филипп II Август", "en": "Philip II Augustus" },
+      "explanation": { "kk": "VII Карл XV ғасырда, XIV Людовик XVII–XVIII ғасырларда билік етті.", "ru": "Карл VII правил в XV веке, Людовик XIV — в XVII–XVIII.", "en": "Charles VII ruled in the 15th century, Louis XIV in the 17th and 18th." },
+      "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+      "verified": false
+    },
+    "bouvines_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Бувин", "ru": "Бувин", "en": "Bouvines" },
+      "prompt": { "kk": "Филиппке қарсы қай император соғысты?", "ru": "Какой император сражался против Филиппа?", "en": "Which emperor fought against Philip?" },
+      "options": [
+        { "kk": "IV Оттон", "ru": "Оттон IV", "en": "Otto IV" },
+        { "kk": "I Фридрих Барбаросса", "ru": "Фридрих I Барбаросса", "en": "Frederick I Barbarossa" },
+        { "kk": "V Карл", "ru": "Карл V", "en": "Charles V" },
+        { "kk": "I Наполеон", "ru": "Наполеон I", "en": "Napoleon I" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "IV Оттон жеңілді", "ru": "Оттон IV потерпел поражение", "en": "Otto IV was defeated" },
+      "explanation": { "kk": "Барбаросса 1190 жылы қайтыс болған.", "ru": "Барбаросса умер ещё в 1190 году.", "en": "Barbarossa had died in 1190." },
+      "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+      "verified": false
+    },
+    "bouvines_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Бувин", "ru": "Бувин", "en": "Bouvines" },
+      "prompt": { "kk": "Бувиннен кейін Англияда 1215 жылы қандай құжат қабылданды?", "ru": "Какой документ появился в Англии в 1215 году, после Бувина?", "en": "Which document appeared in England in 1215, after Bouvines?" },
+      "options": [
+        { "kk": "Ұлы хартия", "ru": "Великая хартия вольностей", "en": "Magna Carta" },
+        { "kk": "«Жеті жарғы»", "ru": "«Жеты жаргы»", "en": "“Zheti Zhargy”" },
+        { "kk": "Азаматтық кодекс", "ru": "Гражданский кодекс", "en": "The Civil Code" },
+        { "kk": "Хаммурапи заңдары", "ru": "Законы Хаммурапи", "en": "The Code of Hammurabi" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Ұлы хартия — 1215 жыл", "ru": "Великая хартия вольностей — 1215 год", "en": "Magna Carta — 1215" },
+      "explanation": { "kk": "«Жеті жарғы» — Тәуке ханның қазақ заңдар жинағы.", "ru": "«Жеты жаргы» — свод казахских законов хана Тауке.", "en": "“Zheti Zhargy” is the Kazakh law code of Tauke Khan." },
+      "source": "Encyclopaedia Britannica, «Battle of Bouvines», «Philip II»",
+      "verified": false
+    },
+    "orleans_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Орлеан", "ru": "Орлеан", "en": "Orléans" },
+      "prompt": { "kk": "Жанна Орлеанды қай жылы азат етуге көмектесті?", "ru": "В каком году Жанна помогла освободить Орлеан?", "en": "In which year did Joan help free Orléans?" },
+      "options": [
+        { "kk": "1429 жылы", "ru": "1429 год", "en": "1429" },
+        { "kk": "1214 жылы", "ru": "1214 год", "en": "1214" },
+        { "kk": "1337 жылы", "ru": "1337 год", "en": "1337" },
+        { "kk": "1456 жылы", "ru": "1456 год", "en": "1456" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Орлеан — 1429 жыл", "ru": "Орлеан — 1429 год", "en": "Orléans — 1429" },
+      "explanation": { "kk": "1337 — Жүз жылдық соғыстың басталуы, 1456 — Жаннаның ақталуы.", "ru": "1337 — начало Столетней войны, 1456 — оправдание Жанны.", "en": "1337 is the start of the Hundred Years’ War, 1456 Joan’s vindication." },
+      "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+      "verified": false
+    },
+    "orleans_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Орлеан", "ru": "Орлеан", "en": "Orléans" },
+      "prompt": { "kk": "Бұл оқиға қай соғыста болды?", "ru": "Во время какой войны это было?", "en": "During which war did this happen?" },
+      "options": [
+        { "kk": "Жүз жылдық соғыс", "ru": "Столетняя война", "en": "The Hundred Years’ War" },
+        { "kk": "Отыз жылдық соғыс", "ru": "Тридцатилетняя война", "en": "The Thirty Years’ War" },
+        { "kk": "Крест жорықтары", "ru": "Крестовые походы", "en": "The Crusades" },
+        { "kk": "Жеті жылдық соғыс", "ru": "Семилетняя война", "en": "The Seven Years’ War" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Жүз жылдық соғыс: 1337–1453", "ru": "Столетняя война: 1337–1453", "en": "The Hundred Years’ War: 1337–1453" },
+      "explanation": { "kk": "Соғыс Англия мен Франция арасында жүрді.", "ru": "Война шла между Англией и Францией.", "en": "It was fought between England and France." },
+      "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+      "verified": false
+    },
+    "orleans_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Орлеан", "ru": "Орлеан", "en": "Orléans" },
+      "prompt": { "kk": "Жаннаның көмегімен қай король таққа отырды?", "ru": "Какой король короновался с помощью Жанны?", "en": "Which king was crowned with Joan’s help?" },
+      "options": [
+        { "kk": "VII Карл", "ru": "Карл VII", "en": "Charles VII" },
+        { "kk": "II Филипп", "ru": "Филипп II", "en": "Philip II" },
+        { "kk": "XVI Людовик", "ru": "Людовик XVI", "en": "Louis XVI" },
+        { "kk": "IV Генрих", "ru": "Генрих IV", "en": "Henry IV" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "VII Карл — Реймс, 1429", "ru": "Карл VII — Реймс, 1429", "en": "Charles VII — Reims, 1429" },
+      "explanation": { "kk": "Француз корольдері дәстүр бойынша Реймсте таққа отырған.", "ru": "Французских королей по традиции короновали в Реймсе.", "en": "French kings were traditionally crowned at Reims." },
+      "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+      "verified": false
+    },
+    "orleans_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Орлеан", "ru": "Орлеан", "en": "Orléans" },
+      "prompt": { "kk": "Жанна д’Аркты қалай атайды?", "ru": "Как называют Жанну д’Арк?", "en": "What is Joan of Arc known as?" },
+      "options": [
+        { "kk": "Орлеан қызы", "ru": "Орлеанская дева", "en": "The Maid of Orléans" },
+        { "kk": "Темір ханым", "ru": "Железная леди", "en": "The Iron Lady" },
+        { "kk": "Күн королі", "ru": "Король-солнце", "en": "The Sun King" },
+        { "kk": "Ніл патшайымы", "ru": "Царица Нила", "en": "Queen of the Nile" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Орлеан қызы", "ru": "Орлеанская дева", "en": "The Maid of Orléans" },
+      "explanation": { "kk": "«Күн королі» — XIV Людовик.", "ru": "«Король-солнце» — Людовик XIV.", "en": "The “Sun King” was Louis XIV." },
+      "source": "Encyclopaedia Britannica, «Siege of Orléans», «Joan of Arc»",
+      "verified": false
+    },
+    "castillon_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кастийон", "ru": "Кастийон", "en": "Castillon" },
+      "prompt": { "kk": "Кастийон шайқасы қай соғысты аяқтады?", "ru": "Какую войну завершила битва при Кастийоне?", "en": "Which war did the Battle of Castillon end?" },
+      "options": [
+        { "kk": "Жүз жылдық соғыс", "ru": "Столетняя война", "en": "The Hundred Years’ War" },
+        { "kk": "Отыз жылдық соғыс", "ru": "Тридцатилетняя война", "en": "The Thirty Years’ War" },
+        { "kk": "Қызыл және Ақ раушан соғысы", "ru": "Война Алой и Белой розы", "en": "The Wars of the Roses" },
+        { "kk": "Галл соғысы", "ru": "Галльская война", "en": "The Gallic War" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Кастийон — 1453, соғыстың соңы", "ru": "Кастийон — 1453, конец войны", "en": "Castillon — 1453, the end of the war" },
+      "explanation": { "kk": "Қызыл және Ақ раушан соғысы екі жылдан кейін Англияда басталды.", "ru": "Война Алой и Белой розы началась в Англии через два года.", "en": "The Wars of the Roses began in England two years later." },
+      "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+      "verified": false
+    },
+    "castillon_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кастийон", "ru": "Кастийон", "en": "Castillon" },
+      "prompt": { "kk": "Жүз жылдық соғыс қай жылдары болды?", "ru": "В какие годы шла Столетняя война?", "en": "When was the Hundred Years’ War?" },
+      "options": [
+        { "kk": "1337–1453", "ru": "1337–1453", "en": "1337–1453" },
+        { "kk": "1214–1314", "ru": "1214–1314", "en": "1214–1314" },
+        { "kk": "1429–1529", "ru": "1429–1529", "en": "1429–1529" },
+        { "kk": "1618–1648", "ru": "1618–1648", "en": "1618–1648" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "1337–1453 — 116 жыл", "ru": "1337–1453 — 116 лет", "en": "1337–1453 — 116 years" },
+      "explanation": { "kk": "1618–1648 — Отыз жылдық соғыс.", "ru": "1618–1648 — Тридцатилетняя война.", "en": "1618–1648 was the Thirty Years’ War." },
+      "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+      "verified": false
+    },
+    "castillon_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кастийон", "ru": "Кастийон", "en": "Castillon" },
+      "prompt": { "kk": "Кастийонда француздардың жеңуіне не көмектесті?", "ru": "Что помогло французам победить при Кастийоне?", "en": "What helped the French win at Castillon?" },
+      "options": [
+        { "kk": "Артиллерия", "ru": "Артиллерия", "en": "Artillery" },
+        { "kk": "Соғыс пілдері", "ru": "Боевые слоны", "en": "War elephants" },
+        { "kk": "Теңіз флоты", "ru": "Морской флот", "en": "A naval fleet" },
+        { "kk": "Қысқы аяз", "ru": "Зимний мороз", "en": "Winter frost" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Жан Бюроның зеңбіректері", "ru": "Пушки Жана Бюро", "en": "Jean Bureau’s cannons" },
+      "explanation": { "kk": "Кастийон — артиллерия шешуші рөл атқарған алғашқы ірі шайқастардың бірі.", "ru": "Кастийон — одно из первых крупных сражений, где решающей была артиллерия.", "en": "Castillon was one of the first major battles decided by artillery." },
+      "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+      "verified": false
+    },
+    "castillon_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Кастийон", "ru": "Кастийон", "en": "Castillon" },
+      "prompt": { "kk": "1453 жылы тағы қандай маңызды оқиға болды?", "ru": "Какое ещё важное событие произошло в 1453 году?", "en": "What other major event happened in 1453?" },
+      "options": [
+        { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The conquest of Constantinople" },
+        { "kk": "Американың ашылуы", "ru": "Открытие Америки", "en": "The discovery of America" },
+        { "kk": "Рим империясының құрылуы", "ru": "Основание Римской империи", "en": "The founding of the Roman Empire" },
+        { "kk": "Отырар қоршауы", "ru": "Осада Отрара", "en": "The siege of Otrar" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "1453: Кастийон және Константинополь", "ru": "1453: Кастийон и Константинополь", "en": "1453: Castillon and Constantinople" },
+      "explanation": { "kk": "Колумб Америкаға 1492 жылы жетті, Отырар қоршауы 1219 жылы басталды.", "ru": "Колумб достиг Америки в 1492 году, осада Отрара началась в 1219 году.", "en": "Columbus reached America in 1492; the siege of Otrar began in 1219." },
+      "source": "Encyclopaedia Britannica, «Battle of Castillon», «Hundred Years’ War»",
+      "verified": false
+    }
+  }
+}

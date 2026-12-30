@@ -35,6 +35,8 @@ export interface RealmSpec {
   /** боец своего войска в рядах у арены */
   ally: KitId;
   extra?: (l: Level) => void;
+  /** место в тройке глав страны: 0, 1, 2 — чем позже, тем сильнее командир */
+  tier: number;
 }
 
 const SOIL: Record<SoilId, { ground: LevelDef['ground']; grass?: { low: number; high: number; height: number; amount: number }; rock: number; top: number }> = {

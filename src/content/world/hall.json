@@ -1,0 +1,39 @@
+{
+  "title": { "kk": "Халықтар залы", "ru": "Зал народов", "en": "The Hall of Nations" },
+  "first": [
+    {
+      "speaker": "aksakal",
+      "text": { "kk": "Бұл — Халықтар залы. Әр қақпаның артында — бір елдің мақтанышы.", "ru": "Это Зал народов. За каждой қақпой — гордость одной страны.", "en": "This is the Hall of Nations. Behind every gate lies the pride of one country." }
+    },
+    {
+      "speaker": "aksakal",
+      "text": { "kk": "Мұнда бөтен тарих жоқ. Өзгенің ерлігін түсінген адам өз тарихын да тереңірек біледі.", "ru": "Здесь нет чужой истории. Кто понял доблесть соседа, глубже знает и свою.", "en": "No history here is foreign. Whoever understands a neighbour’s courage knows their own more deeply." }
+    },
+    {
+      "speaker": "aksakal",
+      "text": { "kk": "Грекия, Түркия, Жапония, Корея, Франция, Египет. Кез келгенінен баста.", "ru": "Греция, Турция, Япония, Корея, Франция, Египет. Начни с любой.", "en": "Greece, Türkiye, Japan, Korea, France, Egypt. Begin with any of them." }
+    }
+  ],
+  "talk": [
+    {
+      "speaker": "aksakal",
+      "text": { "kk": "Әр елде үш күн бар. Үшеуін де өтсең, қақпаның оты алтынға айналады.", "ru": "У каждой страны три дня. Пройдёшь все три — огонь у қақпы станет золотым.", "en": "Each country holds three days. Live through all three and the fire at its gate turns gold." }
+    }
+  ],
+  "final": [
+    {
+      "speaker": "aksakal",
+      "text": { "kk": "Алты ел, он сегіз күн. Енді сен бүкіл әлемнің шежіресін сақтайсың.", "ru": "Шесть стран, восемнадцать дней. Теперь ты хранишь шежіре всего мира.", "en": "Six countries, eighteen days. Now you keep the shezhire of the whole world." }
+    }
+  ],
+  "gate": [
+    {
+      "speaker": "keeper",
+      "text": { "kk": "Завесаның арғы жағында қолбасшы тұр. Алдымен бұл күнді еске түсір.", "ru": "За завесой ждёт командир. Сперва вспомни этот день.", "en": "Beyond the veil the commander waits. First, recall this day." }
+    }
+  ],
+  "speakers": {
+    "keeper": { "kk": "Шежіреші", "ru": "Хранитель шежіре", "en": "Keeper of the Shezhire" },
+    "hero": { "kk": "Жауынгер", "ru": "Воин", "en": "Warrior" }
+  }
+}

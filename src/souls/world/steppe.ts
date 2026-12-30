@@ -13,6 +13,7 @@ const PATHS = [MAIN, KURGAN];
 
 export const steppe: LevelDef = {
   id: 'steppe',
+  hero: 'abylai',
   bounds: [-84, -60, 112, 260],
   walled: false,
   paths: PATHS,

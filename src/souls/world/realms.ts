@@ -27,7 +27,7 @@ const arrows = (l: Level) => {
   l.scatter(g, l.m.plain(0x8a7050, 0.9), Array.from({ length: 260 }, () => ({ x: -30 + r() * 60, z: r() * 150, ry: r() * 1.2, y: -0.05 })).filter((p) => l.edge(p.x, p.z) < -0.4), false);
 };
 
-const SPECS: RealmSpec[] = [
+const LIST: Omit<RealmSpec, 'tier'>[] = [
   { id: 'tomyris', route: 'valley', walls: 'hills', mood: 'dusk', soil: 'dry', trees: [], water: 'river', culture: 'saka', hero: 'sakaHero', ally: 'sakaHero', foe: 'persian' },
   // Греция
   { id: 'marathon', route: 'valley', walls: 'hills', mood: 'day', soil: 'dry', trees: [['olive', 120], ['cypress', 70]], water: 'sea', culture: 'greece', hero: 'greekHero', ally: 'greekHero', foe: 'persian', extra: fleet(-1, [10, 34, 62, 90, 112], 0xe0d0b0, 0x7a3a5a, 1.2) },
@@ -54,6 +54,9 @@ const SPECS: RealmSpec[] = [
   { id: 'hattin', route: 'pass', mirror: true, walls: 'cliffs', mood: 'heat', soil: 'desert', trees: [['olive', 40]], culture: 'levant', hero: 'mamlukHero', ally: 'mamlukHero', foe: 'crusader' },
   { id: 'ainjalut', route: 'fork', walls: 'hills', mood: 'dawn', soil: 'dry', trees: [['olive', 90], ['palm', 50]], culture: 'levant', hero: 'mamlukHero', ally: 'mamlukHero', foe: 'mongol' },
 ];
+
+// первой в списке стоит Томирис, дальше — по три главы на страну
+const SPECS: RealmSpec[] = LIST.map((s, i) => ({ ...s, tier: i ? (i - 1) % 3 : 0 }));
 
 /** Описания уровней: строятся в момент загрузки главы */
 export const REALMS: Record<string, () => LevelDef> = Object.fromEntries(SPECS.map((s) => [s.id, () => realm(s)]));

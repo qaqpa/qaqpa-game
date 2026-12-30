@@ -172,3 +172,20 @@ body:has(.sl-panel.quiz) .fs-btn { display: none; }
   .sl-panel.pause { grid-template: auto / 1fr; align-content: center; overflow: auto; }
   .sl-panel.rest { grid-template-columns: 1fr; background: rgb(4 3 3 / 72%); }
 }
+
+/* выбор главы страны */
+.chapters .q h2 { margin: 2px 0; }
+.chapters .sl-opt b { display: block; font: 600 clamp(25px, 3vw, 44px)/1.1 'Cormorant', serif; color: #f4d694; }
+.chapters .sl-opt small { display: block; margin-top: 6px; font-size: 0.8em; opacity: 0.85; }
+/* сила Аруаха, равновесие босса, сумма урона */
+.sl-art { position: relative; width: 170px; height: 7px; max-width: 34vw; background: rgb(8 6 5 / 72%); border: 1px solid rgb(217 181 106 / 45%); }
+.sl-art i { position: absolute; inset: 1px; transform-origin: 0 50%; background: linear-gradient(90deg, #6a4a9c, #ffd27a); }
+.sl-art.full { animation: sl-full 0.8s infinite alternate; }
+.sl-art.full::after { content: attr(data-key); position: absolute; left: 100%; top: 50%; margin-left: 10px; padding: 0 9px; transform: translateY(-50%); font-weight: 700; font-size: 17px; line-height: 24px; color: #14100a; background: var(--gold); border-radius: 4px; }
+@keyframes sl-full { to { box-shadow: 0 0 16px 3px rgb(255 210 122 / 85%); } }
+.sl-boss .ps { position: relative; width: 46%; height: 5px; margin: 4px auto 0; background: rgb(8 6 5 / 75%); }
+.sl-boss .ps i { background: #e8d9a8; transform-origin: 50% 50%; }
+.sl-boss .sum { position: absolute; right: 0; top: 0; font-size: 25px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+.sl-ehp u { position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); font-size: 21px; font-weight: 700; line-height: 1; text-decoration: none; text-shadow: 0 0 4px #000, 0 1px 3px #000; }
+.tb.art { right: 218px; bottom: 78px; color: #ffe08a; }
+.sl-touch.artless .tb.art { opacity: 0.35; }

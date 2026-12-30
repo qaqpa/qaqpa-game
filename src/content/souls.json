@@ -1,963 +1,599 @@
 {
- "speakers": {
-  "narrator": {
-   "kk": "",
-   "ru": "",
-   "en": ""
+  "speakers": {
+    "narrator": { "kk": "", "ru": "", "en": "" },
+    "aksakal": { "kk": "Шежіреші ақсақал", "ru": "Шежіреші-ақсақал", "en": "Elder Chronicler" },
+    "sarbaz": { "kk": "Сарбаз", "ru": "Сарбаз", "en": "Sarbaz" },
+    "zhangir": { "kk": "Жәңгір хан", "ru": "Жангир хан", "en": "Zhangir Khan" },
+    "tole": { "kk": "Төле би", "ru": "Төле би", "en": "Tole Bi" },
+    "sabalaq": { "kk": "Сабалақ", "ru": "Сабалақ", "en": "Sabalak" },
+    "kaldan": { "kk": "Қалдан Серен", "ru": "Галдан-Церен", "en": "Galdan Tseren" },
+    "sharysh": { "kk": "Шарыш", "ru": "Шарыш", "en": "Sharysh" },
+    "commander": { "kk": "Қоршау қолбасшысы", "ru": "Командир осады", "en": "Siege Commander" },
+    "noyon": { "kk": "Алдыңғы шептің нояны", "ru": "Нойон авангарда", "en": "Vanguard Noyon" },
+    "tomyris": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" }
   },
-  "aksakal": {
-   "kk": "Шежіреші ақсақал",
-   "ru": "Шежіреші-ақсақал",
-   "en": "Elder Chronicler"
+  "hub": {
+    "title": { "kk": "Шежіре шыңы", "ru": "Вершина Шежіре", "en": "The Summit of Shezhire" },
+    "first": [
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "Ояндың ба, сарбаз? Бұл — Шежіре шыңы. Мұнда халық жады тұрады.", "ru": "Проснулся, сарбаз? Это вершина Шежіре. Здесь живёт память народа.", "en": "Awake, sarbaz? This is the summit of Shezhire. The memory of the people lives here." }
+      },
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "Ұмытылған беттер өңін жоғалтады. Оларды сол күндерді өзі өткерген адам ғана қайтара алады.", "ru": "Забытые страницы выцветают. Вернуть их может лишь тот, кто сам пройдёт через те дни.", "en": "Forgotten pages fade. Only one who lives through those days can bring them back." }
+      },
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "Алдыңда бес қақпа. Төртеуі — біздің тарих: Томирис, Отырар, Орбұлақ, Сабалақ пен Шарыш. Бесіншісі — Халықтар залына апарады.", "ru": "Перед тобой пять қақп. Четыре — наша история: Томирис, Отрар, Орбұлақ, Сабалақ и Шарыш. Пятая ведёт в Зал народов.", "en": "Five gates stand before you. Four hold our own story: Tomyris, Otrar, Orbulak, Sabalak and Sharysh. The fifth leads to the Hall of Nations." }
+      },
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "От күшіңді қайтарады. Ал Рухты тек біліммен ғана өз бойыңа сіңіре аласың. Бар, балам.", "ru": "Костёр вернёт силы. Но Рух станет твоим только через знание. Ступай, балам.", "en": "The campfire restores your strength. But Rukh becomes yours only through knowledge. Go, my child." }
+      }
+    ],
+    "talk": [
+      [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Оң жақ шеттегі алтын қақпадан баста, балам. Онда Томирис күтіп тұр.", "ru": "Начни с крайней правой, золотой қақпы. Там ждёт Томирис.", "en": "Start with the golden gate on the far right. Tomyris is waiting there." }
+        },
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Алтын жарқыл — қалқанмен қағып жібер. Қызыл жарқыл — аунап кет.", "ru": "Золотой блеск клинка — отбивай щитом. Красный — уходи кувырком.", "en": "A golden gleam on the blade — parry it. A red one — roll away." }
+        }
+      ],
+      [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Бір бет қайтты. Енді тағы үшеуі күтіп тұр.", "ru": "Одна страница вернулась. Ждут ещё три.", "en": "One page has returned. Three more are waiting." }
+        },
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Рух жиналғанда Аруахты шақыр: ата-баба күші соққыңа қосылады.", "ru": "Когда накопится сила Аруаха — призови её: предки ударят вместе с тобой.", "en": "When the power of Aruakh is full, call on it: the ancestors will strike with you." }
+        }
+      ],
+      [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Жолдың жартысы өтті. Жаудың артынан келсең, соққың ауыр болады.", "ru": "Половина пути позади. Подойди к врагу со спины — удар будет тяжелее.", "en": "Half the road is behind you. Come at an enemy from behind and your blow will be heavier." }
+        }
+      ],
+      [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Тағы бір қақпа қалды. Рухың нығайды, балам.", "ru": "Осталась одна қақпа. Твой Рух окреп, балам.", "en": "One gate remains. Your Rukh has grown strong, my child." }
+        }
+      ],
+      [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Шежіре қайта толды. Енді Халықтар залына бар: әр елдің өз даңқты беттері бар.", "ru": "Шежіре снова цела. Теперь ступай в Зал народов: у каждой страны есть свои славные страницы.", "en": "The Shezhire is whole again. Now go to the Hall of Nations: every country has its own pages of glory." }
+        }
+      ]
+    ],
+    "final": [
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "Төрт қақпа да ашылды. Сен тарихты өзгерткен жоқсың — сен оны есте сақтадың.", "ru": "Все четыре қақпы пройдены. Ты не изменил историю — ты её запомнил.", "en": "All four gates are passed. You did not change history — you remembered it." }
+      },
+      {
+        "speaker": "aksakal",
+        "text": { "kk": "Ұмытпасаң, олар тірі. Рақмет, сарбаз.", "ru": "Пока помнишь — они живы. Рақмет, сарбаз.", "en": "While you remember, they live. Rakhmet, sarbaz." }
+      }
+    ]
   },
-  "sarbaz": {
-   "kk": "Сарбаз",
-   "ru": "Сарбаз",
-   "en": "Sarbaz"
+  "chapters": {
+    "tomyris": {
+      "title": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "year": "530 BC",
+      "place": { "kk": "Массагет даласы", "ru": "Степь массагетов", "en": "The steppe of the Massagetae" },
+      "boss": { "kk": "Парсы сақшыларының қолбасшысы", "ru": "Командир персидской стражи", "en": "Persian Guard Commander" },
+      "questions": [
+        "tomyris_q1",
+        "tomyris_q2",
+        "tomyris_q3",
+        "tomyris_q4",
+        "tomyris_q5"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Б.з.д. 530 жыл. Парсы патшасы II Кир өзеннен өтіп, массагеттер жеріне басып кірді.", "ru": "530 год до н. э. Персидский царь Кир II перешёл реку и вторгся в земли массагетов.", "en": "530 BC. The Persian king Cyrus II has crossed the river and entered the land of the Massagetae." }
+        },
+        {
+          "speaker": "tomyris",
+          "text": { "kk": "Сарбаз! Даламыз да, ұлымның кегі де сенің қылышыңда. Кирдің сақшыларына дейін жет.", "ru": "Сарбаз! На твоём мече — и наша степь, и память о моём сыне. Доберись до стражи Кира.", "en": "Sarbaz! Our steppe and the memory of my son are on your blade. Reach the guard of Cyrus." }
+        }
+      ],
+      "gate": [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Томиристің күнін еске түсір, балам.", "ru": "Вспомни день Томирис, балам.", "en": "Recall the day of Tomyris, my child." }
+        }
+      ],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Дала да ұлы патшаға бағынады.", "ru": "И степь покорится великому царю.", "en": "Even the steppe will bow to the great king." }
+        },
+        {
+          "speaker": "sarbaz",
+          "text": { "kk": "Дала ешкімге бағынбайды.", "ru": "Степь никому не кланяется.", "en": "The steppe bows to no one." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Сақшылар, маған!", "ru": "Стража, ко мне!", "en": "Guards, to me!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Геродот бұл шайқасты ең қатал ұрыстардың бірі деп жазды. Массагеттер жеңіп, II Кир қаза тапты.", "ru": "Геродот назвал эту битву одной из самых жестоких. Массагеты победили, Кир II погиб.", "en": "Herodotus called it one of the fiercest of battles. The Massagetae won and Cyrus II was killed." }
+        },
+        {
+          "speaker": "tomyris",
+          "text": { "kk": "Біз соғысты сұраған жоқпыз. Біз үйімізді қорғадық.", "ru": "Мы не искали войны. Мы защитили свой дом.", "en": "We did not seek war. We defended our home." }
+        }
+      ],
+      "pages": {
+        "tomyris_p1": {
+          "title": { "kk": "Массагеттер патшайымы", "ru": "Царица массагетов", "en": "Queen of the Massagetae" },
+          "text": { "kk": "Массагеттер — сақ тайпаларының бірі. Күйеуі қайтыс болғаннан кейін оларды Томирис биледі.", "ru": "Массагеты — одно из сакских племён. После смерти мужа ими правила Томирис.", "en": "The Massagetae were one of the Saka tribes. After her husband’s death Tomyris ruled them." },
+          "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "tomyris_p2": {
+          "title": { "kk": "Спаргапис", "ru": "Спаргапис", "en": "Spargapises" },
+          "text": { "kk": "Геродоттың айтуынша, парсылар Томиристің ұлы Спаргаписті қулықпен қолға түсірді. Ол тұтқында өмір сүруге көнбей, қаза тапты.", "ru": "По рассказу Геродота, персы хитростью захватили Спаргаписа, сына Томирис. Он не захотел жить в плену и погиб.", "en": "According to Herodotus, the Persians captured Spargapises, the son of Tomyris, by a trick. He refused to live in captivity and died." },
+          "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "tomyris_p3": {
+          "title": { "kk": "Алтын адам", "ru": "Золотой человек", "en": "The Golden Man" },
+          "text": { "kk": "1969 жылы Есік қорғанынан алтын киімді сақ жауынгерінің қабірі табылды. «Алтын адам» — тәуелсіз Қазақстанның нышандарының бірі.", "ru": "В 1969 году в Иссыкском кургане нашли погребение сакского воина в золотой одежде. «Золотой человек» — один из символов независимого Казахстана.", "en": "In 1969 the burial of a Saka warrior in golden dress was found in the Issyk kurgan. The “Golden Man” is a symbol of independent Kazakhstan." },
+          "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+          "verified": false
+        }
+      }
+    },
+    "otrar": {
+      "title": { "kk": "Отырар қорғанысы", "ru": "Оборона Отрара", "en": "The Defence of Otrar" },
+      "year": "1219–1220",
+      "place": { "kk": "Отырар, Сырдария өңірі", "ru": "Отрар, долина Сырдарьи", "en": "Otrar, Syr Darya valley" },
+      "boss": { "kk": "Қоршау қолбасшысы", "ru": "Командир осады", "en": "Siege Commander" },
+      "questions": [
+        "otr_q_year",
+        "otr_q_leader",
+        "otr_q_sons",
+        "otr_q_river",
+        "otr_q_farabi",
+        "otr_q_state"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1219 жыл. Шыңғыс ханның әскері Отырарды қоршады.", "ru": "1219 год. Войско Чингисхана осадило Отрар.", "en": "The year 1219. Genghis Khan's army laid siege to Otrar." }
+        },
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Қаланы Қайыр хан қорғап тұр. Қабырға құлады, көшелер өртеніп жатыр.", "ru": "Город обороняет Қайыр хан. Стена пробита, улицы в огне.", "en": "Kayir Khan holds the city. The wall is breached, the streets are burning." }
+        },
+        {
+          "speaker": "sarbaz",
+          "text": { "kk": "Цитадельге жетуім керек. Қақпа әлі біздің қолымызда.", "ru": "Мне нужно к цитадели. Её врата ещё держатся.", "en": "I must reach the citadel. Its gates still hold." }
+        }
+      ],
+      "gate": [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Тоқта, балам. Бұл қақпаның ар жағында — қоршау қолбасшысы.", "ru": "Постой, балам. За этими вратами — командир осады.", "en": "Wait, my child. Behind these gates stands the siege commander." }
+        },
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Алдымен не үшін күресіп жүргеніңді білетініңді көрсет. Дұрыс жауап қылышыңды өткірлейді.", "ru": "Сперва покажи, что знаешь, за что сражаешься. Верный ответ заострит твою саблю.", "en": "First show that you know what you fight for. Each right answer will sharpen your sabre." }
+        }
+      ],
+      "bossIntro": [
+        {
+          "speaker": "commander",
+          "text": { "kk": "Қалаң жанып жатыр, сарбаз. Қылышыңды таста.", "ru": "Твой город горит, сарбаз. Брось саблю.", "en": "Your city burns, sarbaz. Drop your sabre." }
+        },
+        {
+          "speaker": "sarbaz",
+          "text": { "kk": "Ол ұмытылмаса — жанбайды.", "ru": "Пока его помнят — он не сгорит.", "en": "As long as it is remembered, it will not burn." }
+        }
+      ],
+      "rage": {
+        "speaker": "commander",
+        "text": { "kk": "Садақшылар! Атыңдар!", "ru": "Лучники! Залп!", "en": "Archers! Loose!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Отырар бірнеше ай бойы берілмеді. 1220 жылы қала құлады.", "ru": "Отрар держался несколько месяцев. В 1220 году город пал.", "en": "Otrar held out for several months. In 1220 the city fell." }
+        },
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Сен тарихты өзгерте алмайсың, балам. Бірақ енді оны ұмытпайсың.", "ru": "Ты не мог изменить исход, балам. Но теперь ты его не забудешь.", "en": "You could not change the outcome, my child. But now you will not forget it." }
+        }
+      ],
+      "pages": {
+        "p_otrar_1": {
+          "title": { "kk": "Фараб", "ru": "Фараб", "en": "Farab" },
+          "text": { "kk": "Отырардың ескі атауы — Фараб. Осы өңірде ұлы ғалым әрі ойшыл Әбу Насыр әл-Фараби дүниеге келген. Оны Аристотельден кейінгі «Екінші ұстаз» деп атаған.", "ru": "Старое имя Отрара — Фараб. В этом краю родился великий учёный и мыслитель Абу Наср аль-Фараби. Его называли «Вторым учителем» после Аристотеля.", "en": "Otrar's old name was Farab. The great scholar and thinker Abu Nasr al-Farabi was born in this land. He was called the \"Second Teacher\" after Aristotle." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Культура раннего средневековья» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_otrar_2": {
+          "title": { "kk": "Отырар апаты", "ru": "Отрарская катастрофа", "en": "The Otrar Catastrophe" },
+          "text": { "kk": "1218 жылы Отырарға Шыңғыс ханның сауда керуені келді. Көпестерді тыңшылық жасады деп айыптап, өлтірді. Бұл оқиға тарихта «Отырар апаты» деген атпен қалды.", "ru": "В 1218 году в Отрар пришёл торговый караван Чингисхана. Купцов обвинили в шпионаже и казнили. Это событие вошло в историю как «Отрарская катастрофа».", "en": "In 1218 a trade caravan of Genghis Khan came to Otrar. The merchants were accused of spying and executed. History remembers this as the \"Otrar catastrophe\"." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_otrar_3": {
+          "title": { "kk": "Опасыздық", "ru": "Измена", "en": "Betrayal" },
+          "text": { "kk": "Дереккөздер бойынша, қоршау кезінде Қараша атты әскербасы моңғолдарға өтіп, қақпаны ашқан. Қайыр хан мен оның жауынгерлері цитадельде соңына дейін шайқасты.", "ru": "По сообщениям источников, во время осады военачальник Қараша перешёл к монголам и открыл ворота. Қайыр хан и его воины сражались в цитадели до конца.", "en": "Sources say that during the siege a commander named Qaraja went over to the Mongols and opened the gates. Kayir Khan and his men fought on in the citadel to the end." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_otrar_4": {
+          "title": { "kk": "Қайта түлеген қала", "ru": "Город, который вернулся", "en": "The City That Returned" },
+          "text": { "kk": "Отырар күйрегенімен, кейін қайта тұрғызылды. Бүгінде оның орны — Отырартөбе қалашығы, археологтар зерттеп жатқан ескерткіш.", "ru": "Разрушенный Отрар позже отстроили заново. Сегодня на его месте — городище Отрартобе, памятник, который изучают археологи.", "en": "Though destroyed, Otrar was later rebuilt. Today its site is the Otrartobe mound, a monument studied by archaeologists." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Средневековые города Казахстана» — TODO(history): указать класс и §",
+          "verified": false
+        }
+      }
+    },
+    "orbulak": {
+      "title": { "kk": "Орбұлақ шатқалы", "ru": "Ущелье Орбұлақ", "en": "The Orbulak Gorge" },
+      "year": "1643",
+      "place": { "kk": "Жетісу таулары", "ru": "Горы Жетісу", "en": "The mountains of Zhetysu" },
+      "boss": { "kk": "Алдыңғы шептің нояны", "ru": "Нойон авангарда", "en": "Vanguard Noyon" },
+      "questions": [
+        "orb_q_year",
+        "orb_q_enemy",
+        "orb_q_tactic",
+        "orb_q_ally",
+        "orb_q_father",
+        "orb_q_nickname"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1643 жыл. Жетісу. Жоңғар әскері тау шатқалына бет алды.", "ru": "1643 год. Жетісу. Джунгарское войско идёт к горному ущелью.", "en": "The year 1643. Zhetysu. The Dzungar army marches toward a mountain gorge." }
+        },
+        {
+          "speaker": "zhangir",
+          "text": { "kk": "Сарбаз! Шатқалдан өтіп, алдыңғы шепті тоқтат. Біз ор қазып үлгереміз.", "ru": "Сарбаз! Пройди ущелье и задержи авангард. Мы успеем вырыть окопы.", "en": "Sarbaz! Go through the gorge and hold the vanguard. We will have time to dig trenches." }
+        },
+        {
+          "speaker": "sarbaz",
+          "text": { "kk": "Шатқалды бермейміз!", "ru": "Ущелье не отдадим!", "en": "We will not give up the gorge!" }
+        }
+      ],
+      "gate": [
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Тыңдашы, балам: жау жақын. Алдымен осы күннің тарихын еске түсір.", "ru": "Слышишь, балам: враг близко. Сперва вспомни историю этого дня.", "en": "Listen, my child: the enemy is near. First recall the story of this day." }
+        }
+      ],
+      "bossIntro": [
+        {
+          "speaker": "noyon",
+          "text": { "kk": "Аз қолмен бүкіл әскерді тоқтатпақсыңдар ма?", "ru": "Вы хотите остановить целое войско горсткой людей?", "en": "You hope to stop a whole army with a handful of men?" }
+        },
+        {
+          "speaker": "sarbaz",
+          "text": { "kk": "Тау бізбен бірге.", "ru": "Горы стоят вместе с нами.", "en": "The mountains stand with us." }
+        }
+      ],
+      "rage": {
+        "speaker": "noyon",
+        "text": { "kk": "Маған! Қоршаңдар!", "ru": "Ко мне! Окружайте!", "en": "To me! Surround them!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Шатқал төтеп берді. Шешуші сәтте Жалаңтөс батырдың әскері көмекке келді.", "ru": "Ущелье выстояло. В решающий момент на помощь пришло войско Жалантос батыра.", "en": "The gorge held. At the decisive moment the army of Zhalantos Batyr came to help." }
+        },
+        {
+          "speaker": "zhangir",
+          "text": { "kk": "Жарайсың, сарбаз. Халық бұл күнді ұмытпайды.", "ru": "Молодец, сарбаз. Народ не забудет этот день.", "en": "Well done, sarbaz. The people will not forget this day." }
+        }
+      ],
+      "pages": {
+        "p_orb_1": {
+          "title": { "kk": "Салқам Жәңгір", "ru": "Салқам Жәңгір", "en": "Salqam Zhangir" },
+          "text": { "kk": "Жәңгір — Есім ханның ұлы, Тәуке ханның әкесі. Халық оны «Салқам Жәңгір» деп атаған.", "ru": "Жангир — сын Есим хана и отец Тауке хана. Народ прозвал его «Салқам Жәңгір».", "en": "Zhangir was the son of Yesim Khan and the father of Tauke Khan. The people called him \"Salqam Zhangir\"." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Казахское ханство в XVII в.» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_orb_2": {
+          "title": { "kk": "Ор мен шатқал", "ru": "Окоп и ущелье", "en": "Trench and Gorge" },
+          "text": { "kk": "Жәңгір хан тар шатқалда ор қаздырып, бекініс жасады. Тар жерде жау өзінің сан басымдығын пайдалана алмады.", "ru": "Жангир хан приказал вырыть окопы в узком ущелье. В тесноте враг не смог использовать численное превосходство.", "en": "Zhangir Khan ordered trenches dug in a narrow gorge. In the tight space the enemy could not use its numbers." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Орбулакская битва» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_orb_3": {
+          "title": { "kk": "Жалаңтөс батыр", "ru": "Жалантос батыр", "en": "Zhalantos Batyr" },
+          "text": { "kk": "Жалаңтөс батыр Самарқанды билеген. Самарқандтағы Регистан алаңындағы Шердор және Тіллә-Қари медреселері соның тұсында салынған.", "ru": "Жалантос батыр правил Самаркандом. При нём на площади Регистан построили медресе Шердор и Тилля-Кари.", "en": "Zhalantos Batyr ruled Samarkand. Under him the Sher-Dor and Tilla-Kari madrasas were built on Registan square." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Орбулакская битва» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_orb_4": {
+          "title": { "kk": "Жоңғар хандығы", "ru": "Джунгарское ханство", "en": "The Dzungar Khanate" },
+          "text": { "kk": "Жоңғар хандығы 1635 жылы құрылды. Оның билеушісі Батыр қоңтайшы 1643 жылғы жорықты басқарды.", "ru": "Джунгарское ханство образовалось в 1635 году. Его правитель Батур-хунтайджи возглавил поход 1643 года.", "en": "The Dzungar Khanate was formed in 1635. Its ruler, Batur Khong Tayiji, led the campaign of 1643." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
+          "verified": false
+        }
+      }
+    },
+    "steppe": {
+      "title": { "kk": "Сабалақ пен Шарыш", "ru": "Сабалақ и Шарыш", "en": "Sabalak and Sharysh" },
+      "year": "XVIII",
+      "place": { "kk": "Қазақ даласы", "ru": "Казахская степь", "en": "The Kazakh steppe" },
+      "boss": { "kk": "Шарыш", "ru": "Шарыш", "en": "Sharysh" },
+      "questions": [
+        "aby_q_name",
+        "aby_q_sabalaq",
+        "aby_q_shout",
+        "aby_q_opponent",
+        "aby_q_years",
+        "aby_q_khan"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "XVIII ғасыр. Әбілмансұр есімді жас жігіт Төле бидің ауылында өсті. Оны Сабалақ деп атады.", "ru": "XVIII век. Юный Әбілмансұр вырос в ауле Төле би. Здесь его прозвали Сабалақ.", "en": "The 18th century. Young Abilmansur grew up in Tole Bi's aul. Here he was nicknamed Sabalak." }
+        },
+        {
+          "speaker": "tole",
+          "text": { "kk": "Екі әскер бетпе-бет тұр, балам. Жолда жау күзеті бар.", "ru": "Два войска стоят друг против друга, балам. На дороге — вражеские дозоры.", "en": "Two armies face each other, my child. Enemy pickets hold the road." }
+        },
+        {
+          "speaker": "sabalaq",
+          "text": { "kk": "Мен өтемін, би-ата.", "ru": "Я пройду, би-ата.", "en": "I will get through, bi-ata." }
+        }
+      ],
+      "gate": [
+        {
+          "speaker": "kaldan",
+          "text": { "kk": "Бұл — менің ең мықты батырым Шарыш! Оны әлі ешкім жеңген емес!", "ru": "Это мой лучший воин — Шарыш! Его ещё никто не побеждал!", "en": "This is my best warrior, Sharysh! No one has ever beaten him!" }
+        },
+        {
+          "speaker": "aksakal",
+          "text": { "kk": "Жекпе-жек алдында өз тарихыңды еске ал, балам.", "ru": "Перед поединком вспомни свою историю, балам.", "en": "Before the duel, recall your own story, my child." }
+        }
+      ],
+      "bossIntro": [
+        {
+          "speaker": "sharysh",
+          "text": { "kk": "Менімен кім күш сынасады?", "ru": "Кто померится со мной силой?", "en": "Who will test his strength against me?" }
+        },
+        {
+          "speaker": "sabalaq",
+          "text": { "kk": "Мен! АБЫЛАЙ!", "ru": "Я! АБЫЛАЙ!", "en": "I will! ABYLAI!" }
+        }
+      ],
+      "rage": {
+        "speaker": "sharysh",
+        "text": { "kk": "Сен мықты екенсің, бала!", "ru": "А ты силён, мальчик!", "en": "You are strong, boy!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Шарыш жеңілді. Сол күннен бастап халық жас батырды Абылай деп атады.", "ru": "Шарыш побеждён. С того дня народ стал звать юного батыра Абылаем.", "en": "Sharysh was defeated. From that day the people called the young batyr Abylai." }
+        },
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1771 жылы Абылай хан болып сайланды.", "ru": "В 1771 году Абылай был провозглашён ханом.", "en": "In 1771 Abylai was proclaimed khan." }
+        }
+      ],
+      "pages": {
+        "p_step_1": {
+          "title": { "kk": "Төле би", "ru": "Төле би", "en": "Tole Bi" },
+          "text": { "kk": "Төле би — Ұлы жүздің атақты биі. Ол Қазыбек би және Әйтеке бимен бірге «Жеті жарғы» заңдар жинағын жасауға қатысқан.", "ru": "Төле би — знаменитый бий Старшего жуза. Вместе с Казыбек би и Айтеке би он участвовал в создании свода законов «Жеті жарғы».", "en": "Tole Bi was a famous biy of the Senior Zhuz. With Kazybek Bi and Aiteke Bi he took part in creating the code of laws \"Zheti Zhargy\"." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Жеті жарғы» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_step_2": {
+          "title": { "kk": "Ақтабан шұбырынды", "ru": "Ақтабан шұбырынды", "en": "Aqtaban Shubyryndy" },
+          "text": { "kk": "1723 жылғы жоңғар шапқыншылығы халық жадында «Ақтабан шұбырынды, Алқакөл сұлама» деген атпен қалды.", "ru": "Джунгарское нашествие 1723 года осталось в народной памяти под именем «Ақтабан шұбырынды, Алқакөл сұлама».", "en": "The Dzungar invasion of 1723 stayed in the people's memory as \"Aqtaban shubyryndy, Alqakol sulama\" — the years of great distress." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_step_3": {
+          "title": { "kk": "Аңырақай", "ru": "Аныракай", "en": "Anyrakai" },
+          "text": { "kk": "Аңырақай шайқасында үш жүздің жасақтары жоңғарларды бірге жеңді. Оқулықтарда көбіне 1729 жыл көрсетіледі, кей зерттеушілер 1730 жылды атайды.", "ru": "В Аныракайской битве ополчения трёх жузов вместе победили джунгар. В учебниках чаще указан 1729 год, некоторые исследователи называют 1730-й.", "en": "In the Battle of Anyrakai the militias of the three zhuzes defeated the Dzungars together. Textbooks usually give 1729; some scholars say 1730." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
+          "verified": false
+        },
+        "p_step_4": {
+          "title": { "kk": "Абылай — ұран", "ru": "Абылай — боевой клич", "en": "Abylai — a War Cry" },
+          "text": { "kk": "Аңыз бойынша, Әбілмансұр жекпе-жекке атасы Абылайдың есімін ұрандап шыққан. Осы есім онымен бірге тарихта қалды.", "ru": "По преданию, Әбілмансұр вышел на поединок с именем своего деда Абылая на устах. С этим именем он и вошёл в историю.", "en": "According to tradition, Abilmansur entered the duel shouting the name of his grandfather Abylai. Under that name he entered history." },
+          "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
+          "verified": false
+        }
+      }
+    }
   },
-  "zhangir": {
-   "kk": "Жәңгір хан",
-   "ru": "Жангир хан",
-   "en": "Zhangir Khan"
-  },
-  "tole": {
-   "kk": "Төле би",
-   "ru": "Төле би",
-   "en": "Tole Bi"
-  },
-  "sabalaq": {
-   "kk": "Сабалақ",
-   "ru": "Сабалақ",
-   "en": "Sabalak"
-  },
-  "kaldan": {
-   "kk": "Қалдан Серен",
-   "ru": "Галдан-Церен",
-   "en": "Galdan Tseren"
-  },
-  "sharysh": {
-   "kk": "Шарыш",
-   "ru": "Шарыш",
-   "en": "Sharysh"
-  },
-  "commander": {
-   "kk": "Қоршау қолбасшысы",
-   "ru": "Командир осады",
-   "en": "Siege Commander"
-  },
-  "noyon": {
-   "kk": "Алдыңғы шептің нояны",
-   "ru": "Нойон авангарда",
-   "en": "Vanguard Noyon"
+  "questions": {
+    "otr_q_year": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Моңғол шапқыншылығы", "ru": "Монгольское нашествие", "en": "The Mongol invasion" },
+      "prompt": { "kk": "«Отырар апаты» қай жылы болды?", "ru": "В каком году произошла «Отрарская катастрофа»?", "en": "In what year did the \"Otrar catastrophe\" happen?" },
+      "options": [
+        { "kk": "1218 жылы", "ru": "1218 год", "en": "1218" },
+        { "kk": "1206 жылы", "ru": "1206 год", "en": "1206" },
+        { "kk": "1465 жылы", "ru": "1465 год", "en": "1465" },
+        { "kk": "1643 жылы", "ru": "1643 год", "en": "1643" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Отырар апаты — 1218 жыл", "ru": "Отрарская катастрофа — 1218 год", "en": "Otrar catastrophe — 1218" },
+      "explanation": { "kk": "1218 жылы Отырарда Шыңғыс ханның сауда керуені ұсталып, көпестері өлтірілді. Бұл соғыстың басталуына себеп болды. 1206 — Шыңғыс ханның билікке келуі, 1465 — Қазақ хандығының құрылуы, 1643 — Орбұлақ шайқасы.", "ru": "В 1218 году в Отраре задержали торговый караван Чингисхана и казнили купцов. Это стало поводом к войне. 1206 — провозглашение Чингисхана, 1465 — образование Казахского ханства, 1643 — Орбулакская битва.", "en": "In 1218 Genghis Khan's trade caravan was seized in Otrar and its merchants were executed. This became the pretext for war. 1206 — Genghis Khan proclaimed, 1465 — the Kazakh Khanate founded, 1643 — the Battle of Orbulak." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "otr_q_leader": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Моңғол шапқыншылығы", "ru": "Монгольское нашествие", "en": "The Mongol invasion" },
+      "prompt": { "kk": "Отырар қорғанысын кім басқарды?", "ru": "Кто возглавлял оборону Отрара?", "en": "Who led the defence of Otrar?" },
+      "options": [
+        { "kk": "Қайыр хан", "ru": "Қайыр хан", "en": "Kayir Khan" },
+        { "kk": "Жәңгір хан", "ru": "Жангир хан", "en": "Zhangir Khan" },
+        { "kk": "Керей хан", "ru": "Керей хан", "en": "Kerei Khan" },
+        { "kk": "Тәуке хан", "ru": "Тауке хан", "en": "Tauke Khan" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Отырарды қорғаған — Қайыр хан", "ru": "Отрар защищал Қайыр хан", "en": "Kayir Khan defended Otrar" },
+      "explanation": { "kk": "Отырардың билеушісі Қайыр хан (Иналшық) қала қорғанысын басқарды. Керей, Жәңгір және Тәуке — кейінгі Қазақ хандығының хандары.", "ru": "Оборону возглавлял правитель Отрара Қайыр хан (Иналчук). Керей, Жангир и Тауке — ханы более позднего Казахского ханства.", "en": "The defence was led by Otrar's governor Kayir Khan (Inalchuq). Kerei, Zhangir and Tauke were khans of the later Kazakh Khanate." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "otr_q_sons": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Моңғол шапқыншылығы", "ru": "Монгольское нашествие", "en": "The Mongol invasion" },
+      "prompt": { "kk": "Отырар қоршауын Шыңғыс ханның қай ұлдары басқарды?", "ru": "Какие сыновья Чингисхана руководили осадой Отрара?", "en": "Which sons of Genghis Khan led the siege of Otrar?" },
+      "options": [
+        { "kk": "Шағатай мен Үгедей", "ru": "Чагатай и Угедей", "en": "Chagatai and Ögedei" },
+        { "kk": "Жошы мен Төле", "ru": "Джучи и Толуй", "en": "Jochi and Tolui" },
+        { "kk": "Батый мен Берке", "ru": "Батый и Берке", "en": "Batu and Berke" },
+        { "kk": "Керей мен Жәнібек", "ru": "Керей и Жанибек", "en": "Kerei and Zhanibek" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Отырарды Шағатай мен Үгедей қоршады", "ru": "Отрар осаждали Чагатай и Угедей", "en": "Chagatai and Ögedei besieged Otrar" },
+      "explanation": { "kk": "Отырарды Шағатай мен Үгедей бастаған жасақ қоршады. Жошы Сырдария бойындағы қалаларға аттанды. Батый мен Берке — Шыңғыс ханның немерелері, Керей мен Жәнібек — Қазақ хандығының негізін қалаушылар.", "ru": "Отрар осаждали отряды Чагатая и Угедея. Джучи пошёл на города вдоль Сырдарьи. Батый и Берке — внуки Чингисхана, а Керей и Жанибек — основатели Казахского ханства.", "en": "Otrar was besieged by the forces of Chagatai and Ögedei. Jochi marched on the cities along the Syr Darya. Batu and Berke were Genghis Khan's grandsons; Kerei and Zhanibek founded the Kazakh Khanate." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "otr_q_river": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Ортағасырлық қалалар", "ru": "Средневековые города", "en": "Medieval cities" },
+      "prompt": { "kk": "Отырар қай өзеннің бойындағы өңірде орналасқан?", "ru": "В долине какой реки стоял Отрар?", "en": "In the valley of which river did Otrar stand?" },
+      "options": [
+        { "kk": "Сырдария", "ru": "Сырдарья", "en": "Syr Darya" },
+        { "kk": "Ертіс", "ru": "Иртыш", "en": "Irtysh" },
+        { "kk": "Жайық", "ru": "Урал (Жайық)", "en": "Ural (Zhaiyk)" },
+        { "kk": "Іле", "ru": "Или", "en": "Ili" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Отырар — Сырдария өңіріндегі қала", "ru": "Отрар — город в долине Сырдарьи", "en": "Otrar was a city of the Syr Darya valley" },
+      "explanation": { "kk": "Отырар Сырдария өңірінде, Арыс өзені Сырдарияға құятын жерге жақын тұрған. Қала Ұлы Жібек жолындағы ірі сауда орталығы болды.", "ru": "Отрар стоял в долине Сырдарьи, недалеко от впадения в неё реки Арыс. Город был крупным торговым центром на Великом Шёлковом пути.", "en": "Otrar stood in the Syr Darya valley, near the mouth of the Arys river. The city was a major trade centre on the Great Silk Road." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Средневековые города Казахстана» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "otr_q_farabi": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Ортағасырлық мәдениет", "ru": "Средневековая культура", "en": "Medieval culture" },
+      "prompt": { "kk": "Отырар (Фараб) өңірінде қай ұлы ғалым дүниеге келген?", "ru": "Какой великий учёный родился в округе Отрара (Фараба)?", "en": "Which great scholar was born in the Otrar (Farab) region?" },
+      "options": [
+        { "kk": "Әбу Насыр әл-Фараби", "ru": "Абу Наср аль-Фараби", "en": "Abu Nasr al-Farabi" },
+        { "kk": "Шоқан Уәлиханов", "ru": "Чокан Валиханов", "en": "Shoqan Walikhanov" },
+        { "kk": "Қожа Ахмет Ясауи", "ru": "Ходжа Ахмет Ясауи", "en": "Khoja Ahmed Yasawi" },
+        { "kk": "Ахмет Байтұрсынұлы", "ru": "Ахмет Байтұрсынұлы", "en": "Akhmet Baitursynuly" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Әл-Фарабидің отаны — Фараб (Отырар)", "ru": "Родина аль-Фараби — Фараб (Отрар)", "en": "Al-Farabi's homeland was Farab (Otrar)" },
+      "explanation": { "kk": "Әбу Насыр әл-Фараби Фараб (Отырар) өңірінде туған. Оны Аристотельден кейінгі «Екінші ұстаз» деп атаған. Ясауи — Түркістанмен байланысты сопы ақын, Уәлиханов пен Байтұрсынұлы — XIX–XX ғасыр қайраткерлері.", "ru": "Абу Наср аль-Фараби родился в округе Фараба (Отрара). Его называли «Вторым учителем» после Аристотеля. Ясауи — суфийский поэт, связанный с Туркестаном, а Валиханов и Байтұрсынұлы жили в XIX–XX веках.", "en": "Abu Nasr al-Farabi was born in the Farab (Otrar) region. He was called the \"Second Teacher\" after Aristotle. Yasawi was a Sufi poet tied to Turkistan; Walikhanov and Baitursynuly lived in the 19th–20th centuries." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Культура раннего средневековья» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "otr_q_state": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Моңғол шапқыншылығы", "ru": "Монгольское нашествие", "en": "The Mongol invasion" },
+      "prompt": { "kk": "Моңғол шапқыншылығы қарсаңында Отырар қай мемлекеттің құрамында болды?", "ru": "В состав какого государства входил Отрар накануне монгольского нашествия?", "en": "Which state did Otrar belong to on the eve of the Mongol invasion?" },
+      "options": [
+        { "kk": "Хорезмшахтар мемлекеті", "ru": "Государство Хорезмшахов", "en": "The Khwarazmian state" },
+        { "kk": "Қазақ хандығы", "ru": "Казахское ханство", "en": "The Kazakh Khanate" },
+        { "kk": "Жоңғар хандығы", "ru": "Джунгарское ханство", "en": "The Dzungar Khanate" },
+        { "kk": "Батыс Түрік қағанаты", "ru": "Западно-Тюркский каганат", "en": "The Western Turkic Khaganate" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Отырар Хорезмшахтар мемлекетіне қараған", "ru": "Отрар входил в государство Хорезмшахов", "en": "Otrar belonged to the Khwarazmian state" },
+      "explanation": { "kk": "Ол кезде Отырар Хорезмшах Мұхаммедтің билігінде болды. Батыс Түрік қағанаты одан бірнеше ғасыр бұрын, ал Қазақ және Жоңғар хандықтары кейін пайда болды.", "ru": "В то время Отрар подчинялся хорезмшаху Мухаммеду. Западно-Тюркский каганат существовал на несколько веков раньше, а Казахское и Джунгарское ханства возникли позже.", "en": "At that time Otrar was ruled by Khwarazmshah Muhammad. The Western Turkic Khaganate existed centuries earlier, and the Kazakh and Dzungar Khanates arose later." },
+      "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "tomyris_q1": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "prompt": { "kk": "Томирис қай тайпаларды басқарды?", "ru": "Какими племенами правила Томирис?", "en": "Which tribes did Tomyris rule?" },
+      "options": [
+        { "kk": "Массагеттерді", "ru": "Массагетами", "en": "The Massagetae" },
+        { "kk": "Ғұндарды", "ru": "Гуннами", "en": "The Huns" },
+        { "kk": "Қыпшақтарды", "ru": "Кипчаками", "en": "The Kipchaks" },
+        { "kk": "Қарлұқтарды", "ru": "Карлуками", "en": "The Karluks" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Томирис — массагеттер патшайымы", "ru": "Томирис — царица массагетов", "en": "Tomyris, queen of the Massagetae" },
+      "explanation": { "kk": "Массагеттер — сақ тайпалары. Ғұндар, қарлұқтар мен қыпшақтар кейінірек келді.", "ru": "Массагеты — сакские племена. Гунны, карлуки и кипчаки появились позже.", "en": "The Massagetae were Saka tribes. Huns, Karluks and Kipchaks came later." },
+      "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "tomyris_q2": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "prompt": { "kk": "Томирис қай парсы патшасына қарсы соғысты?", "ru": "Против какого персидского царя сражалась Томирис?", "en": "Which Persian king did Tomyris fight?" },
+      "options": [
+        { "kk": "II Кир", "ru": "Кир II", "en": "Cyrus II" },
+        { "kk": "I Дарий", "ru": "Дарий I", "en": "Darius I" },
+        { "kk": "Ксеркс", "ru": "Ксеркс", "en": "Xerxes" },
+        { "kk": "III Дарий", "ru": "Дарий III", "en": "Darius III" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Б.з.д. 530 жыл: II Кирдің жорығы", "ru": "530 год до н. э.: поход Кира II", "en": "530 BC: the campaign of Cyrus II" },
+      "explanation": { "kk": "I Дариймен күрес сақ батыры Шырақ туралы аңызбен байланысты.", "ru": "С походом Дария I связано предание о сакском герое Шираке.", "en": "The campaign of Darius I is linked with the legend of the Saka hero Shyraq." },
+      "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "tomyris_q3": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "prompt": { "kk": "II Кирдің массагеттерге жорығы қашан болды?", "ru": "Когда был поход Кира II на массагетов?", "en": "When did Cyrus II march on the Massagetae?" },
+      "options": [
+        { "kk": "Б.з.д. 530 жылы", "ru": "530 год до н. э.", "en": "530 BC" },
+        { "kk": "Б.з.д. 490 жылы", "ru": "490 год до н. э.", "en": "490 BC" },
+        { "kk": "Б.з.д. 331 жылы", "ru": "331 год до н. э.", "en": "331 BC" },
+        { "kk": "Б.з.д. 209 жылы", "ru": "209 год до н. э.", "en": "209 BC" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Б.з.д. 530 жыл", "ru": "530 год до н. э.", "en": "530 BC" },
+      "explanation": { "kk": "490 — Марафон, 331 — Гавгамела.", "ru": "490 — Марафон, 331 — Гавгамелы.", "en": "490 is Marathon, 331 is Gaugamela." },
+      "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "tomyris_q4": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "prompt": { "kk": "Томирис туралы қай тарихшы жазған?", "ru": "Какой историк рассказал о Томирис?", "en": "Which historian wrote about Tomyris?" },
+      "options": [
+        { "kk": "Геродот", "ru": "Геродот", "en": "Herodotus" },
+        { "kk": "Рашид ад-Дин", "ru": "Рашид ад-Дин", "en": "Rashid al-Din" },
+        { "kk": "Сыма Цянь", "ru": "Сыма Цянь", "en": "Sima Qian" },
+        { "kk": "Әл-Бируни", "ru": "Аль-Бируни", "en": "Al-Biruni" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Геродоттың «Тарихы», I кітап", "ru": "«История» Геродота, книга I", "en": "The Histories of Herodotus, Book I" },
+      "explanation": { "kk": "Геродот — б.з.д. V ғасырда өмір сүрген грек тарихшысы.", "ru": "Геродот — греческий историк V века до н. э.", "en": "Herodotus was a Greek historian of the 5th century BC." },
+      "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+      "verified": false
+    },
+    "tomyris_q5": {
+      "speaker": "aksakal",
+      "entTopic": { "kk": "Томирис", "ru": "Томирис", "en": "Tomyris" },
+      "prompt": { "kk": "«Алтын адам» қай қорғаннан табылды?", "ru": "В каком кургане нашли «Золотого человека»?", "en": "In which kurgan was the “Golden Man” found?" },
+      "options": [
+        { "kk": "Есік", "ru": "Иссык", "en": "Issyk" },
+        { "kk": "Берел", "ru": "Берель", "en": "Berel" },
+        { "kk": "Бесшатыр", "ru": "Бесшатыр", "en": "Besshatyr" },
+        { "kk": "Шілікті", "ru": "Шиликты", "en": "Shilikty" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Есік қорғаны, 1969 жыл", "ru": "Иссыкский курган, 1969 год", "en": "The Issyk kurgan, 1969" },
+      "explanation": { "kk": "Қазбаны археолог Кемел Ақышев басқарды.", "ru": "Раскопками руководил археолог Кемаль Акишев.", "en": "The excavation was led by the archaeologist Kemal Akishev." },
+      "source": "Геродот, «История», кн. I, 201–214; Учебник «Қазақстан тарихы», раздел «Сақтар» — TODO(history): указать класс и §",
+      "verified": false
+    }
   }
- },
- "hub": {
-  "title": {
-   "kk": "Шежіре шыңы",
-   "ru": "Вершина Шежіре",
-   "en": "The Summit of Shezhire"
-  },
-  "first": [
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "Ояндың ба, сарбаз? Бұл — Шежіре шыңы. Мұнда халық жады тұрады.",
-     "ru": "Проснулся, сарбаз? Это вершина Шежіре. Здесь живёт память народа.",
-     "en": "Awake, sarbaz? This is the summit of Shezhire. The memory of the people lives here."
-    }
-   },
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "Ұмытылған беттер өңін жоғалтады. Оларды сол күндерді өзі өткерген адам ғана қайтара алады.",
-     "ru": "Забытые страницы выцветают. Вернуть их может лишь тот, кто сам пройдёт через те дни.",
-     "en": "Forgotten pages fade. Only one who lives through those days can bring them back."
-    }
-   },
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "Алдыңда үш қақпа: Отырар, Орбұлақ және Сабалақ пен Шарыш кездескен дала.",
-     "ru": "Перед тобой три қақпы: Отрар, Орбұлақ и степь, где сошлись Сабалақ и Шарыш.",
-     "en": "Three gates stand before you: Otrar, Orbulak, and the steppe where Sabalak met Sharysh."
-    }
-   },
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "От күшіңді қайтарады. Ал Рухты тек біліммен ғана өз бойыңа сіңіре аласың. Бар, балам.",
-     "ru": "Костёр вернёт силы. Но Рух станет твоим только через знание. Ступай, балам.",
-     "en": "The campfire restores your strength. But Rukh becomes yours only through knowledge. Go, my child."
-    }
-   }
-  ],
-  "talk": [
-   [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Оң жақтағы қызыл қақпа — Отырар. Содан баста, балам.",
-      "ru": "Начни с красной қақпы — это Отрар. С него всё и началось.",
-      "en": "Start with the red gate — that is Otrar."
-     }
-    },
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Алтын жарқыл — қалқанмен қағып жібер. Қызыл жарқыл — аунап кет.",
-      "ru": "Золотой блеск клинка — отбивай щитом. Красный — уходи кувырком.",
-      "en": "A golden gleam on the blade — parry it. A red one — roll away."
-     }
-    }
-   ],
-   [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Бір бет қайтты. Енді тағы екеуі күтіп тұр.",
-      "ru": "Одна страница вернулась. Ждут ещё две.",
-      "en": "One page has returned. Two more are waiting."
-     }
-    }
-   ],
-   [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Тағы бір қақпа қалды. Рухың нығайды, балам.",
-      "ru": "Осталась одна қақпа. Твой Рух окреп, балам.",
-      "en": "One gate remains. Your Rukh has grown strong, my child."
-     }
-    }
-   ],
-   [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Шежіре қайта толды. Енді бұл беттерді сен сақтайсың.",
-      "ru": "Шежіре снова цела. Теперь эти страницы хранишь ты.",
-      "en": "The Shezhire is whole again. Now you are the keeper of these pages."
-     }
-    }
-   ]
-  ],
-  "final": [
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "Үш қақпа да ашылды. Сен тарихты өзгерткен жоқсың — сен оны есте сақтадың.",
-     "ru": "Все три қақпы пройдены. Ты не изменил историю — ты её запомнил.",
-     "en": "All three gates are passed. You did not change history — you remembered it."
-    }
-   },
-   {
-    "speaker": "aksakal",
-    "text": {
-     "kk": "Ұмытпасаң, олар тірі. Рақмет, сарбаз.",
-     "ru": "Пока помнишь — они живы. Рақмет, сарбаз.",
-     "en": "While you remember, they live. Rakhmet, sarbaz."
-    }
-   }
-  ]
- },
- "chapters": {
-  "otrar": {
-   "title": {
-    "kk": "Отырар қорғанысы",
-    "ru": "Оборона Отрара",
-    "en": "The Defence of Otrar"
-   },
-   "year": "1219–1220",
-   "place": {
-    "kk": "Отырар, Сырдария өңірі",
-    "ru": "Отрар, долина Сырдарьи",
-    "en": "Otrar, Syr Darya valley"
-   },
-   "boss": {
-    "kk": "Қоршау қолбасшысы",
-    "ru": "Командир осады",
-    "en": "Siege Commander"
-   },
-   "questions": [
-    "otr_q_year",
-    "otr_q_leader",
-    "otr_q_sons",
-    "otr_q_river",
-    "otr_q_farabi",
-    "otr_q_state"
-   ],
-   "intro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "1219 жыл. Шыңғыс ханның әскері Отырарды қоршады.",
-      "ru": "1219 год. Войско Чингисхана осадило Отрар.",
-      "en": "The year 1219. Genghis Khan's army laid siege to Otrar."
-     }
-    },
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "Қаланы Қайыр хан қорғап тұр. Қабырға құлады, көшелер өртеніп жатыр.",
-      "ru": "Город обороняет Қайыр хан. Стена пробита, улицы в огне.",
-      "en": "Kayir Khan holds the city. The wall is breached, the streets are burning."
-     }
-    },
-    {
-     "speaker": "sarbaz",
-     "text": {
-      "kk": "Цитадельге жетуім керек. Қақпа әлі біздің қолымызда.",
-      "ru": "Мне нужно к цитадели. Её врата ещё держатся.",
-      "en": "I must reach the citadel. Its gates still hold."
-     }
-    }
-   ],
-   "gate": [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Тоқта, балам. Бұл қақпаның ар жағында — қоршау қолбасшысы.",
-      "ru": "Постой, балам. За этими вратами — командир осады.",
-      "en": "Wait, my child. Behind these gates stands the siege commander."
-     }
-    },
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Алдымен не үшін күресіп жүргеніңді білетініңді көрсет. Дұрыс жауап қылышыңды өткірлейді.",
-      "ru": "Сперва покажи, что знаешь, за что сражаешься. Верный ответ заострит твою саблю.",
-      "en": "First show that you know what you fight for. Each right answer will sharpen your sabre."
-     }
-    }
-   ],
-   "bossIntro": [
-    {
-     "speaker": "commander",
-     "text": {
-      "kk": "Қалаң жанып жатыр, сарбаз. Қылышыңды таста.",
-      "ru": "Твой город горит, сарбаз. Брось саблю.",
-      "en": "Your city burns, sarbaz. Drop your sabre."
-     }
-    },
-    {
-     "speaker": "sarbaz",
-     "text": {
-      "kk": "Ол ұмытылмаса — жанбайды.",
-      "ru": "Пока его помнят — он не сгорит.",
-      "en": "As long as it is remembered, it will not burn."
-     }
-    }
-   ],
-   "rage": {
-    "speaker": "commander",
-    "text": {
-     "kk": "Садақшылар! Атыңдар!",
-     "ru": "Лучники! Залп!",
-     "en": "Archers! Loose!"
-    }
-   },
-   "outro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "Отырар бірнеше ай бойы берілмеді. 1220 жылы қала құлады.",
-      "ru": "Отрар держался несколько месяцев. В 1220 году город пал.",
-      "en": "Otrar held out for several months. In 1220 the city fell."
-     }
-    },
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Сен тарихты өзгерте алмайсың, балам. Бірақ енді оны ұмытпайсың.",
-      "ru": "Ты не мог изменить исход, балам. Но теперь ты его не забудешь.",
-      "en": "You could not change the outcome, my child. But now you will not forget it."
-     }
-    }
-   ],
-   "pages": {
-    "p_otrar_1": {
-     "title": {
-      "kk": "Фараб",
-      "ru": "Фараб",
-      "en": "Farab"
-     },
-     "text": {
-      "kk": "Отырардың ескі атауы — Фараб. Осы өңірде ұлы ғалым әрі ойшыл Әбу Насыр әл-Фараби дүниеге келген. Оны Аристотельден кейінгі «Екінші ұстаз» деп атаған.",
-      "ru": "Старое имя Отрара — Фараб. В этом краю родился великий учёный и мыслитель Абу Наср аль-Фараби. Его называли «Вторым учителем» после Аристотеля.",
-      "en": "Otrar's old name was Farab. The great scholar and thinker Abu Nasr al-Farabi was born in this land. He was called the \"Second Teacher\" after Aristotle."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Культура раннего средневековья» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_otrar_2": {
-     "title": {
-      "kk": "Отырар апаты",
-      "ru": "Отрарская катастрофа",
-      "en": "The Otrar Catastrophe"
-     },
-     "text": {
-      "kk": "1218 жылы Отырарға Шыңғыс ханның сауда керуені келді. Көпестерді тыңшылық жасады деп айыптап, өлтірді. Бұл оқиға тарихта «Отырар апаты» деген атпен қалды.",
-      "ru": "В 1218 году в Отрар пришёл торговый караван Чингисхана. Купцов обвинили в шпионаже и казнили. Это событие вошло в историю как «Отрарская катастрофа».",
-      "en": "In 1218 a trade caravan of Genghis Khan came to Otrar. The merchants were accused of spying and executed. History remembers this as the \"Otrar catastrophe\"."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_otrar_3": {
-     "title": {
-      "kk": "Опасыздық",
-      "ru": "Измена",
-      "en": "Betrayal"
-     },
-     "text": {
-      "kk": "Дереккөздер бойынша, қоршау кезінде Қараша атты әскербасы моңғолдарға өтіп, қақпаны ашқан. Қайыр хан мен оның жауынгерлері цитадельде соңына дейін шайқасты.",
-      "ru": "По сообщениям источников, во время осады военачальник Қараша перешёл к монголам и открыл ворота. Қайыр хан и его воины сражались в цитадели до конца.",
-      "en": "Sources say that during the siege a commander named Qaraja went over to the Mongols and opened the gates. Kayir Khan and his men fought on in the citadel to the end."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_otrar_4": {
-     "title": {
-      "kk": "Қайта түлеген қала",
-      "ru": "Город, который вернулся",
-      "en": "The City That Returned"
-     },
-     "text": {
-      "kk": "Отырар күйрегенімен, кейін қайта тұрғызылды. Бүгінде оның орны — Отырартөбе қалашығы, археологтар зерттеп жатқан ескерткіш.",
-      "ru": "Разрушенный Отрар позже отстроили заново. Сегодня на его месте — городище Отрартобе, памятник, который изучают археологи.",
-      "en": "Though destroyed, Otrar was later rebuilt. Today its site is the Otrartobe mound, a monument studied by archaeologists."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Средневековые города Казахстана» — TODO(history): указать класс и §",
-     "verified": false
-    }
-   }
-  },
-  "orbulak": {
-   "title": {
-    "kk": "Орбұлақ шатқалы",
-    "ru": "Ущелье Орбұлақ",
-    "en": "The Orbulak Gorge"
-   },
-   "year": "1643",
-   "place": {
-    "kk": "Жетісу таулары",
-    "ru": "Горы Жетісу",
-    "en": "The mountains of Zhetysu"
-   },
-   "boss": {
-    "kk": "Алдыңғы шептің нояны",
-    "ru": "Нойон авангарда",
-    "en": "Vanguard Noyon"
-   },
-   "questions": [
-    "orb_q_year",
-    "orb_q_enemy",
-    "orb_q_tactic",
-    "orb_q_ally",
-    "orb_q_father",
-    "orb_q_nickname"
-   ],
-   "intro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "1643 жыл. Жетісу. Жоңғар әскері тау шатқалына бет алды.",
-      "ru": "1643 год. Жетісу. Джунгарское войско идёт к горному ущелью.",
-      "en": "The year 1643. Zhetysu. The Dzungar army marches toward a mountain gorge."
-     }
-    },
-    {
-     "speaker": "zhangir",
-     "text": {
-      "kk": "Сарбаз! Шатқалдан өтіп, алдыңғы шепті тоқтат. Біз ор қазып үлгереміз.",
-      "ru": "Сарбаз! Пройди ущелье и задержи авангард. Мы успеем вырыть окопы.",
-      "en": "Sarbaz! Go through the gorge and hold the vanguard. We will have time to dig trenches."
-     }
-    },
-    {
-     "speaker": "sarbaz",
-     "text": {
-      "kk": "Шатқалды бермейміз!",
-      "ru": "Ущелье не отдадим!",
-      "en": "We will not give up the gorge!"
-     }
-    }
-   ],
-   "gate": [
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Тыңдашы, балам: жау жақын. Алдымен осы күннің тарихын еске түсір.",
-      "ru": "Слышишь, балам: враг близко. Сперва вспомни историю этого дня.",
-      "en": "Listen, my child: the enemy is near. First recall the story of this day."
-     }
-    }
-   ],
-   "bossIntro": [
-    {
-     "speaker": "noyon",
-     "text": {
-      "kk": "Аз қолмен бүкіл әскерді тоқтатпақсыңдар ма?",
-      "ru": "Вы хотите остановить целое войско горсткой людей?",
-      "en": "You hope to stop a whole army with a handful of men?"
-     }
-    },
-    {
-     "speaker": "sarbaz",
-     "text": {
-      "kk": "Тау бізбен бірге.",
-      "ru": "Горы стоят вместе с нами.",
-      "en": "The mountains stand with us."
-     }
-    }
-   ],
-   "rage": {
-    "speaker": "noyon",
-    "text": {
-     "kk": "Маған! Қоршаңдар!",
-     "ru": "Ко мне! Окружайте!",
-     "en": "To me! Surround them!"
-    }
-   },
-   "outro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "Шатқал төтеп берді. Шешуші сәтте Жалаңтөс батырдың әскері көмекке келді.",
-      "ru": "Ущелье выстояло. В решающий момент на помощь пришло войско Жалантос батыра.",
-      "en": "The gorge held. At the decisive moment the army of Zhalantos Batyr came to help."
-     }
-    },
-    {
-     "speaker": "zhangir",
-     "text": {
-      "kk": "Жарайсың, сарбаз. Халық бұл күнді ұмытпайды.",
-      "ru": "Молодец, сарбаз. Народ не забудет этот день.",
-      "en": "Well done, sarbaz. The people will not forget this day."
-     }
-    }
-   ],
-   "pages": {
-    "p_orb_1": {
-     "title": {
-      "kk": "Салқам Жәңгір",
-      "ru": "Салқам Жәңгір",
-      "en": "Salqam Zhangir"
-     },
-     "text": {
-      "kk": "Жәңгір — Есім ханның ұлы, Тәуке ханның әкесі. Халық оны «Салқам Жәңгір» деп атаған.",
-      "ru": "Жангир — сын Есим хана и отец Тауке хана. Народ прозвал его «Салқам Жәңгір».",
-      "en": "Zhangir was the son of Yesim Khan and the father of Tauke Khan. The people called him \"Salqam Zhangir\"."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Казахское ханство в XVII в.» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_orb_2": {
-     "title": {
-      "kk": "Ор мен шатқал",
-      "ru": "Окоп и ущелье",
-      "en": "Trench and Gorge"
-     },
-     "text": {
-      "kk": "Жәңгір хан тар шатқалда ор қаздырып, бекініс жасады. Тар жерде жау өзінің сан басымдығын пайдалана алмады.",
-      "ru": "Жангир хан приказал вырыть окопы в узком ущелье. В тесноте враг не смог использовать численное превосходство.",
-      "en": "Zhangir Khan ordered trenches dug in a narrow gorge. In the tight space the enemy could not use its numbers."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Орбулакская битва» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_orb_3": {
-     "title": {
-      "kk": "Жалаңтөс батыр",
-      "ru": "Жалантос батыр",
-      "en": "Zhalantos Batyr"
-     },
-     "text": {
-      "kk": "Жалаңтөс батыр Самарқанды билеген. Самарқандтағы Регистан алаңындағы Шердор және Тіллә-Қари медреселері соның тұсында салынған.",
-      "ru": "Жалантос батыр правил Самаркандом. При нём на площади Регистан построили медресе Шердор и Тилля-Кари.",
-      "en": "Zhalantos Batyr ruled Samarkand. Under him the Sher-Dor and Tilla-Kari madrasas were built on Registan square."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Орбулакская битва» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_orb_4": {
-     "title": {
-      "kk": "Жоңғар хандығы",
-      "ru": "Джунгарское ханство",
-      "en": "The Dzungar Khanate"
-     },
-     "text": {
-      "kk": "Жоңғар хандығы 1635 жылы құрылды. Оның билеушісі Батыр қоңтайшы 1643 жылғы жорықты басқарды.",
-      "ru": "Джунгарское ханство образовалось в 1635 году. Его правитель Батур-хунтайджи возглавил поход 1643 года.",
-      "en": "The Dzungar Khanate was formed in 1635. Its ruler, Batur Khong Tayiji, led the campaign of 1643."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
-     "verified": false
-    }
-   }
-  },
-  "steppe": {
-   "title": {
-    "kk": "Сабалақ пен Шарыш",
-    "ru": "Сабалақ и Шарыш",
-    "en": "Sabalak and Sharysh"
-   },
-   "year": "XVIII",
-   "place": {
-    "kk": "Қазақ даласы",
-    "ru": "Казахская степь",
-    "en": "The Kazakh steppe"
-   },
-   "boss": {
-    "kk": "Шарыш",
-    "ru": "Шарыш",
-    "en": "Sharysh"
-   },
-   "questions": [
-    "aby_q_name",
-    "aby_q_sabalaq",
-    "aby_q_shout",
-    "aby_q_opponent",
-    "aby_q_years",
-    "aby_q_khan"
-   ],
-   "intro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "XVIII ғасыр. Әбілмансұр есімді жас жігіт Төле бидің ауылында өсті. Оны Сабалақ деп атады.",
-      "ru": "XVIII век. Юный Әбілмансұр вырос в ауле Төле би. Здесь его прозвали Сабалақ.",
-      "en": "The 18th century. Young Abilmansur grew up in Tole Bi's aul. Here he was nicknamed Sabalak."
-     }
-    },
-    {
-     "speaker": "tole",
-     "text": {
-      "kk": "Екі әскер бетпе-бет тұр, балам. Жолда жау күзеті бар.",
-      "ru": "Два войска стоят друг против друга, балам. На дороге — вражеские дозоры.",
-      "en": "Two armies face each other, my child. Enemy pickets hold the road."
-     }
-    },
-    {
-     "speaker": "sabalaq",
-     "text": {
-      "kk": "Мен өтемін, би-ата.",
-      "ru": "Я пройду, би-ата.",
-      "en": "I will get through, bi-ata."
-     }
-    }
-   ],
-   "gate": [
-    {
-     "speaker": "kaldan",
-     "text": {
-      "kk": "Бұл — менің ең мықты батырым Шарыш! Оны әлі ешкім жеңген емес!",
-      "ru": "Это мой лучший воин — Шарыш! Его ещё никто не побеждал!",
-      "en": "This is my best warrior, Sharysh! No one has ever beaten him!"
-     }
-    },
-    {
-     "speaker": "aksakal",
-     "text": {
-      "kk": "Жекпе-жек алдында өз тарихыңды еске ал, балам.",
-      "ru": "Перед поединком вспомни свою историю, балам.",
-      "en": "Before the duel, recall your own story, my child."
-     }
-    }
-   ],
-   "bossIntro": [
-    {
-     "speaker": "sharysh",
-     "text": {
-      "kk": "Менімен кім күш сынасады?",
-      "ru": "Кто померится со мной силой?",
-      "en": "Who will test his strength against me?"
-     }
-    },
-    {
-     "speaker": "sabalaq",
-     "text": {
-      "kk": "Мен! АБЫЛАЙ!",
-      "ru": "Я! АБЫЛАЙ!",
-      "en": "I will! ABYLAI!"
-     }
-    }
-   ],
-   "rage": {
-    "speaker": "sharysh",
-    "text": {
-     "kk": "Сен мықты екенсің, бала!",
-     "ru": "А ты силён, мальчик!",
-     "en": "You are strong, boy!"
-    }
-   },
-   "outro": [
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "Шарыш жеңілді. Сол күннен бастап халық жас батырды Абылай деп атады.",
-      "ru": "Шарыш побеждён. С того дня народ стал звать юного батыра Абылаем.",
-      "en": "Sharysh was defeated. From that day the people called the young batyr Abylai."
-     }
-    },
-    {
-     "speaker": "narrator",
-     "text": {
-      "kk": "1771 жылы Абылай хан болып сайланды.",
-      "ru": "В 1771 году Абылай был провозглашён ханом.",
-      "en": "In 1771 Abylai was proclaimed khan."
-     }
-    }
-   ],
-   "pages": {
-    "p_step_1": {
-     "title": {
-      "kk": "Төле би",
-      "ru": "Төле би",
-      "en": "Tole Bi"
-     },
-     "text": {
-      "kk": "Төле би — Ұлы жүздің атақты биі. Ол Қазыбек би және Әйтеке бимен бірге «Жеті жарғы» заңдар жинағын жасауға қатысқан.",
-      "ru": "Төле би — знаменитый бий Старшего жуза. Вместе с Казыбек би и Айтеке би он участвовал в создании свода законов «Жеті жарғы».",
-      "en": "Tole Bi was a famous biy of the Senior Zhuz. With Kazybek Bi and Aiteke Bi he took part in creating the code of laws \"Zheti Zhargy\"."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Жеті жарғы» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_step_2": {
-     "title": {
-      "kk": "Ақтабан шұбырынды",
-      "ru": "Ақтабан шұбырынды",
-      "en": "Aqtaban Shubyryndy"
-     },
-     "text": {
-      "kk": "1723 жылғы жоңғар шапқыншылығы халық жадында «Ақтабан шұбырынды, Алқакөл сұлама» деген атпен қалды.",
-      "ru": "Джунгарское нашествие 1723 года осталось в народной памяти под именем «Ақтабан шұбырынды, Алқакөл сұлама».",
-      "en": "The Dzungar invasion of 1723 stayed in the people's memory as \"Aqtaban shubyryndy, Alqakol sulama\" — the years of great distress."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_step_3": {
-     "title": {
-      "kk": "Аңырақай",
-      "ru": "Аныракай",
-      "en": "Anyrakai"
-     },
-     "text": {
-      "kk": "Аңырақай шайқасында үш жүздің жасақтары жоңғарларды бірге жеңді. Оқулықтарда көбіне 1729 жыл көрсетіледі, кей зерттеушілер 1730 жылды атайды.",
-      "ru": "В Аныракайской битве ополчения трёх жузов вместе победили джунгар. В учебниках чаще указан 1729 год, некоторые исследователи называют 1730-й.",
-      "en": "In the Battle of Anyrakai the militias of the three zhuzes defeated the Dzungars together. Textbooks usually give 1729; some scholars say 1730."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Казахско-джунгарские войны» — TODO(history): указать класс и §",
-     "verified": false
-    },
-    "p_step_4": {
-     "title": {
-      "kk": "Абылай — ұран",
-      "ru": "Абылай — боевой клич",
-      "en": "Abylai — a War Cry"
-     },
-     "text": {
-      "kk": "Аңыз бойынша, Әбілмансұр жекпе-жекке атасы Абылайдың есімін ұрандап шыққан. Осы есім онымен бірге тарихта қалды.",
-      "ru": "По преданию, Әбілмансұр вышел на поединок с именем своего деда Абылая на устах. С этим именем он и вошёл в историю.",
-      "en": "According to tradition, Abilmansur entered the duel shouting the name of his grandfather Abylai. Under that name he entered history."
-     },
-     "source": "Учебник «Қазақстан тарихы», раздел «Абылай хан» — TODO(history): указать класс и §",
-     "verified": false
-    }
-   }
-  }
- },
- "questions": {
-  "otr_q_year": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Моңғол шапқыншылығы",
-    "ru": "Монгольское нашествие",
-    "en": "The Mongol invasion"
-   },
-   "prompt": {
-    "kk": "«Отырар апаты» қай жылы болды?",
-    "ru": "В каком году произошла «Отрарская катастрофа»?",
-    "en": "In what year did the \"Otrar catastrophe\" happen?"
-   },
-   "options": [
-    {
-     "kk": "1218 жылы",
-     "ru": "1218 год",
-     "en": "1218"
-    },
-    {
-     "kk": "1206 жылы",
-     "ru": "1206 год",
-     "en": "1206"
-    },
-    {
-     "kk": "1465 жылы",
-     "ru": "1465 год",
-     "en": "1465"
-    },
-    {
-     "kk": "1643 жылы",
-     "ru": "1643 год",
-     "en": "1643"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Отырар апаты — 1218 жыл",
-    "ru": "Отрарская катастрофа — 1218 год",
-    "en": "Otrar catastrophe — 1218"
-   },
-   "explanation": {
-    "kk": "1218 жылы Отырарда Шыңғыс ханның сауда керуені ұсталып, көпестері өлтірілді. Бұл соғыстың басталуына себеп болды. 1206 — Шыңғыс ханның билікке келуі, 1465 — Қазақ хандығының құрылуы, 1643 — Орбұлақ шайқасы.",
-    "ru": "В 1218 году в Отраре задержали торговый караван Чингисхана и казнили купцов. Это стало поводом к войне. 1206 — провозглашение Чингисхана, 1465 — образование Казахского ханства, 1643 — Орбулакская битва.",
-    "en": "In 1218 Genghis Khan's trade caravan was seized in Otrar and its merchants were executed. This became the pretext for war. 1206 — Genghis Khan proclaimed, 1465 — the Kazakh Khanate founded, 1643 — the Battle of Orbulak."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-   "verified": false
-  },
-  "otr_q_leader": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Моңғол шапқыншылығы",
-    "ru": "Монгольское нашествие",
-    "en": "The Mongol invasion"
-   },
-   "prompt": {
-    "kk": "Отырар қорғанысын кім басқарды?",
-    "ru": "Кто возглавлял оборону Отрара?",
-    "en": "Who led the defence of Otrar?"
-   },
-   "options": [
-    {
-     "kk": "Қайыр хан",
-     "ru": "Қайыр хан",
-     "en": "Kayir Khan"
-    },
-    {
-     "kk": "Жәңгір хан",
-     "ru": "Жангир хан",
-     "en": "Zhangir Khan"
-    },
-    {
-     "kk": "Керей хан",
-     "ru": "Керей хан",
-     "en": "Kerei Khan"
-    },
-    {
-     "kk": "Тәуке хан",
-     "ru": "Тауке хан",
-     "en": "Tauke Khan"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Отырарды қорғаған — Қайыр хан",
-    "ru": "Отрар защищал Қайыр хан",
-    "en": "Kayir Khan defended Otrar"
-   },
-   "explanation": {
-    "kk": "Отырардың билеушісі Қайыр хан (Иналшық) қала қорғанысын басқарды. Керей, Жәңгір және Тәуке — кейінгі Қазақ хандығының хандары.",
-    "ru": "Оборону возглавлял правитель Отрара Қайыр хан (Иналчук). Керей, Жангир и Тауке — ханы более позднего Казахского ханства.",
-    "en": "The defence was led by Otrar's governor Kayir Khan (Inalchuq). Kerei, Zhangir and Tauke were khans of the later Kazakh Khanate."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-   "verified": false
-  },
-  "otr_q_sons": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Моңғол шапқыншылығы",
-    "ru": "Монгольское нашествие",
-    "en": "The Mongol invasion"
-   },
-   "prompt": {
-    "kk": "Отырар қоршауын Шыңғыс ханның қай ұлдары басқарды?",
-    "ru": "Какие сыновья Чингисхана руководили осадой Отрара?",
-    "en": "Which sons of Genghis Khan led the siege of Otrar?"
-   },
-   "options": [
-    {
-     "kk": "Шағатай мен Үгедей",
-     "ru": "Чагатай и Угедей",
-     "en": "Chagatai and Ögedei"
-    },
-    {
-     "kk": "Жошы мен Төле",
-     "ru": "Джучи и Толуй",
-     "en": "Jochi and Tolui"
-    },
-    {
-     "kk": "Батый мен Берке",
-     "ru": "Батый и Берке",
-     "en": "Batu and Berke"
-    },
-    {
-     "kk": "Керей мен Жәнібек",
-     "ru": "Керей и Жанибек",
-     "en": "Kerei and Zhanibek"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Отырарды Шағатай мен Үгедей қоршады",
-    "ru": "Отрар осаждали Чагатай и Угедей",
-    "en": "Chagatai and Ögedei besieged Otrar"
-   },
-   "explanation": {
-    "kk": "Отырарды Шағатай мен Үгедей бастаған жасақ қоршады. Жошы Сырдария бойындағы қалаларға аттанды. Батый мен Берке — Шыңғыс ханның немерелері, Керей мен Жәнібек — Қазақ хандығының негізін қалаушылар.",
-    "ru": "Отрар осаждали отряды Чагатая и Угедея. Джучи пошёл на города вдоль Сырдарьи. Батый и Берке — внуки Чингисхана, а Керей и Жанибек — основатели Казахского ханства.",
-    "en": "Otrar was besieged by the forces of Chagatai and Ögedei. Jochi marched on the cities along the Syr Darya. Batu and Berke were Genghis Khan's grandsons; Kerei and Zhanibek founded the Kazakh Khanate."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-   "verified": false
-  },
-  "otr_q_river": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Ортағасырлық қалалар",
-    "ru": "Средневековые города",
-    "en": "Medieval cities"
-   },
-   "prompt": {
-    "kk": "Отырар қай өзеннің бойындағы өңірде орналасқан?",
-    "ru": "В долине какой реки стоял Отрар?",
-    "en": "In the valley of which river did Otrar stand?"
-   },
-   "options": [
-    {
-     "kk": "Сырдария",
-     "ru": "Сырдарья",
-     "en": "Syr Darya"
-    },
-    {
-     "kk": "Ертіс",
-     "ru": "Иртыш",
-     "en": "Irtysh"
-    },
-    {
-     "kk": "Жайық",
-     "ru": "Урал (Жайық)",
-     "en": "Ural (Zhaiyk)"
-    },
-    {
-     "kk": "Іле",
-     "ru": "Или",
-     "en": "Ili"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Отырар — Сырдария өңіріндегі қала",
-    "ru": "Отрар — город в долине Сырдарьи",
-    "en": "Otrar was a city of the Syr Darya valley"
-   },
-   "explanation": {
-    "kk": "Отырар Сырдария өңірінде, Арыс өзені Сырдарияға құятын жерге жақын тұрған. Қала Ұлы Жібек жолындағы ірі сауда орталығы болды.",
-    "ru": "Отрар стоял в долине Сырдарьи, недалеко от впадения в неё реки Арыс. Город был крупным торговым центром на Великом Шёлковом пути.",
-    "en": "Otrar stood in the Syr Darya valley, near the mouth of the Arys river. The city was a major trade centre on the Great Silk Road."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Средневековые города Казахстана» — TODO(history): указать класс и §",
-   "verified": false
-  },
-  "otr_q_farabi": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Ортағасырлық мәдениет",
-    "ru": "Средневековая культура",
-    "en": "Medieval culture"
-   },
-   "prompt": {
-    "kk": "Отырар (Фараб) өңірінде қай ұлы ғалым дүниеге келген?",
-    "ru": "Какой великий учёный родился в округе Отрара (Фараба)?",
-    "en": "Which great scholar was born in the Otrar (Farab) region?"
-   },
-   "options": [
-    {
-     "kk": "Әбу Насыр әл-Фараби",
-     "ru": "Абу Наср аль-Фараби",
-     "en": "Abu Nasr al-Farabi"
-    },
-    {
-     "kk": "Шоқан Уәлиханов",
-     "ru": "Чокан Валиханов",
-     "en": "Shoqan Walikhanov"
-    },
-    {
-     "kk": "Қожа Ахмет Ясауи",
-     "ru": "Ходжа Ахмет Ясауи",
-     "en": "Khoja Ahmed Yasawi"
-    },
-    {
-     "kk": "Ахмет Байтұрсынұлы",
-     "ru": "Ахмет Байтұрсынұлы",
-     "en": "Akhmet Baitursynuly"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Әл-Фарабидің отаны — Фараб (Отырар)",
-    "ru": "Родина аль-Фараби — Фараб (Отрар)",
-    "en": "Al-Farabi's homeland was Farab (Otrar)"
-   },
-   "explanation": {
-    "kk": "Әбу Насыр әл-Фараби Фараб (Отырар) өңірінде туған. Оны Аристотельден кейінгі «Екінші ұстаз» деп атаған. Ясауи — Түркістанмен байланысты сопы ақын, Уәлиханов пен Байтұрсынұлы — XIX–XX ғасыр қайраткерлері.",
-    "ru": "Абу Наср аль-Фараби родился в округе Фараба (Отрара). Его называли «Вторым учителем» после Аристотеля. Ясауи — суфийский поэт, связанный с Туркестаном, а Валиханов и Байтұрсынұлы жили в XIX–XX веках.",
-    "en": "Abu Nasr al-Farabi was born in the Farab (Otrar) region. He was called the \"Second Teacher\" after Aristotle. Yasawi was a Sufi poet tied to Turkistan; Walikhanov and Baitursynuly lived in the 19th–20th centuries."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Культура раннего средневековья» — TODO(history): указать класс и §",
-   "verified": false
-  },
-  "otr_q_state": {
-   "speaker": "aksakal",
-   "entTopic": {
-    "kk": "Моңғол шапқыншылығы",
-    "ru": "Монгольское нашествие",
-    "en": "The Mongol invasion"
-   },
-   "prompt": {
-    "kk": "Моңғол шапқыншылығы қарсаңында Отырар қай мемлекеттің құрамында болды?",
-    "ru": "В состав какого государства входил Отрар накануне монгольского нашествия?",
-    "en": "Which state did Otrar belong to on the eve of the Mongol invasion?"
-   },
-   "options": [
-    {
-     "kk": "Хорезмшахтар мемлекеті",
-     "ru": "Государство Хорезмшахов",
-     "en": "The Khwarazmian state"
-    },
-    {
-     "kk": "Қазақ хандығы",
-     "ru": "Казахское ханство",
-     "en": "The Kazakh Khanate"
-    },
-    {
-     "kk": "Жоңғар хандығы",
-     "ru": "Джунгарское ханство",
-     "en": "The Dzungar Khanate"
-    },
-    {
-     "kk": "Батыс Түрік қағанаты",
-     "ru": "Западно-Тюркский каганат",
-     "en": "The Western Turkic Khaganate"
-    }
-   ],
-   "correct": 0,
-   "fact": {
-    "kk": "Отырар Хорезмшахтар мемлекетіне қараған",
-    "ru": "Отрар входил в государство Хорезмшахов",
-    "en": "Otrar belonged to the Khwarazmian state"
-   },
-   "explanation": {
-    "kk": "Ол кезде Отырар Хорезмшах Мұхаммедтің билігінде болды. Батыс Түрік қағанаты одан бірнеше ғасыр бұрын, ал Қазақ және Жоңғар хандықтары кейін пайда болды.",
-    "ru": "В то время Отрар подчинялся хорезмшаху Мухаммеду. Западно-Тюркский каганат существовал на несколько веков раньше, а Казахское и Джунгарское ханства возникли позже.",
-    "en": "At that time Otrar was ruled by Khwarazmshah Muhammad. The Western Turkic Khaganate existed centuries earlier, and the Kazakh and Dzungar Khanates arose later."
-   },
-   "source": "Учебник «Қазақстан тарихы», раздел «Монгольское нашествие на территорию Казахстана» — TODO(history): указать класс и §",
-   "verified": false
-  }
- }
 }

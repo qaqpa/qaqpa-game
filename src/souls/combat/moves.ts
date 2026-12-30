@@ -46,6 +46,7 @@ export const MOVES = {
   heavy: { clip: 'heavy', dur: 1.05, step: [0.34, 0.52, 1.35], hits: [{ at: [0.42, 0.57], dmg: 2.1, range: 2.35, arc: arc(140) }] },
   dashAttack: { clip: 'dashAttack', dur: 0.95, step: [0.08, 0.5, 2.7], hits: [{ at: [0.38, 0.58], dmg: 1.4, range: 2.3, arc: arc(80) }] },
   riposte: { clip: 'riposte', dur: 1.15, step: [0.25, 0.42, 0.55], hits: [{ at: [0.38, 0.5], dmg: 5.2, range: 2.8, arc: arc(120), heavy: true }] },
+  art: { clip: 'art', dur: 1.5, hits: [{ at: [0.52, 0.62], dmg: 3, range: 0, arc: 0, aoe: 4.8, knock: true, heavy: true }] },
   // ── воины ──
   cut: { clip: 'light1', dur: 1.35, step: [0.3, 0.48, 1.0], track: 0.34, hits: [{ at: [0.4, 0.54], dmg: 1, range: 2.1, arc: arc(130) }], from: 0, to: 2.6, weight: 3 },
   cut2: { clip: 'light1', dur: 1.2, step: [0.3, 0.48, 1.0], track: 0.34, hits: [{ at: [0.4, 0.54], dmg: 0.9, range: 2.1, arc: arc(130) }], from: 0, to: 2.6, weight: 2, next: ['cut2b'] },

@@ -4,13 +4,13 @@ import { SOULS } from '../config';
 import { tracker } from '../face/FaceTracker';
 import { input } from './InputManager';
 
-export type Action = 'light' | 'heavy' | 'roll' | 'parry' | 'heal' | 'lock' | 'interact' | 'pause';
+export type Action = 'light' | 'heavy' | 'roll' | 'parry' | 'heal' | 'art' | 'lock' | 'interact' | 'pause';
 
 const KEY: Record<string, Action> = {
-  KeyJ: 'light', KeyK: 'heavy', Space: 'roll', KeyF: 'parry', KeyR: 'heal', KeyQ: 'lock', Tab: 'lock', KeyE: 'interact', Enter: 'interact', Escape: 'pause',
+  KeyJ: 'light', KeyK: 'heavy', Space: 'roll', KeyF: 'parry', KeyR: 'heal', KeyX: 'art', KeyL: 'art', KeyQ: 'lock', Tab: 'lock', KeyE: 'interact', Enter: 'interact', Escape: 'pause',
 };
 /** кнопка геймпада → команда (раскладка Xbox) */
-const PAD: Record<number, Action> = { 5: 'light', 7: 'heavy', 1: 'roll', 6: 'parry', 2: 'heal', 11: 'lock', 0: 'interact', 9: 'pause' };
+const PAD: Record<number, Action> = { 5: 'light', 7: 'heavy', 1: 'roll', 6: 'parry', 2: 'heal', 3: 'art', 11: 'lock', 0: 'interact', 9: 'pause' };
 
 class SoulsInput {
   private queue = new Map<Action, number>();
@@ -179,7 +179,7 @@ class SoulsInput {
   }
 
   get sprint() {
-    return this.codes.has('ShiftLeft') || this.codes.has('ShiftRight') || this.touchHold.has('sprint') || !!this.pad[10] || !!this.pad[3];
+    return this.codes.has('ShiftLeft') || this.codes.has('ShiftRight') || this.touchHold.has('sprint') || !!this.pad[10];
   }
 
   /** Держит ли игрок тяжёлый удар (заряд) */

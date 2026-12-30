@@ -1,0 +1,407 @@
+{
+  "id": "turkiye",
+  "name": { "kk": "Түркия", "ru": "Турция", "en": "Türkiye" },
+  "blurb": { "kk": "Анадолыға келуден Дунай жағасына дейін", "ru": "От прихода в Анатолию до берегов Дуная", "en": "From the coming to Anatolia to the banks of the Danube" },
+  "speakers": {
+    "alparslan": { "kk": "Алып Арслан сұлтан", "ru": "Султан Алп-Арслан", "en": "Sultan Alp Arslan" },
+    "mehmed": { "kk": "Мехмед II Фатих", "ru": "Мехмед II Фатих", "en": "Mehmed II the Conqueror" },
+    "suleiman": { "kk": "Сүлеймен сұлтан", "ru": "Султан Сулейман", "en": "Sultan Suleiman" }
+  },
+  "chapters": {
+    "manzikert": {
+      "title": { "kk": "Манзикерт", "ru": "Манцикерт", "en": "Manzikert" },
+      "year": "1071",
+      "place": { "kk": "Ван көлінің маңы", "ru": "Близ озера Ван", "en": "Near Lake Van" },
+      "boss": { "kk": "Император сақшыларының қолбасшысы", "ru": "Командир императорской гвардии", "en": "Imperial Guard Commander" },
+      "questions": [
+        "manzikert_q1",
+        "manzikert_q2",
+        "manzikert_q3",
+        "manzikert_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1071 жыл. Византия императоры IV Роман Диоген үлкен әскермен шығысқа келді.", "ru": "1071 год. Византийский император Роман IV Диоген привёл на восток большое войско.", "en": "1071. The Byzantine emperor Romanos IV Diogenes has brought a great army east." }
+        },
+        {
+          "speaker": "alparslan",
+          "text": { "kk": "Атты садақшылар шегініп, жауды соңынан ертеді. Сен жолды аш!", "ru": "Конные лучники отступят и увлекут врага за собой. Ты расчисти путь!", "en": "The horse archers will fall back and draw the enemy on. You clear the way!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Империя шегінбейді.", "ru": "Империя не отступает.", "en": "The Empire does not retreat." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Дала өзінікін біледі.", "ru": "Степь знает своё дело.", "en": "The steppe knows its craft." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Сақшылар, сапқа!", "ru": "Гвардия, в строй!", "en": "Guard, form up!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Кешке қарай византия сапы ыдырап, император тұтқынға түсті. Алып Арслан оны құрметпен қабылдап, босатып жіберді.", "ru": "К вечеру византийский строй распался, император попал в плен. Алп-Арслан принял его с почётом и отпустил.", "en": "By evening the Byzantine line had broken and the emperor was captured. Alp Arslan received him with honour and set him free." }
+        },
+        {
+          "speaker": "alparslan",
+          "text": { "kk": "Анадолының қақпасы ашылды.", "ru": "Ворота Анатолии открыты.", "en": "The gates of Anatolia are open." }
+        }
+      ],
+      "pages": {
+        "manzikert_p1": {
+          "title": { "kk": "Селжұқтар", "ru": "Сельджуки", "en": "The Seljuks" },
+          "text": { "kk": "Селжұқтар — оғыз түріктерінің әулеті. Олардың ата-бабасы Селжұқ Сырдария бойындағы Жент қаласында тұрған.", "ru": "Сельджуки — династия тюрков-огузов. Их предок Сельджук жил в городе Дженд на Сырдарье.", "en": "The Seljuks were a dynasty of Oghuz Turks. Their ancestor Seljuk lived in the city of Jand on the Syr Darya." },
+          "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+          "verified": false
+        },
+        "manzikert_p2": {
+          "title": { "kk": "Жалған шегініс", "ru": "Ложное отступление", "en": "The Feigned Retreat" },
+          "text": { "kk": "Атты садақшылар әдейі шегініп, жауды созып алып, екі қанатынан қоршайтын. Бұл — дала халықтарының ежелгі әдісі.", "ru": "Конные лучники нарочно отступали, растягивали строй врага и охватывали его с флангов. Это древний приём степных народов.", "en": "Horse archers fell back on purpose, stretched the enemy line and closed in on its flanks. It is an ancient tactic of the steppe peoples." },
+          "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+          "verified": false
+        },
+        "manzikert_p3": {
+          "title": { "kk": "Анадолы", "ru": "Анатолия", "en": "Anatolia" },
+          "text": { "kk": "Манзикерттен кейін түрік тайпалары Анадолыға қоныстана бастады.", "ru": "После Манцикерта тюркские племена начали расселяться в Анатолии.", "en": "After Manzikert Turkic tribes began to settle in Anatolia." },
+          "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+          "verified": false
+        }
+      }
+    },
+    "constantinople": {
+      "title": { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The Conquest of Constantinople" },
+      "year": "1453",
+      "place": { "kk": "Босфор жағасы", "ru": "Берег Босфора", "en": "The shore of the Bosporus" },
+      "boss": { "kk": "Қабырға қорғаушыларының қолбасшысы", "ru": "Командир защитников стен", "en": "Commander of the Wall’s Defenders" },
+      "questions": [
+        "constantinople_q1",
+        "constantinople_q2",
+        "constantinople_q3",
+        "constantinople_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1453 жылғы мамыр. Қоршаудың елу үшінші күні. Қабырғадан саңылау ашылды.", "ru": "Май 1453 года. Пятьдесят третий день осады. В стене появилась брешь.", "en": "May 1453. The fifty-third day of the siege. There is a breach in the wall." }
+        },
+        {
+          "speaker": "mehmed",
+          "text": { "kk": "Таң атқанша қаланың жүрегіне жет!", "ru": "Дойди до сердца города, пока не рассвело!", "en": "Reach the heart of the city before dawn!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Бұл қабырға мың жыл тұрды.", "ru": "Эти стены стояли тысячу лет.", "en": "These walls have stood a thousand years." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Бүгін жаңа дәуір басталады.", "ru": "Сегодня начинается новая эпоха.", "en": "Today a new age begins." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Қабырғаны бермеңдер!", "ru": "Держать стену!", "en": "Hold the wall!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1453 жылғы 29 мамырда қала алынды. Қорғаушылар соңына дейін ерлікпен шайқасты, император XI Константин қаза тапты.", "ru": "29 мая 1453 года город был взят. Защитники мужественно сражались до конца, император Константин XI погиб.", "en": "On 29 May 1453 the city was taken. The defenders fought bravely to the end, and Emperor Constantine XI fell." }
+        },
+        {
+          "speaker": "mehmed",
+          "text": { "kk": "Енді бұл — біздің астанамыз.", "ru": "Теперь это наша столица.", "en": "Now this is our capital." }
+        }
+      ],
+      "pages": {
+        "constantinople_p1": {
+          "title": { "kk": "Құрғақпен жүзген кемелер", "ru": "Корабли посуху", "en": "Ships over Land" },
+          "text": { "kk": "Мүйіз шығанағының кіреберісі шынжырмен жабылды. Мехмед II кемелерін майланған бөренелермен құрлық арқылы сүйретіп өткізді.", "ru": "Вход в бухту Золотой Рог перекрыла цепь. Мехмед II приказал перетащить корабли по суше, по смазанным брёвнам.", "en": "A chain closed the entrance to the Golden Horn. Mehmed II had ships dragged overland on greased logs." },
+          "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+          "verified": false
+        },
+        "constantinople_p2": {
+          "title": { "kk": "Алып зеңбірек", "ru": "Огромная пушка", "en": "The Great Cannon" },
+          "text": { "kk": "Мехмед II үшін шебер Орбан алып зеңбіректер құйды. Олар қала қабырғаларын апталап атқылады.", "ru": "Мастер Орбан отлил для Мехмеда II огромные пушки. Они неделями били по стенам города.", "en": "The master Orban cast huge cannons for Mehmed II. They battered the city walls for weeks." },
+          "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+          "verified": false
+        },
+        "constantinople_p3": {
+          "title": { "kk": "Фатих", "ru": "Фатих", "en": "Fatih" },
+          "text": { "kk": "Қаланы алғанда Мехмед II-ге 21 жас еді. Ол «Фатих», яғни «Жеңімпаз» атанды.", "ru": "Когда город был взят, Мехмеду II был 21 год. Его прозвали «Фатих» — «Завоеватель».", "en": "Mehmed II was 21 when the city was taken. He became known as “Fatih”, the Conqueror." },
+          "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+          "verified": false
+        }
+      }
+    },
+    "mohacs": {
+      "title": { "kk": "Мохач", "ru": "Мохач", "en": "Mohács" },
+      "year": "1526",
+      "place": { "kk": "Дунай жазығы", "ru": "Равнина у Дуная", "en": "The plain by the Danube" },
+      "boss": { "kk": "Корольдік рыцарьлардың қолбасшысы", "ru": "Командир королевских рыцарей", "en": "Commander of the Royal Knights" },
+      "questions": [
+        "mohacs_q1",
+        "mohacs_q2",
+        "mohacs_q3",
+        "mohacs_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1526 жылғы тамыз. Жаңбырдан кейін Дунай маңындағы жазық батпаққа айналды.", "ru": "Август 1526 года. После дождей равнина у Дуная стала болотом.", "en": "August 1526. After the rains the plain by the Danube has turned to marsh." }
+        },
+        {
+          "speaker": "suleiman",
+          "text": { "kk": "Ауыр атты әскер шабуылға шығады. Зеңбіректерге дейін жетіп үлгер!", "ru": "Тяжёлая конница пойдёт в атаку. Успей дойти до пушек!", "en": "Their heavy cavalry will charge. Get to the cannons in time!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Біз корольдің туын қорғаймыз!", "ru": "Мы защищаем знамя короля!", "en": "We defend the king’s banner!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Батылдықтарыңа құрмет. Бірақ жол — біздікі.", "ru": "Почёт вашей храбрости. Но дорога наша.", "en": "Honour to your courage. But the road is ours." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Король үшін, алға!", "ru": "За короля, вперёд!", "en": "For the king, forward!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Рыцарьлардың батыл шабуылы зеңбірек пен мылтық оғына тап болды. Шайқас бірнеше сағатта аяқталды. Король II Лайош қаза тапты.", "ru": "Смелая атака рыцарей разбилась об огонь пушек и ружей. Битва закончилась за несколько часов. Король Лайош II погиб.", "en": "The knights’ brave charge broke against cannon and musket fire. The battle ended within hours. King Louis II was killed." }
+        },
+        {
+          "speaker": "suleiman",
+          "text": { "kk": "Ерлікті екі жақ та есте сақтасын.", "ru": "Пусть обе стороны помнят о доблести.", "en": "Let both sides remember this valour." }
+        }
+      ],
+      "pages": {
+        "mohacs_p1": {
+          "title": { "kk": "Жаңашарлар", "ru": "Янычары", "en": "The Janissaries" },
+          "text": { "kk": "Жаңашарлар — Осман әскерінің тұрақты жаяу әскері. Мохачта олар мылтықпен қаруланған.", "ru": "Янычары — постоянная пехота османской армии. При Мохаче они сражались с ружьями.", "en": "The Janissaries were the standing infantry of the Ottoman army. At Mohács they fought with muskets." },
+          "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+          "verified": false
+        },
+        "mohacs_p2": {
+          "title": { "kk": "Заң шығарушы", "ru": "Законодатель", "en": "The Lawgiver" },
+          "text": { "kk": "I Сүлейменді Еуропада «Ұлы», ал түріктер «Кануни» — «Заң шығарушы» деп атады. Ол 1520–1566 жылдары билік етті.", "ru": "В Европе Сулеймана I звали «Великолепным», а турки — «Кануни», «Законодателем». Он правил в 1520–1566 годах.", "en": "Europeans called Suleiman I “the Magnificent”, and the Turks “Kanuni”, the Lawgiver. He ruled from 1520 to 1566." },
+          "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+          "verified": false
+        },
+        "mohacs_p3": {
+          "title": { "kk": "Мохачтан кейін", "ru": "После Мохача", "en": "After Mohács" },
+          "text": { "kk": "Венгрия кейін бірнеше бөлікке бөлінді. Венгрлер үшін Мохач — ұлттық қайғы күні.", "ru": "Венгрия позже была разделена на части. Для венгров Мохач остаётся днём национальной скорби.", "en": "Hungary was later divided. For Hungarians Mohács remains a day of national mourning." },
+          "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "manzikert_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Манзикерт", "ru": "Манцикерт", "en": "Manzikert" },
+      "prompt": { "kk": "Манзикерт шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Манцикерте?", "en": "When was the Battle of Manzikert?" },
+      "options": [
+        { "kk": "1071 жылы", "ru": "1071 год", "en": "1071" },
+        { "kk": "1453 жылы", "ru": "1453 год", "en": "1453" },
+        { "kk": "1187 жылы", "ru": "1187 год", "en": "1187" },
+        { "kk": "1219 жылы", "ru": "1219 год", "en": "1219" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Манзикерт — 1071 жыл", "ru": "Манцикерт — 1071 год", "en": "Manzikert — 1071" },
+      "explanation": { "kk": "1187 — Хаттин, 1219 — Отырар қоршауының басталуы, 1453 — Константинопольдің алынуы.", "ru": "1187 — Хаттин, 1219 — начало осады Отрара, 1453 — взятие Константинополя.", "en": "1187 is Hattin, 1219 the start of the siege of Otrar, 1453 the fall of Constantinople." },
+      "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+      "verified": false
+    },
+    "manzikert_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Манзикерт", "ru": "Манцикерт", "en": "Manzikert" },
+      "prompt": { "kk": "Селжұқ әскерін кім басқарды?", "ru": "Кто командовал сельджукским войском?", "en": "Who commanded the Seljuk army?" },
+      "options": [
+        { "kk": "Алып Арслан", "ru": "Алп-Арслан", "en": "Alp Arslan" },
+        { "kk": "Осман I", "ru": "Осман I", "en": "Osman I" },
+        { "kk": "Мехмед II", "ru": "Мехмед II", "en": "Mehmed II" },
+        { "kk": "Баязид I", "ru": "Баязид I", "en": "Bayezid I" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Алып Арслан — селжұқ сұлтаны", "ru": "Алп-Арслан — султан Сельджуков", "en": "Alp Arslan, the Seljuk sultan" },
+      "explanation": { "kk": "Осман, Баязид және Мехмед — кейінгі Осман әулетінің билеушілері.", "ru": "Осман, Баязид и Мехмед — правители более поздней Османской династии.", "en": "Osman, Bayezid and Mehmed ruled the later Ottoman dynasty." },
+      "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+      "verified": false
+    },
+    "manzikert_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Манзикерт", "ru": "Манцикерт", "en": "Manzikert" },
+      "prompt": { "kk": "Тұтқынға түскен византия императоры кім?", "ru": "Какой византийский император попал в плен?", "en": "Which Byzantine emperor was captured?" },
+      "options": [
+        { "kk": "IV Роман Диоген", "ru": "Роман IV Диоген", "en": "Romanos IV Diogenes" },
+        { "kk": "I Юстиниан", "ru": "Юстиниан I", "en": "Justinian I" },
+        { "kk": "XI Константин", "ru": "Константин XI", "en": "Constantine XI" },
+        { "kk": "I Ираклий", "ru": "Ираклий I", "en": "Heraclius" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "IV Роман Диоген тұтқынға түсті", "ru": "В плен попал Роман IV Диоген", "en": "Romanos IV Diogenes was captured" },
+      "explanation": { "kk": "XI Константин — соңғы император (1453).", "ru": "Константин XI — последний император (1453).", "en": "Constantine XI was the last emperor (1453)." },
+      "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+      "verified": false
+    },
+    "manzikert_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Манзикерт", "ru": "Манцикерт", "en": "Manzikert" },
+      "prompt": { "kk": "Манзикерт жеңісінің басты салдары қандай?", "ru": "Каково главное последствие победы при Манцикерте?", "en": "What was the main result of the victory?" },
+      "options": [
+        { "kk": "Түріктер Анадолыға қоныстана бастады", "ru": "Тюрки начали расселяться в Анатолии", "en": "Turks began to settle in Anatolia" },
+        { "kk": "Византия империясы бірден құлады", "ru": "Византия сразу пала", "en": "Byzantium fell at once" },
+        { "kk": "Селжұқтар Египетті алды", "ru": "Сельджуки взяли Египет", "en": "The Seljuks took Egypt" },
+        { "kk": "Крест жорықтары тоқтады", "ru": "Прекратились крестовые походы", "en": "The Crusades ended" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Анадолы түріктер үшін ашылды", "ru": "Анатолия открылась для тюрков", "en": "Anatolia was opened to the Turks" },
+      "explanation": { "kk": "Византия тағы төрт ғасырға жуық өмір сүрді, ал крест жорықтары 1096 жылы ғана басталды.", "ru": "Византия просуществовала ещё почти четыре века, а крестовые походы начались только в 1096 году.", "en": "Byzantium lived on for almost four centuries, and the Crusades began only in 1096." },
+      "source": "Encyclopaedia Britannica, «Battle of Manzikert»; TDV İslâm Ansiklopedisi, «Malazgirt Muharebesi»",
+      "verified": false
+    },
+    "constantinople_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The Conquest of Constantinople" },
+      "prompt": { "kk": "Константинополь қай жылы алынды?", "ru": "В каком году был взят Константинополь?", "en": "When was Constantinople taken?" },
+      "options": [
+        { "kk": "1453 жылы", "ru": "1453 год", "en": "1453" },
+        { "kk": "1071 жылы", "ru": "1071 год", "en": "1071" },
+        { "kk": "1526 жылы", "ru": "1526 год", "en": "1526" },
+        { "kk": "1204 жылы", "ru": "1204 год", "en": "1204" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Константинополь — 1453 жыл", "ru": "Константинополь — 1453 год", "en": "Constantinople — 1453" },
+      "explanation": { "kk": "1204 жылы қаланы крест жорығына шыққандар алған, 1526 — Мохач.", "ru": "В 1204 году город захватили крестоносцы, 1526 — Мохач.", "en": "In 1204 the city was taken by crusaders; 1526 is Mohács." },
+      "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+      "verified": false
+    },
+    "constantinople_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The Conquest of Constantinople" },
+      "prompt": { "kk": "Осман әскерін кім басқарды?", "ru": "Кто командовал османским войском?", "en": "Who led the Ottoman army?" },
+      "options": [
+        { "kk": "Мехмед II", "ru": "Мехмед II", "en": "Mehmed II" },
+        { "kk": "I Сүлеймен", "ru": "Сулейман I", "en": "Suleiman I" },
+        { "kk": "Алып Арслан", "ru": "Алп-Арслан", "en": "Alp Arslan" },
+        { "kk": "I Селим", "ru": "Селим I", "en": "Selim I" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Мехмед II Фатих", "ru": "Мехмед II Фатих", "en": "Mehmed II the Conqueror" },
+      "explanation": { "kk": "Селим мен Сүлеймен XVI ғасырда билік етті.", "ru": "Селим и Сулейман правили в XVI веке.", "en": "Selim and Suleiman ruled in the 16th century." },
+      "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+      "verified": false
+    },
+    "constantinople_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The Conquest of Constantinople" },
+      "prompt": { "kk": "Осман кемелері Мүйіз шығанағына қалай кірді?", "ru": "Как османские корабли попали в бухту Золотой Рог?", "en": "How did Ottoman ships get into the Golden Horn?" },
+      "options": [
+        { "kk": "Құрлық арқылы сүйретілді", "ru": "Их перетащили по суше", "en": "They were dragged overland" },
+        { "kk": "Шынжырды балқытты", "ru": "Цепь расплавили", "en": "The chain was melted" },
+        { "kk": "Жерасты арнасымен", "ru": "По подземному каналу", "en": "Through an underground canal" },
+        { "kk": "Түнде шынжырдың астынан жүзді", "ru": "Прошли ночью под цепью", "en": "They sailed under the chain at night" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Кемелер құрғақпен өтті", "ru": "Корабли прошли посуху", "en": "The ships went over land" },
+      "explanation": { "kk": "Кемелерді майланған бөренелермен төбеден асырды.", "ru": "Корабли перекатили через холм по смазанным брёвнам.", "en": "The ships were rolled over a hill on greased logs." },
+      "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+      "verified": false
+    },
+    "constantinople_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Константинопольдің алынуы", "ru": "Взятие Константинополя", "en": "The Conquest of Constantinople" },
+      "prompt": { "kk": "1453 жылы қай мемлекет өмір сүруін тоқтатты?", "ru": "Какое государство прекратило существование в 1453 году?", "en": "Which state came to an end in 1453?" },
+      "options": [
+        { "kk": "Византия империясы", "ru": "Византийская империя", "en": "The Byzantine Empire" },
+        { "kk": "Алтын Орда", "ru": "Золотая Орда", "en": "The Golden Horde" },
+        { "kk": "Франк мемлекеті", "ru": "Франкское государство", "en": "The Frankish kingdom" },
+        { "kk": "Ахемен державасы", "ru": "Держава Ахеменидов", "en": "The Achaemenid Empire" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Византия — мың жылдық империя", "ru": "Византия — тысячелетняя империя", "en": "Byzantium, a thousand-year empire" },
+      "explanation": { "kk": "Қала Осман мемлекетінің астанасына айналды; бүгінгі атауы — Стамбұл.", "ru": "Город стал столицей Османского государства; сегодня это Стамбул.", "en": "The city became the Ottoman capital; today it is Istanbul." },
+      "source": "Encyclopaedia Britannica, «Fall of Constantinople»; TDV İslâm Ansiklopedisi, «İstanbul’un Fethi»",
+      "verified": false
+    },
+    "mohacs_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Мохач", "ru": "Мохач", "en": "Mohács" },
+      "prompt": { "kk": "Мохач шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Мохаче?", "en": "When was the Battle of Mohács?" },
+      "options": [
+        { "kk": "1526 жылы", "ru": "1526 год", "en": "1526" },
+        { "kk": "1453 жылы", "ru": "1453 год", "en": "1453" },
+        { "kk": "1600 жылы", "ru": "1600 год", "en": "1600" },
+        { "kk": "1465 жылы", "ru": "1465 год", "en": "1465" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Мохач — 1526 жыл", "ru": "Мохач — 1526 год", "en": "Mohács — 1526" },
+      "explanation": { "kk": "1465 — Қазақ хандығының құрылуы, 1600 — Секигахара.", "ru": "1465 — образование Казахского ханства, 1600 — Сэкигахара.", "en": "1465 is the founding of the Kazakh Khanate, 1600 is Sekigahara." },
+      "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+      "verified": false
+    },
+    "mohacs_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Мохач", "ru": "Мохач", "en": "Mohács" },
+      "prompt": { "kk": "Мохачта Осман әскерін қай сұлтан басқарды?", "ru": "Какой султан командовал при Мохаче?", "en": "Which sultan commanded at Mohács?" },
+      "options": [
+        { "kk": "I Сүлеймен", "ru": "Сулейман I", "en": "Suleiman I" },
+        { "kk": "Мехмед II", "ru": "Мехмед II", "en": "Mehmed II" },
+        { "kk": "Осман I", "ru": "Осман I", "en": "Osman I" },
+        { "kk": "Баязид I", "ru": "Баязид I", "en": "Bayezid I" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "I Сүлеймен Кануни", "ru": "Сулейман I Кануни", "en": "Suleiman I the Magnificent" },
+      "explanation": { "kk": "Ол 1520 жылдан 1566 жылға дейін билік етті.", "ru": "Он правил с 1520 по 1566 год.", "en": "He ruled from 1520 to 1566." },
+      "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+      "verified": false
+    },
+    "mohacs_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Мохач", "ru": "Мохач", "en": "Mohács" },
+      "prompt": { "kk": "«Кануни» деген лақап ат нені білдіреді?", "ru": "Что означает прозвище «Кануни»?", "en": "What does the title “Kanuni” mean?" },
+      "options": [
+        { "kk": "Заң шығарушы", "ru": "Законодатель", "en": "The Lawgiver" },
+        { "kk": "Жеңімпаз", "ru": "Завоеватель", "en": "The Conqueror" },
+        { "kk": "Найзағай", "ru": "Молниеносный", "en": "The Thunderbolt" },
+        { "kk": "Теңізші", "ru": "Мореплаватель", "en": "The Seafarer" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Кануни — «Заң шығарушы»", "ru": "Кануни — «Законодатель»", "en": "Kanuni means “the Lawgiver”" },
+      "explanation": { "kk": "«Фатих» («Жеңімпаз») — Мехмед II, «Йылдырым» («Найзағай») — Баязид I.", "ru": "«Фатих» («Завоеватель») — Мехмед II, «Йылдырым» («Молниеносный») — Баязид I.", "en": "“Fatih” (Conqueror) was Mehmed II, “Yıldırım” (Thunderbolt) was Bayezid I." },
+      "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+      "verified": false
+    },
+    "mohacs_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Мохач", "ru": "Мохач", "en": "Mohács" },
+      "prompt": { "kk": "Осман әскеріне жеңіске жетуге не көмектесті?", "ru": "Что помогло османскому войску победить?", "en": "What helped the Ottoman army win?" },
+      "options": [
+        { "kk": "Зеңбіректер мен мылтықтар", "ru": "Пушки и ружья", "en": "Cannons and muskets" },
+        { "kk": "Соғыс пілдері", "ru": "Боевые слоны", "en": "War elephants" },
+        { "kk": "Қысқы аяз", "ru": "Зимний мороз", "en": "Winter frost" },
+        { "kk": "Теңіз флоты", "ru": "Морской флот", "en": "A naval fleet" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Зеңбіректер рыцарьлар шабуылын тоқтатты", "ru": "Пушки остановили атаку рыцарей", "en": "Cannon stopped the knights’ charge" },
+      "explanation": { "kk": "Шайқас тамызда, теңізден алыс жерде өтті.", "ru": "Битва была в августе, вдали от моря.", "en": "The battle was fought in August, far from the sea." },
+      "source": "Encyclopaedia Britannica, «Battle of Mohács»; TDV İslâm Ansiklopedisi, «Mohaç Muharebesi»",
+      "verified": false
+    }
+  }
+}

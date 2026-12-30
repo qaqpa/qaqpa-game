@@ -139,7 +139,7 @@ export const snd = {
 };
 
 /** Фон местности: ветер и огонь. Возвращает «выключатель» */
-export function ambience(o: { wind: number; fire: number; pitch: number }) {
+export function ambience(o: { wind: number; fire: number; pitch: number; rain?: number }) {
   const ac = audio();
   const out = ac.createGain();
   out.gain.value = 0;
@@ -165,6 +165,7 @@ export function ambience(o: { wind: number; fire: number; pitch: number }) {
     };
   };
   const stops = [loop(330 * o.pitch, 1.1, 0.16 * o.wind, 0.09, 0.45), loop(900 * o.pitch, 3.5, 0.035 * o.wind, 0.13, 0.4)];
+  if (o.rain) stops.push(loop(2600, 0.5, 0.075 * o.rain, 0.21, 0.08), loop(5200, 0.7, 0.03 * o.rain, 0.37, 0.05));
   if (o.fire) stops.push(loop(170, 0.8, 0.14 * o.fire, 0.7, 0.2));
   const crackle = window.setInterval(() => {
     if (o.fire && Math.random() < 0.55 * o.fire && ac.state === 'running') hiss(0.03, 0.05 + Math.random() * 0.07, 2500 + Math.random() * 3000, 1800, 2, 'bandpass', 0.001);

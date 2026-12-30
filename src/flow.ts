@@ -46,7 +46,7 @@ export function initFlow(s: Scenes, ui: HTMLElement) {
 }
 
 /** 3D-режим «Рух сынағы»: грузится отдельным файлом, 2D-игра на это время спит */
-async function toSouls() {
+async function toSouls(at: 'hub' | 'world' = 'hub') {
   if (busy) return;
   busy = true;
   if (usesCamera() && tracker.state !== 'ready') await showCalibration();
@@ -58,7 +58,7 @@ async function toSouls() {
   };
   try {
     const { playSouls } = await import('./souls');
-    await playSouls(back);
+    await playSouls(back, at);
   } catch (e) {
     // нет WebGL2 или файл не загрузился — возвращаемся в меню, классическая игра работает
     console.error(e);
@@ -72,7 +72,7 @@ function toMenu() {
   busy = false;
   showScene('dungeon');
   scenes.dungeon.showAttract();
-  showMenu({ play: () => void toHall(), souls: () => void toSouls() });
+  showMenu({ play: () => void toHall(), souls: () => void toSouls(), world: () => void toSouls('world') });
 }
 
 async function toHall() {

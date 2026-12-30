@@ -1,0 +1,407 @@
+{
+  "id": "japan",
+  "name": { "kk": "Жапония", "ru": "Япония", "en": "Japan" },
+  "blurb": { "kk": "Құдайлы жел, бораннан туған жеңіс және ұлы бейбітшілік", "ru": "Божественный ветер, победа в бурю и великий мир", "en": "The divine wind, victory in the storm and the great peace" },
+  "speakers": {
+    "tokimune": { "kk": "Ходзё Токимунэ", "ru": "Ходзё Токимунэ", "en": "Hōjō Tokimune" },
+    "nobunaga": { "kk": "Ода Нобунага", "ru": "Ода Нобунага", "en": "Oda Nobunaga" },
+    "ieyasu": { "kk": "Токугава Иэясу", "ru": "Токугава Иэясу", "en": "Tokugawa Ieyasu" }
+  },
+  "chapters": {
+    "koan": {
+      "title": { "kk": "Хаката шығанағы", "ru": "Бухта Хаката", "en": "Hakata Bay" },
+      "year": "1281",
+      "place": { "kk": "Кюсю аралы", "ru": "Остров Кюсю", "en": "The island of Kyushu" },
+      "boss": { "kk": "Десант қолбасшысы", "ru": "Командир десанта", "en": "Commander of the Landing Force" },
+      "questions": [
+        "koan_q1",
+        "koan_q2",
+        "koan_q3",
+        "koan_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1281 жыл. Құбылай ханның екінші флоты Кюсю жағасына келді.", "ru": "1281 год. Второй флот Хубилая подошёл к берегам Кюсю.", "en": "1281. Kublai Khan’s second fleet has reached the shores of Kyushu." }
+        },
+        {
+          "speaker": "tokimune",
+          "text": { "kk": "Тас қорғанды біз алдын ала салып қойдық. Жауды жағада ұста!", "ru": "Каменный вал мы построили заранее. Не пускай врага дальше берега!", "en": "We built the stone wall in advance. Keep the enemy on the beach!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Дауыл бізді тоқтатпайды.", "ru": "Буря нас не остановит.", "en": "The storm will not stop us." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Ал мен тоқтатамын.", "ru": "Зато остановлю я.", "en": "But I will." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Кемелерден түсіңдер!", "ru": "С кораблей, на берег!", "en": "Off the ships, ashore!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Самурайлар жағалауды берік ұстады. Содан соң тайфун соғып, шабуылдаушы флоттың көп бөлігін талқандады.", "ru": "Самураи удержали берег. А затем налетел тайфун и разбил большую часть вражеского флота.", "en": "The samurai held the shore. Then a typhoon struck and destroyed much of the invading fleet." }
+        },
+        {
+          "speaker": "tokimune",
+          "text": { "kk": "Жел де, қылыш та жерімізді қорғады.", "ru": "Нашу землю защитили и ветер, и меч.", "en": "Both wind and sword have guarded our land." }
+        }
+      ],
+      "pages": {
+        "koan_p1": {
+          "title": { "kk": "Екі жорық", "ru": "Два похода", "en": "Two Invasions" },
+          "text": { "kk": "Құбылай хан Жапонияға екі рет жорық жасады: 1274 және 1281 жылдары.", "ru": "Хубилай дважды посылал войска в Японию: в 1274 и 1281 годах.", "en": "Kublai Khan sent forces against Japan twice, in 1274 and in 1281." },
+          "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+          "verified": false
+        },
+        "koan_p2": {
+          "title": { "kk": "Тас қорған", "ru": "Каменный вал", "en": "The Stone Wall" },
+          "text": { "kk": "Бірінші жорықтан кейін Хаката шығанағының бойына тас қорған тұрғызылды. Оның қалдықтары осы күнге дейін сақталған.", "ru": "После первого похода вдоль бухты Хаката возвели каменный вал. Его остатки сохранились до наших дней.", "en": "After the first invasion a stone wall was raised along Hakata Bay. Parts of it survive to this day." },
+          "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+          "verified": false
+        },
+        "koan_p3": {
+          "title": { "kk": "Камикадзе", "ru": "Камикадзе", "en": "Kamikaze" },
+          "text": { "kk": "Флотты талқандаған тайфунды жапондар «камикадзе» — «құдайлы жел» деп атады.", "ru": "Тайфун, разбивший флот, японцы назвали «камикадзе» — «божественный ветер».", "en": "The Japanese called the typhoon that wrecked the fleet “kamikaze”, the “divine wind”." },
+          "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+          "verified": false
+        }
+      }
+    },
+    "okehazama": {
+      "title": { "kk": "Окэхадзама", "ru": "Окэхадзама", "en": "Okehazama" },
+      "year": "1560",
+      "place": { "kk": "Овари провинциясы", "ru": "Провинция Овари", "en": "Owari Province" },
+      "boss": { "kk": "Ставка сақшыларының басшысы", "ru": "Начальник охраны ставки", "en": "Captain of the Camp Guard" },
+      "questions": [
+        "okehazama_q1",
+        "okehazama_q2",
+        "okehazama_q3",
+        "okehazama_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1560 жыл. Имагава Ёсимотоның үлкен әскері тар аңғарда аялдады. Аспанды қара бұлт басты.", "ru": "1560 год. Большое войско Имагавы Ёсимото встало на привал в тесной долине. Небо затянули тучи.", "en": "1560. The great army of Imagawa Yoshimoto has halted in a narrow valley. Dark clouds cover the sky." }
+        },
+        {
+          "speaker": "nobunaga",
+          "text": { "kk": "Нөсер біздің қадамымызды жасырады. Ставкаға тура бар!", "ru": "Ливень скроет наши шаги. Иди прямо к ставке!", "en": "The downpour will hide our steps. Go straight for the headquarters!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Мұндай ауа райында кім келеді?!", "ru": "Кто явился в такую погоду?!", "en": "Who comes in such weather?!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Дәл осындай ауа райын күткен адам.", "ru": "Тот, кто ждал именно её.", "en": "One who was waiting for it." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Ставканы қорғаңдар!", "ru": "Защищайте ставку!", "en": "Protect the headquarters!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Нөсер басылғанда Ода Нобунаганың шағын жасағы ставкаға шабуыл жасады. Имагава Ёсимото қаза тауып, әскері тарап кетті.", "ru": "Когда ливень стих, небольшой отряд Оды Нобунаги ударил по ставке. Имагава Ёсимото погиб, его войско рассеялось.", "en": "When the storm passed, Oda Nobunaga’s small force struck the headquarters. Imagawa Yoshimoto was killed and his army scattered." }
+        },
+        {
+          "speaker": "nobunaga",
+          "text": { "kk": "Батылдық пен дәл уақыт саннан күшті.", "ru": "Смелость и верный час сильнее числа.", "en": "Courage and timing outweigh numbers." }
+        }
+      ],
+      "pages": {
+        "okehazama_p1": {
+          "title": { "kk": "Сэнгоку дәуірі", "ru": "Эпоха Сэнгоку", "en": "The Sengoku Period" },
+          "text": { "kk": "XV–XVI ғасырларда Жапонияда князьдіктер бір-бірімен соғысты. Бұл уақыт «соғысушы провинциялар дәуірі» — Сэнгоку деп аталады.", "ru": "В XV–XVI веках княжества Японии воевали друг с другом. Это время называют эпохой «воюющих провинций» — Сэнгоку.", "en": "In the 15th and 16th centuries the domains of Japan fought one another. This age is called Sengoku, the “Warring States” period." },
+          "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+          "verified": false
+        },
+        "okehazama_p2": {
+          "title": { "kk": "Үш біріктіруші", "ru": "Три объединителя", "en": "The Three Unifiers" },
+          "text": { "kk": "Жапонияны біріктіруді Ода Нобунага бастап, Тоётоми Хидэёси жалғастырып, Токугава Иэясу аяқтады.", "ru": "Объединение Японии начал Ода Нобунага, продолжил Тоётоми Хидэёси и завершил Токугава Иэясу.", "en": "Oda Nobunaga began the unification of Japan, Toyotomi Hideyoshi continued it and Tokugawa Ieyasu completed it." },
+          "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+          "verified": false
+        },
+        "okehazama_p3": {
+          "title": { "kk": "Асигару", "ru": "Асигару", "en": "Ashigaru" },
+          "text": { "kk": "Асигару — жеңіл қаруланған жаяу жауынгерлер. Олар жиі конус тәрізді дулыға — дзингаса киген.", "ru": "Асигару — лёгкие пехотинцы. Они часто носили конические шлемы-шляпы дзингаса.", "en": "Ashigaru were light foot soldiers. They often wore cone-shaped helmets called jingasa." },
+          "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+          "verified": false
+        }
+      }
+    },
+    "sekigahara": {
+      "title": { "kk": "Секигахара", "ru": "Сэкигахара", "en": "Sekigahara" },
+      "year": "1600",
+      "place": { "kk": "Мино аңғары", "ru": "Долина в провинции Мино", "en": "A valley in Mino Province" },
+      "boss": { "kk": "Батыс әскерінің қолбасшысы", "ru": "Командир Западной армии", "en": "Western Army Commander" },
+      "questions": [
+        "sekigahara_q1",
+        "sekigahara_q2",
+        "sekigahara_q3",
+        "sekigahara_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1600 жылғы 21 қазан. Аңғарды қалың тұман басты. Батыс және Шығыс әскерлері бір-бірін көрмейді.", "ru": "21 октября 1600 года. Долину накрыл густой туман. Западная и Восточная армии не видят друг друга.", "en": "21 October 1600. Thick fog covers the valley. The Western and Eastern armies cannot see each other." }
+        },
+        {
+          "speaker": "ieyasu",
+          "text": { "kk": "Тұман сейілгенде бәрі шешіледі. Бірінші бол!", "ru": "Когда туман рассеется, всё решится. Будь первым!", "en": "When the fog lifts, all will be decided. Be the first!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Батыс әскері берілмейді!", "ru": "Западная армия не сдаётся!", "en": "The Western Army does not yield!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Соғысты аяқтайтын уақыт келді.", "ru": "Пора закончить войну.", "en": "It is time to end the war." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Шегінбеңдер!", "ru": "Ни шагу назад!", "en": "Not a step back!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Кобаякава Хидэаки шайқас кезінде Шығыс жағына шықты. Бір күнде-ақ Токугава Иэясу жеңіске жетті.", "ru": "Во время битвы Кобаякава Хидэаки перешёл на сторону Востока. За один день Токугава Иэясу победил.", "en": "During the battle Kobayakawa Hideaki went over to the Eastern side. In a single day Tokugawa Ieyasu had won." }
+        },
+        {
+          "speaker": "ieyasu",
+          "text": { "kk": "Енді бейбітшілікті сақтау керек.", "ru": "Теперь нужно сберечь мир.", "en": "Now we must keep the peace." }
+        }
+      ],
+      "pages": {
+        "sekigahara_p1": {
+          "title": { "kk": "Екі әскер", "ru": "Две армии", "en": "Two Armies" },
+          "text": { "kk": "Шығыс әскерін Токугава Иэясу, Батыс әскерін Исида Мицунари жинады.", "ru": "Восточную армию собрал Токугава Иэясу, Западную — Исида Мицунари.", "en": "Tokugawa Ieyasu gathered the Eastern Army and Ishida Mitsunari the Western Army." },
+          "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+          "verified": false
+        },
+        "sekigahara_p2": {
+          "title": { "kk": "Эдо сёгунаты", "ru": "Сёгунат Эдо", "en": "The Edo Shogunate" },
+          "text": { "kk": "1603 жылы Токугава Иэясу сёгун болды. Билік орталығы Эдоға — қазіргі Токиоға көшті.", "ru": "В 1603 году Токугава Иэясу стал сёгуном. Центром власти стал Эдо — нынешний Токио.", "en": "In 1603 Tokugawa Ieyasu became shogun. Power moved to Edo, today’s Tokyo." },
+          "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+          "verified": false
+        },
+        "sekigahara_p3": {
+          "title": { "kk": "Ұзақ бейбітшілік", "ru": "Долгий мир", "en": "The Long Peace" },
+          "text": { "kk": "Токугава сёгунаты 1868 жылға дейін өмір сүрді. Бұл Жапониядағы ұзақ бейбіт кезең болды.", "ru": "Сёгунат Токугава существовал до 1868 года. Это было долгое мирное время в Японии.", "en": "The Tokugawa shogunate lasted until 1868. It was a long age of peace in Japan." },
+          "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "koan_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаката шығанағы", "ru": "Бухта Хаката", "en": "Hakata Bay" },
+      "prompt": { "kk": "Жапонияға екінші жорық қай жылы болды?", "ru": "В каком году был второй поход на Японию?", "en": "When was the second invasion of Japan?" },
+      "options": [
+        { "kk": "1281 жылы", "ru": "1281 год", "en": "1281" },
+        { "kk": "1274 жылы", "ru": "1274 год", "en": "1274" },
+        { "kk": "1185 жылы", "ru": "1185 год", "en": "1185" },
+        { "kk": "1600 жылы", "ru": "1600 год", "en": "1600" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Екінші жорық — 1281 жыл", "ru": "Второй поход — 1281 год", "en": "The second invasion — 1281" },
+      "explanation": { "kk": "1274 — бірінші жорық, 1600 — Секигахара.", "ru": "1274 — первый поход, 1600 — Сэкигахара.", "en": "1274 was the first invasion, 1600 was Sekigahara." },
+      "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+      "verified": false
+    },
+    "koan_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаката шығанағы", "ru": "Бухта Хаката", "en": "Hakata Bay" },
+      "prompt": { "kk": "Флотты Жапонияға қай билеуші жіберді?", "ru": "Какой правитель послал флот в Японию?", "en": "Which ruler sent the fleet to Japan?" },
+      "options": [
+        { "kk": "Құбылай хан", "ru": "Хубилай", "en": "Kublai Khan" },
+        { "kk": "Шыңғыс хан", "ru": "Чингисхан", "en": "Genghis Khan" },
+        { "kk": "Батый хан", "ru": "Бату-хан", "en": "Batu Khan" },
+        { "kk": "Әмір Темір", "ru": "Тимур", "en": "Timur" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Құбылай хан — Юань әулетінің негізін қалаушы", "ru": "Хубилай — основатель династии Юань", "en": "Kublai Khan, founder of the Yuan dynasty" },
+      "explanation": { "kk": "Құбылай — Шыңғыс ханның немересі.", "ru": "Хубилай — внук Чингисхана.", "en": "Kublai was a grandson of Genghis Khan." },
+      "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+      "verified": false
+    },
+    "koan_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаката шығанағы", "ru": "Бухта Хаката", "en": "Hakata Bay" },
+      "prompt": { "kk": "«Камикадзе» сөзі нені білдіреді?", "ru": "Что означает слово «камикадзе»?", "en": "What does “kamikaze” mean?" },
+      "options": [
+        { "kk": "Құдайлы жел", "ru": "Божественный ветер", "en": "Divine wind" },
+        { "kk": "Тас қорған", "ru": "Каменная стена", "en": "Stone wall" },
+        { "kk": "Өткір қылыш", "ru": "Острый меч", "en": "Sharp sword" },
+        { "kk": "Күншығыс", "ru": "Восходящее солнце", "en": "Rising sun" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Камикадзе — «құдайлы жел»", "ru": "Камикадзе — «божественный ветер»", "en": "Kamikaze — “divine wind”" },
+      "explanation": { "kk": "1281 жылғы тайфунды осылай атаған.", "ru": "Так назвали тайфун 1281 года.", "en": "It was the name given to the typhoon of 1281." },
+      "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+      "verified": false
+    },
+    "koan_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хаката шығанағы", "ru": "Бухта Хаката", "en": "Hakata Bay" },
+      "prompt": { "kk": "Жапондар екінші жорыққа қалай дайындалды?", "ru": "Как японцы подготовились ко второму походу?", "en": "How did the Japanese prepare for the second invasion?" },
+      "options": [
+        { "kk": "Жағалауға тас қорған салды", "ru": "Построили каменный вал на берегу", "en": "They built a stone wall on the shore" },
+        { "kk": "Астананы көшірді", "ru": "Перенесли столицу", "en": "They moved the capital" },
+        { "kk": "Құрлыққа көпір салды", "ru": "Построили мост на материк", "en": "They built a bridge to the mainland" },
+        { "kk": "Жеңіл күймелер жасады", "ru": "Сделали колесницы", "en": "They built chariots" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Хаката шығанағындағы тас қорған", "ru": "Каменный вал в бухте Хаката", "en": "The stone wall at Hakata Bay" },
+      "explanation": { "kk": "Қорған атты әскердің жағаға шығуына кедергі жасады.", "ru": "Вал мешал высадиться на берег.", "en": "The wall made landing difficult." },
+      "source": "Encyclopaedia Britannica, «Mongol invasions of Japan», «Kamikaze»",
+      "verified": false
+    },
+    "okehazama_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Окэхадзама", "ru": "Окэхадзама", "en": "Okehazama" },
+      "prompt": { "kk": "Окэхадзама шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Окэхадзаме?", "en": "When was the Battle of Okehazama?" },
+      "options": [
+        { "kk": "1560 жылы", "ru": "1560 год", "en": "1560" },
+        { "kk": "1600 жылы", "ru": "1600 год", "en": "1600" },
+        { "kk": "1281 жылы", "ru": "1281 год", "en": "1281" },
+        { "kk": "1868 жылы", "ru": "1868 год", "en": "1868" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Окэхадзама — 1560 жыл", "ru": "Окэхадзама — 1560 год", "en": "Okehazama — 1560" },
+      "explanation": { "kk": "1281 — Хаката, 1600 — Секигахара, 1868 — Мэйдзи дәуірінің басталуы.", "ru": "1281 — Хаката, 1600 — Сэкигахара, 1868 — начало эпохи Мэйдзи.", "en": "1281 is Hakata Bay, 1600 Sekigahara, 1868 the start of the Meiji era." },
+      "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+      "verified": false
+    },
+    "okehazama_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Окэхадзама", "ru": "Окэхадзама", "en": "Okehazama" },
+      "prompt": { "kk": "Окэхадзамада кім жеңді?", "ru": "Кто победил при Окэхадзаме?", "en": "Who won at Okehazama?" },
+      "options": [
+        { "kk": "Ода Нобунага", "ru": "Ода Нобунага", "en": "Oda Nobunaga" },
+        { "kk": "Имагава Ёсимото", "ru": "Имагава Ёсимото", "en": "Imagawa Yoshimoto" },
+        { "kk": "Исида Мицунари", "ru": "Исида Мицунари", "en": "Ishida Mitsunari" },
+        { "kk": "Ходзё Токимунэ", "ru": "Ходзё Токимунэ", "en": "Hōjō Tokimune" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Жеңген — Ода Нобунага", "ru": "Победил Ода Нобунага", "en": "Oda Nobunaga won" },
+      "explanation": { "kk": "Бұл жеңіс Нобунаганы бүкіл елге танытты.", "ru": "Эта победа прославила Нобунагу на всю страну.", "en": "The victory made Nobunaga famous across the country." },
+      "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+      "verified": false
+    },
+    "okehazama_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Окэхадзама", "ru": "Окэхадзама", "en": "Okehazama" },
+      "prompt": { "kk": "Нобунаганың шабуылын не жасырды?", "ru": "Что скрыло атаку Нобунаги?", "en": "What hid Nobunaga’s attack?" },
+      "options": [
+        { "kk": "Қатты нөсер", "ru": "Сильный ливень", "en": "A heavy downpour" },
+        { "kk": "Қалың қар", "ru": "Густой снег", "en": "Heavy snow" },
+        { "kk": "Күн тұтылуы", "ru": "Солнечное затмение", "en": "A solar eclipse" },
+        { "kk": "Құмды дауыл", "ru": "Песчаная буря", "en": "A sandstorm" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Нөсер кезінде білінбей жақындады", "ru": "К ставке подошли под ливнем", "en": "They approached under the downpour" },
+      "explanation": { "kk": "Хроникада шайқас алдында қатты жаңбыр мен бұршақ жауғаны айтылады.", "ru": "Хроника сообщает о сильном дожде с градом перед битвой.", "en": "The chronicle tells of heavy rain and hail before the battle." },
+      "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+      "verified": false
+    },
+    "okehazama_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Окэхадзама", "ru": "Окэхадзама", "en": "Okehazama" },
+      "prompt": { "kk": "«Сэнгоку» дәуірінің атауы нені білдіреді?", "ru": "Как переводится название эпохи «Сэнгоку»?", "en": "What does “Sengoku” mean?" },
+      "options": [
+        { "kk": "Соғысушы провинциялар", "ru": "Воюющие провинции", "en": "Warring States" },
+        { "kk": "Ұлы бейбітшілік", "ru": "Великий мир", "en": "Great Peace" },
+        { "kk": "Құдайлы жел", "ru": "Божественный ветер", "en": "Divine Wind" },
+        { "kk": "Алтын ғасыр", "ru": "Золотой век", "en": "Golden Age" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Сэнгоку — «соғысушы провинциялар»", "ru": "Сэнгоку — «воюющие провинции»", "en": "Sengoku — “Warring States”" },
+      "explanation": { "kk": "Бұл дәуір елдің бірігуімен аяқталды.", "ru": "Эпоха закончилась объединением страны.", "en": "The period ended with the unification of the country." },
+      "source": "Encyclopaedia Britannica, «Oda Nobunaga»; Ота Гюити, «Синтё-ко ки» («Хроника князя Нобунаги»)",
+      "verified": false
+    },
+    "sekigahara_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Секигахара", "ru": "Сэкигахара", "en": "Sekigahara" },
+      "prompt": { "kk": "Секигахара шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Сэкигахаре?", "en": "When was the Battle of Sekigahara?" },
+      "options": [
+        { "kk": "1600 жылы", "ru": "1600 год", "en": "1600" },
+        { "kk": "1560 жылы", "ru": "1560 год", "en": "1560" },
+        { "kk": "1643 жылы", "ru": "1643 год", "en": "1643" },
+        { "kk": "1281 жылы", "ru": "1281 год", "en": "1281" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Секигахара — 1600 жыл", "ru": "Сэкигахара — 1600 год", "en": "Sekigahara — 1600" },
+      "explanation": { "kk": "1560 — Окэхадзама, 1643 — Орбұлақ шайқасы.", "ru": "1560 — Окэхадзама, 1643 — Орбулакская битва.", "en": "1560 is Okehazama, 1643 the Battle of Orbulak." },
+      "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+      "verified": false
+    },
+    "sekigahara_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Секигахара", "ru": "Сэкигахара", "en": "Sekigahara" },
+      "prompt": { "kk": "Шығыс әскерін кім басқарды?", "ru": "Кто возглавлял Восточную армию?", "en": "Who led the Eastern Army?" },
+      "options": [
+        { "kk": "Токугава Иэясу", "ru": "Токугава Иэясу", "en": "Tokugawa Ieyasu" },
+        { "kk": "Исида Мицунари", "ru": "Исида Мицунари", "en": "Ishida Mitsunari" },
+        { "kk": "Ода Нобунага", "ru": "Ода Нобунага", "en": "Oda Nobunaga" },
+        { "kk": "Имагава Ёсимото", "ru": "Имагава Ёсимото", "en": "Imagawa Yoshimoto" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Шығыс — Токугава Иэясу", "ru": "Восток — Токугава Иэясу", "en": "The East — Tokugawa Ieyasu" },
+      "explanation": { "kk": "Батыс әскерін Исида Мицунари жинады; Нобунага 1582 жылы қайтыс болған.", "ru": "Западную армию собрал Исида Мицунари; Нобунага умер в 1582 году.", "en": "Ishida Mitsunari gathered the Western Army; Nobunaga had died in 1582." },
+      "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+      "verified": false
+    },
+    "sekigahara_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Секигахара", "ru": "Сэкигахара", "en": "Sekigahara" },
+      "prompt": { "kk": "1603 жылы Иэясу қандай лауазым алды?", "ru": "Какой титул Иэясу получил в 1603 году?", "en": "What title did Ieyasu receive in 1603?" },
+      "options": [
+        { "kk": "Сёгун", "ru": "Сёгун", "en": "Shogun" },
+        { "kk": "Император", "ru": "Император", "en": "Emperor" },
+        { "kk": "Хан", "ru": "Хан", "en": "Khan" },
+        { "kk": "Сұлтан", "ru": "Султан", "en": "Sultan" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "1603 — Токугава сёгунатының басталуы", "ru": "1603 — начало сёгуната Токугава", "en": "1603 — the start of the Tokugawa shogunate" },
+      "explanation": { "kk": "Император Киотода қалды, ал нақты билік сёгунда болды.", "ru": "Император оставался в Киото, а реальная власть была у сёгуна.", "en": "The emperor stayed in Kyoto while real power lay with the shogun." },
+      "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+      "verified": false
+    },
+    "sekigahara_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Секигахара", "ru": "Сэкигахара", "en": "Sekigahara" },
+      "prompt": { "kk": "Токугава кезінде билік орталығы қай қала болды?", "ru": "Какой город стал центром власти при Токугава?", "en": "Which city became the seat of power under the Tokugawa?" },
+      "options": [
+        { "kk": "Эдо (қазіргі Токио)", "ru": "Эдо (ныне Токио)", "en": "Edo (now Tokyo)" },
+        { "kk": "Нара", "ru": "Нара", "en": "Nara" },
+        { "kk": "Осака", "ru": "Осака", "en": "Osaka" },
+        { "kk": "Нагасаки", "ru": "Нагасаки", "en": "Nagasaki" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Эдо — қазіргі Токио", "ru": "Эдо — нынешний Токио", "en": "Edo is today’s Tokyo" },
+      "explanation": { "kk": "Сондықтан бұл кезеңді Эдо дәуірі деп атайды.", "ru": "Поэтому это время называют эпохой Эдо.", "en": "That is why this age is called the Edo period." },
+      "source": "Encyclopaedia Britannica, «Battle of Sekigahara», «Tokugawa Ieyasu»",
+      "verified": false
+    }
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "id": "korea",
+  "name": { "kk": "Корея", "ru": "Корея", "en": "Korea" },
+  "blurb": { "kk": "Өзен, қорған және бірлік жеңген үш шайқас", "ru": "Три битвы, где победили река, крепость и единство", "en": "Three battles won by a river, a fortress and unity" },
+  "speakers": {
+    "eulji": { "kk": "Ыльчи Мундок", "ru": "Ыльчи Мундок", "en": "Eulji Mundeok" },
+    "gang": { "kk": "Кан Гамчхан", "ru": "Кан Гамчхан", "en": "Gang Gam-chan" },
+    "gwon": { "kk": "Квон Юль", "ru": "Квон Юль", "en": "Gwon Yul" }
+  },
+  "chapters": {
+    "salsu": {
+      "title": { "kk": "Сальсу өзені", "ru": "Река Сальсу", "en": "The Salsu River" },
+      "year": "612",
+      "place": { "kk": "Когурё жері", "ru": "Земли Когурё", "en": "The land of Goguryeo" },
+      "boss": { "kk": "Суй жасағының қолбасшысы", "ru": "Командир отряда Суй", "en": "Sui Detachment Commander" },
+      "questions": [
+        "salsu_q1",
+        "salsu_q2",
+        "salsu_q3",
+        "salsu_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "612 жыл. Суй империясының әскері Когурё астанасына беттеді, бірақ азық-түлігі таусылды.", "ru": "612 год. Войско империи Суй идёт к столице Когурё, но припасы у него на исходе.", "en": "612. The army of the Sui empire marches on the capital of Goguryeo, but its supplies are running out." }
+        },
+        {
+          "speaker": "eulji",
+          "text": { "kk": "Олар шаршады. Өзенге дейін қуып жет!", "ru": "Они измотаны. Гони их до самой реки!", "en": "They are worn out. Drive them to the river!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Бізді император жіберді!", "ru": "Нас послал император!", "en": "The emperor sent us!" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Ал бізді туған жер шақырды.", "ru": "А нас позвала родная земля.", "en": "And our homeland called us." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Өткелді ұстаңдар!", "ru": "Держать переправу!", "en": "Hold the crossing!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Шегініп бара жатқан әскер Сальсу өзенінен өткенде Когурё жауынгерлері шабуылдады. Аман оралғандар аз болды.", "ru": "Когда отступавшее войско переправлялось через Сальсу, воины Когурё ударили. Вернулись немногие.", "en": "As the retreating army crossed the Salsu, the warriors of Goguryeo struck. Few returned." }
+        },
+        {
+          "speaker": "eulji",
+          "text": { "kk": "Сабыр мен ақыл да — қару.", "ru": "Терпение и ум — тоже оружие.", "en": "Patience and wit are weapons too." }
+        }
+      ],
+      "pages": {
+        "salsu_p1": {
+          "title": { "kk": "Когурё", "ru": "Когурё", "en": "Goguryeo" },
+          "text": { "kk": "Когурё — Кореяның Үш патшалығының бірі. Қалған екеуі — Пэкче мен Силла.", "ru": "Когурё — одно из Трёх государств Кореи. Два других — Пэкче и Силла.", "en": "Goguryeo was one of the Three Kingdoms of Korea. The other two were Baekje and Silla." },
+          "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+          "verified": false
+        },
+        "salsu_p2": {
+          "title": { "kk": "Қолбасшының өлеңі", "ru": "Стихи полководца", "en": "The General’s Poem" },
+          "text": { "kk": "«Самгук саги» хроникасында Ыльчи Мундоктың жау қолбасшысына өлең жібергені айтылады: ол жеңіске қанағаттанып, соғысты тоқтатуға шақырған.", "ru": "Хроника «Самгук саги» сообщает, что Ыльчи Мундок послал вражескому полководцу стихи: он предлагал довольствоваться победами и прекратить войну.", "en": "The chronicle Samguk Sagi says that Eulji Mundeok sent the enemy general a poem inviting him to be content with his victories and end the war." },
+          "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+          "verified": false
+        },
+        "salsu_p3": {
+          "title": { "kk": "Суй әулеті", "ru": "Династия Суй", "en": "The Sui Dynasty" },
+          "text": { "kk": "Сәтсіз жорықтар Суй әулетін әлсіретті. 618 жылы оның орнына Тан әулеті келді.", "ru": "Неудачные походы ослабили династию Суй. В 618 году её сменила династия Тан.", "en": "Failed campaigns weakened the Sui dynasty. In 618 it was replaced by the Tang." },
+          "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+          "verified": false
+        }
+      }
+    },
+    "gwiju": {
+      "title": { "kk": "Квиджу", "ru": "Квиджу", "en": "Gwiju" },
+      "year": "1019",
+      "place": { "kk": "Квиджу қамалының маңы", "ru": "У крепости Квиджу", "en": "Near the fortress of Gwiju" },
+      "boss": { "kk": "Қидан атты әскерінің қолбасшысы", "ru": "Командир киданьской конницы", "en": "Khitan Cavalry Commander" },
+      "questions": [
+        "gwiju_q1",
+        "gwiju_q2",
+        "gwiju_q3",
+        "gwiju_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1019 жылдың басы. Қидан атты әскері Корёден шегініп барады. Қарлы дала үнсіз.", "ru": "Начало 1019 года. Киданьская конница отходит из Корё. Снежная равнина молчит.", "en": "Early 1019. The Khitan cavalry is withdrawing from Goryeo. The snowy plain is silent." }
+        },
+        {
+          "speaker": "gang",
+          "text": { "kk": "Жел бағытын өзгертті. Енді — біздің кезек!", "ru": "Ветер переменился. Теперь наш черёд!", "en": "The wind has changed. Now it is our turn!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Атты әскерді жаяу тоқтатпақсың ба?", "ru": "Пеший, ты остановишь конницу?", "en": "You would stop cavalry on foot?" }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Бұрын да тоқтатқанбыз.", "ru": "Мы уже останавливали.", "en": "We have done it before." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Атқа қоныңдар!", "ru": "По коням!", "en": "To horse!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Корё әскері Квиджу маңында қидандарды талқандады. Осыдан кейін екі ел арасында ұзақ бейбітшілік орнады.", "ru": "Войско Корё разбило киданей у Квиджу. После этого между странами установился долгий мир.", "en": "The army of Goryeo defeated the Khitans near Gwiju. A long peace between the two states followed." }
+        },
+        {
+          "speaker": "gang",
+          "text": { "kk": "Жеңістің ең жақсы жемісі — бейбітшілік.", "ru": "Лучший плод победы — мир.", "en": "The best fruit of victory is peace." }
+        }
+      ],
+      "pages": {
+        "gwiju_p1": {
+          "title": { "kk": "Қидандар мен Ляо", "ru": "Кидани и Ляо", "en": "The Khitans and Liao" },
+          "text": { "kk": "Қидандар Ляо мемлекетін құрды. Кейін олардың бір бөлігі батысқа көшіп, Жетісуда қарақытай мемлекетін құрды.", "ru": "Кидани создали государство Ляо. Позже часть их ушла на запад и основала в Жетысу государство каракитаев.", "en": "The Khitans founded the Liao state. Later some of them moved west and founded the Qara Khitai state in Zhetysu." },
+          "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+          "verified": false
+        },
+        "gwiju_p2": {
+          "title": { "kk": "Бөгелген өзен", "ru": "Перекрытая река", "en": "The Dammed Stream" },
+          "text": { "kk": "«Корё са» жазбасы бойынша, соғыстың басында Кан Гамчхан өзенді бөгеп, жау өткелден өткенде суды жіберген.", "ru": "По записи «Корё са», в начале войны Кан Гамчхан перекрыл реку и спустил воду, когда враг переправлялся.", "en": "According to the Goryeosa, at the start of the war Gang Gam-chan dammed a stream and released the water as the enemy crossed." },
+          "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+          "verified": false
+        },
+        "gwiju_p3": {
+          "title": { "kk": "Корё — Корея", "ru": "Корё — Корея", "en": "Goryeo — Korea" },
+          "text": { "kk": "Корё әулеті 918–1392 жылдары билік етті. «Корея» атауы осы сөзден шыққан.", "ru": "Династия Корё правила в 918–1392 годах. От её имени происходит слово «Корея».", "en": "The Goryeo dynasty ruled from 918 to 1392. The name “Korea” comes from it." },
+          "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+          "verified": false
+        }
+      }
+    },
+    "haengju": {
+      "title": { "kk": "Хэнджу қамалы", "ru": "Крепость Хэнджу", "en": "Haengju Fortress" },
+      "year": "1593",
+      "place": { "kk": "Ханган өзенінің жағасы", "ru": "Берег реки Ханган", "en": "The bank of the Han River" },
+      "boss": { "kk": "Самурай жасағының қолбасшысы", "ru": "Командир отряда самураев", "en": "Samurai Detachment Commander" },
+      "questions": [
+        "haengju_q1",
+        "haengju_q2",
+        "haengju_q3",
+        "haengju_q4"
+      ],
+      "intro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "1593 жыл. Имджин соғысы жүріп жатыр. Хэнджу қамалының аз ғана қорғаушысы таң ата шабуыл күтіп тұр.", "ru": "1593 год. Идёт Имджинская война. Немногие защитники Хэнджу ждут атаки на рассвете.", "en": "1593. The Imjin War is raging. The few defenders of Haengju await an attack at dawn." }
+        },
+        {
+          "speaker": "gwon",
+          "text": { "kk": "Бәріміз біргеміз: сарбаздар да, монахтар да, қала тұрғындары да. Беріктік — бірлікте!", "ru": "Мы все вместе: солдаты, монахи, горожане. Наша крепость — единство!", "en": "We stand together: soldiers, monks and townsfolk. Unity is our fortress!" }
+        }
+      ],
+      "gate": [],
+      "bossIntro": [
+        {
+          "speaker": "foe",
+          "text": { "kk": "Қамалдарың ағаштан ғана жасалған.", "ru": "Ваша крепость — лишь деревянный частокол.", "en": "Your fortress is only a wooden fence." }
+        },
+        {
+          "speaker": "hero",
+          "text": { "kk": "Оны адамдар ұстап тұр.", "ru": "Её держат люди.", "en": "People hold it up." }
+        }
+      ],
+      "rage": {
+        "speaker": "foe",
+        "text": { "kk": "Тағы бір шабуыл!", "ru": "Ещё один приступ!", "en": "One more assault!" }
+      },
+      "outro": [
+        {
+          "speaker": "narrator",
+          "text": { "kk": "Қорғаушылар күні бойы бірнеше шабуылды тойтарды. Кешке қарай жау шегінді.", "ru": "Защитники весь день отбивали атаку за атакой. К вечеру враг отступил.", "en": "All day the defenders threw back one attack after another. By evening the enemy withdrew." }
+        },
+        {
+          "speaker": "gwon",
+          "text": { "kk": "Бұл жеңіс — бәріміздікі.", "ru": "Эта победа — общая.", "en": "This victory belongs to us all." }
+        }
+      ],
+      "pages": {
+        "haengju_p1": {
+          "title": { "kk": "Имджин соғысы", "ru": "Имджинская война", "en": "The Imjin War" },
+          "text": { "kk": "1592 жылы Тоётоми Хидэёсидің әскері Кореяға басып кірді. Соғыс 1598 жылға дейін созылды.", "ru": "В 1592 году войска Тоётоми Хидэёси вторглись в Корею. Война длилась до 1598 года.", "en": "In 1592 the forces of Toyotomi Hideyoshi invaded Korea. The war lasted until 1598." },
+          "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+          "verified": false
+        },
+        "haengju_p2": {
+          "title": { "kk": "Хвачха", "ru": "Хвачха", "en": "Hwacha" },
+          "text": { "kk": "Хвачха — бір мезгілде көптеген жебе-зымыран ататын корей арбасы. Ол Хэнджуда қолданылды.", "ru": "Хвачха — корейская повозка, выпускавшая разом множество стрел-ракет. Её применяли при Хэнджу.", "en": "The hwacha was a Korean cart that fired many rocket arrows at once. It was used at Haengju." },
+          "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+          "verified": false
+        },
+        "haengju_p3": {
+          "title": { "kk": "Адмирал Ли Сунсин", "ru": "Адмирал Ли Сунсин", "en": "Admiral Yi Sun-sin" },
+          "text": { "kk": "Дәл сол соғыста адмирал Ли Сунсин теңізде жеңіске жетті. Оның флотында «тасбақа кемелер» — кобуксон болды.", "ru": "В той же войне на море побеждал адмирал Ли Сунсин. В его флоте были «корабли-черепахи» — кобуксоны.", "en": "In the same war Admiral Yi Sun-sin won victories at sea. His fleet included “turtle ships”, the geobukseon." },
+          "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+          "verified": false
+        }
+      }
+    }
+  },
+  "questions": {
+    "salsu_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Сальсу өзені", "ru": "Река Сальсу", "en": "The Salsu River" },
+      "prompt": { "kk": "Сальсу шайқасы қай жылы болды?", "ru": "В каком году произошла битва на реке Сальсу?", "en": "When was the Battle of the Salsu River?" },
+      "options": [
+        { "kk": "612 жылы", "ru": "612 год", "en": "612" },
+        { "kk": "1019 жылы", "ru": "1019 год", "en": "1019" },
+        { "kk": "1593 жылы", "ru": "1593 год", "en": "1593" },
+        { "kk": "751 жылы", "ru": "751 год", "en": "751" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Сальсу — 612 жыл", "ru": "Сальсу — 612 год", "en": "Salsu — 612" },
+      "explanation": { "kk": "751 — Атлах (Талас) шайқасы, 1019 — Квиджу, 1593 — Хэнджу.", "ru": "751 — Атлахская (Таласская) битва, 1019 — Квиджу, 1593 — Хэнджу.", "en": "751 is the Battle of Talas, 1019 Gwiju, 1593 Haengju." },
+      "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+      "verified": false
+    },
+    "salsu_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Сальсу өзені", "ru": "Река Сальсу", "en": "The Salsu River" },
+      "prompt": { "kk": "Когурё әскерін кім басқарды?", "ru": "Кто командовал войском Когурё?", "en": "Who commanded the army of Goguryeo?" },
+      "options": [
+        { "kk": "Ыльчи Мундок", "ru": "Ыльчи Мундок", "en": "Eulji Mundeok" },
+        { "kk": "Ли Сунсин", "ru": "Ли Сунсин", "en": "Yi Sun-sin" },
+        { "kk": "Кан Гамчхан", "ru": "Кан Гамчхан", "en": "Gang Gam-chan" },
+        { "kk": "Квон Юль", "ru": "Квон Юль", "en": "Gwon Yul" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Ыльчи Мундок — Когурё қолбасшысы", "ru": "Ыльчи Мундок — полководец Когурё", "en": "Eulji Mundeok, general of Goguryeo" },
+      "explanation": { "kk": "Ли Сунсин мен Квон Юль XVI ғасырда, Кан Гамчхан XI ғасырда өмір сүрді.", "ru": "Ли Сунсин и Квон Юль жили в XVI веке, Кан Гамчхан — в XI.", "en": "Yi Sun-sin and Gwon Yul lived in the 16th century, Gang Gam-chan in the 11th." },
+      "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+      "verified": false
+    },
+    "salsu_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Сальсу өзені", "ru": "Река Сальсу", "en": "The Salsu River" },
+      "prompt": { "kk": "Когурёға қай әулеттің әскері шабуыл жасады?", "ru": "Войско какой династии напало на Когурё?", "en": "Which dynasty’s army attacked Goguryeo?" },
+      "options": [
+        { "kk": "Суй", "ru": "Суй", "en": "Sui" },
+        { "kk": "Мин", "ru": "Мин", "en": "Ming" },
+        { "kk": "Цин", "ru": "Цин", "en": "Qing" },
+        { "kk": "Хань", "ru": "Хань", "en": "Han" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Суй әулеті (581–618)", "ru": "Династия Суй (581–618)", "en": "The Sui dynasty (581–618)" },
+      "explanation": { "kk": "Хань бұрынырақ, Мин мен Цин әлдеқайда кейін билік етті.", "ru": "Хань правила раньше, Мин и Цин — намного позже.", "en": "The Han ruled earlier, the Ming and Qing much later." },
+      "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+      "verified": false
+    },
+    "salsu_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Сальсу өзені", "ru": "Река Сальсу", "en": "The Salsu River" },
+      "prompt": { "kk": "Кореяның Үш патшалығына қайсысы кірмейді?", "ru": "Что не входит в Три государства Кореи?", "en": "Which was not one of the Three Kingdoms of Korea?" },
+      "options": [
+        { "kk": "Чосон", "ru": "Чосон", "en": "Joseon" },
+        { "kk": "Когурё", "ru": "Когурё", "en": "Goguryeo" },
+        { "kk": "Пэкче", "ru": "Пэкче", "en": "Baekje" },
+        { "kk": "Силла", "ru": "Силла", "en": "Silla" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Үш патшалық: Когурё, Пэкче, Силла", "ru": "Три государства: Когурё, Пэкче, Силла", "en": "Three Kingdoms: Goguryeo, Baekje, Silla" },
+      "explanation": { "kk": "Чосон әулеті 1392 жылы ғана құрылды.", "ru": "Династия Чосон основана лишь в 1392 году.", "en": "The Joseon dynasty was founded only in 1392." },
+      "source": "Ким Бусик, «Самгук саги», жизнеописание Ыльчи Мундока; Encyclopaedia Britannica, «Ŭlchi Mundŏk»",
+      "verified": false
+    },
+    "gwiju_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Квиджу", "ru": "Квиджу", "en": "Gwiju" },
+      "prompt": { "kk": "Квиджу шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Квиджу?", "en": "When was the Battle of Gwiju?" },
+      "options": [
+        { "kk": "1019 жылы", "ru": "1019 год", "en": "1019" },
+        { "kk": "612 жылы", "ru": "612 год", "en": "612" },
+        { "kk": "1592 жылы", "ru": "1592 год", "en": "1592" },
+        { "kk": "1392 жылы", "ru": "1392 год", "en": "1392" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Квиджу — 1019 жыл", "ru": "Квиджу — 1019 год", "en": "Gwiju — 1019" },
+      "explanation": { "kk": "612 — Сальсу, 1392 — Чосон әулетінің құрылуы, 1592 — Имджин соғысының басталуы.", "ru": "612 — Сальсу, 1392 — основание Чосон, 1592 — начало Имджинской войны.", "en": "612 is Salsu, 1392 the founding of Joseon, 1592 the start of the Imjin War." },
+      "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+      "verified": false
+    },
+    "gwiju_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Квиджу", "ru": "Квиджу", "en": "Gwiju" },
+      "prompt": { "kk": "Корё әскерін кім басқарды?", "ru": "Кто командовал войском Корё?", "en": "Who commanded the army of Goryeo?" },
+      "options": [
+        { "kk": "Кан Гамчхан", "ru": "Кан Гамчхан", "en": "Gang Gam-chan" },
+        { "kk": "Ыльчи Мундок", "ru": "Ыльчи Мундок", "en": "Eulji Mundeok" },
+        { "kk": "Ли Сонге", "ru": "Ли Сонге", "en": "Yi Seong-gye" },
+        { "kk": "Ли Сунсин", "ru": "Ли Сунсин", "en": "Yi Sun-sin" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Кан Гамчхан — Квиджу жеңімпазы", "ru": "Кан Гамчхан — победитель при Квиджу", "en": "Gang Gam-chan, the victor of Gwiju" },
+      "explanation": { "kk": "Ли Сонге — Чосон әулетінің негізін қалаушы, Ли Сунсин — XVI ғасырдағы флот қолбасшысы.", "ru": "Ли Сонге основал Чосон, Ли Сунсин — флотоводец XVI века.", "en": "Yi Seong-gye founded Joseon; Yi Sun-sin was a 16th-century admiral." },
+      "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+      "verified": false
+    },
+    "gwiju_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Квиджу", "ru": "Квиджу", "en": "Gwiju" },
+      "prompt": { "kk": "Қидандар қандай мемлекет құрды?", "ru": "Какое государство создали кидани?", "en": "Which state did the Khitans found?" },
+      "options": [
+        { "kk": "Ляо", "ru": "Ляо", "en": "Liao" },
+        { "kk": "Тан", "ru": "Тан", "en": "Tang" },
+        { "kk": "Мин", "ru": "Мин", "en": "Ming" },
+        { "kk": "Силла", "ru": "Силла", "en": "Silla" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Қидандар — Ляо мемлекеті", "ru": "Кидани — государство Ляо", "en": "The Khitans — the Liao state" },
+      "explanation": { "kk": "Кейін Жетісуда қарақытай мемлекеті (Батыс Ляо) пайда болды.", "ru": "Позже в Жетысу возникло государство каракитаев (Западное Ляо).", "en": "Later the Qara Khitai (Western Liao) state arose in Zhetysu." },
+      "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+      "verified": false
+    },
+    "gwiju_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Квиджу", "ru": "Квиджу", "en": "Gwiju" },
+      "prompt": { "kk": "«Корея» атауы қай әулеттің атынан шыққан?", "ru": "От названия какой династии происходит слово «Корея»?", "en": "Which dynasty gave Korea its name?" },
+      "options": [
+        { "kk": "Корё", "ru": "Корё", "en": "Goryeo" },
+        { "kk": "Чосон", "ru": "Чосон", "en": "Joseon" },
+        { "kk": "Силла", "ru": "Силла", "en": "Silla" },
+        { "kk": "Пэкче", "ru": "Пэкче", "en": "Baekje" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Корё → Корея", "ru": "Корё → Корея", "en": "Goryeo → Korea" },
+      "explanation": { "kk": "Корё 918 жылы құрылып, 1392 жылға дейін өмір сүрді.", "ru": "Корё основано в 918 году и существовало до 1392 года.", "en": "Goryeo was founded in 918 and lasted until 1392." },
+      "source": "«Корё са» («История Корё»), жизнеописание Кан Гамчхана; Encyclopaedia Britannica, «Koryŏ dynasty»",
+      "verified": false
+    },
+    "haengju_q1": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хэнджу қамалы", "ru": "Крепость Хэнджу", "en": "Haengju Fortress" },
+      "prompt": { "kk": "Хэнджу шайқасы қай жылы болды?", "ru": "В каком году произошла битва при Хэнджу?", "en": "When was the Battle of Haengju?" },
+      "options": [
+        { "kk": "1593 жылы", "ru": "1593 год", "en": "1593" },
+        { "kk": "1019 жылы", "ru": "1019 год", "en": "1019" },
+        { "kk": "1465 жылы", "ru": "1465 год", "en": "1465" },
+        { "kk": "1643 жылы", "ru": "1643 год", "en": "1643" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Хэнджу — 1593 жыл", "ru": "Хэнджу — 1593 год", "en": "Haengju — 1593" },
+      "explanation": { "kk": "1019 — Квиджу, 1465 — Қазақ хандығының құрылуы, 1643 — Орбұлақ.", "ru": "1019 — Квиджу, 1465 — образование Казахского ханства, 1643 — Орбулак.", "en": "1019 is Gwiju, 1465 the founding of the Kazakh Khanate, 1643 Orbulak." },
+      "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+      "verified": false
+    },
+    "haengju_q2": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хэнджу қамалы", "ru": "Крепость Хэнджу", "en": "Haengju Fortress" },
+      "prompt": { "kk": "Хэнджу қорғанысын кім басқарды?", "ru": "Кто руководил обороной Хэнджу?", "en": "Who led the defence of Haengju?" },
+      "options": [
+        { "kk": "Квон Юль", "ru": "Квон Юль", "en": "Gwon Yul" },
+        { "kk": "Ли Сунсин", "ru": "Ли Сунсин", "en": "Yi Sun-sin" },
+        { "kk": "Кан Гамчхан", "ru": "Кан Гамчхан", "en": "Gang Gam-chan" },
+        { "kk": "Ыльчи Мундок", "ru": "Ыльчи Мундок", "en": "Eulji Mundeok" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Квон Юль — Хэнджу қорғаушысы", "ru": "Квон Юль — защитник Хэнджу", "en": "Gwon Yul, defender of Haengju" },
+      "explanation": { "kk": "Ли Сунсин сол соғыста флотты басқарды.", "ru": "Ли Сунсин в той же войне командовал флотом.", "en": "Yi Sun-sin commanded the fleet in the same war." },
+      "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+      "verified": false
+    },
+    "haengju_q3": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хэнджу қамалы", "ru": "Крепость Хэнджу", "en": "Haengju Fortress" },
+      "prompt": { "kk": "Хвачха деген не?", "ru": "Что такое хвачха?", "en": "What is a hwacha?" },
+      "options": [
+        { "kk": "Жебе-зымыран ататын арба", "ru": "Повозка, стреляющая стрелами-ракетами", "en": "A cart firing rocket arrows" },
+        { "kk": "Соғыс кемесі", "ru": "Боевой корабль", "en": "A warship" },
+        { "kk": "Рыцарь дулығасы", "ru": "Рыцарский шлем", "en": "A knight’s helmet" },
+        { "kk": "Корей алфавиті", "ru": "Корейский алфавит", "en": "The Korean alphabet" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Хвачха — корей зымыран арбасы", "ru": "Хвачха — корейская ракетная повозка", "en": "The hwacha was a Korean rocket cart" },
+      "explanation": { "kk": "Корей алфавиті — хангыль, ал «тасбақа кеме» — кобуксон.", "ru": "Корейский алфавит — хангыль, а «корабль-черепаха» — кобуксон.", "en": "The Korean alphabet is Hangul, and the “turtle ship” is the geobukseon." },
+      "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+      "verified": false
+    },
+    "haengju_q4": {
+      "speaker": "keeper",
+      "entTopic": { "kk": "Хэнджу қамалы", "ru": "Крепость Хэнджу", "en": "Haengju Fortress" },
+      "prompt": { "kk": "«Тасбақа кемелерімен» қай адмирал танымал?", "ru": "Какой адмирал прославился «кораблями-черепахами»?", "en": "Which admiral is famous for “turtle ships”?" },
+      "options": [
+        { "kk": "Ли Сунсин", "ru": "Ли Сунсин", "en": "Yi Sun-sin" },
+        { "kk": "Нельсон", "ru": "Нельсон", "en": "Nelson" },
+        { "kk": "Чжэн Хэ", "ru": "Чжэн Хэ", "en": "Zheng He" },
+        { "kk": "Фемистокл", "ru": "Фемистокл", "en": "Themistocles" }
+      ],
+      "correct": 0,
+      "fact": { "kk": "Ли Сунсин және кобуксон", "ru": "Ли Сунсин и кобуксон", "en": "Yi Sun-sin and the geobukseon" },
+      "explanation": { "kk": "Нельсон — ағылшын, Чжэн Хэ — қытай, Фемистокл — афиналық флот қолбасшысы.", "ru": "Нельсон — английский, Чжэн Хэ — китайский, Фемистокл — афинский флотоводец.", "en": "Nelson was English, Zheng He Chinese and Themistocles Athenian." },
+      "source": "Encyclopaedia Britannica, «Imjin War»; Encyclopedia of Korean Culture (AKS), «행주대첩»",
+      "verified": false
+    }
+  }
+}

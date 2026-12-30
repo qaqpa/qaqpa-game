@@ -1,6 +1,6 @@
 // Окна 3D-режима: вопрос с 4 вариантами по углам, костёр, страницы шежіре, пауза. Все кнопки — с выбором задержкой взгляда.
 import { SOULS } from '../../config';
-import { allQuestions, souls, soulsQuestion } from '../../content/souls';
+import { countries, countryOf, homeOf, MAIN, poolFor, souls, soulsQuestion } from '../../content/souls';
 import { L, t } from '../../i18n';
 import { recordMistake, settings, saveSettings } from '../../save/state';
 import { resetSave, save, store } from '../../save/souls';
@@ -50,7 +50,7 @@ export class Panels {
   }
 
   /** Вопрос, который задавали реже всего */
-  pick(pool: string[] = allQuestions, not: string[] = []): string {
+  pick(pool: string[], not: string[] = []): string {
     const list = pool.filter((q) => !not.includes(q));
     const min = Math.min(...list.map((q) => save.asked[q] ?? 0));
     const c = list.filter((q) => (save.asked[q] ?? 0) === min);
@@ -101,19 +101,37 @@ export class Panels {
     }
   }
 
+  /** Выбор главы страны: три главы и «назад» — четыре крупных варианта по углам */
+  country(id: string): Promise<string | null> {
+    const c = countries.find((x) => x.id === id)!;
+    return new Promise((done) => {
+      const ids = Object.keys(c.chapters);
+      const p = this.show('quiz chapters', (e) => {
+        const n = Number(e.key) - 1;
+        if (ids[n]) done(ids[n]);
+        else if (n === 3 || e.code === 'Escape') done(null);
+      });
+      const label = (x: string) => {
+        const ch = c.chapters[x];
+        return `<b>${save.done.includes(x) ? '✓ ' : ''}${L(ch.title)}</b><small>${ch.year} · ${L(ch.place)}</small>`;
+      };
+      p.append(el('div', 'q', `<small>${t('souls_country')}</small><h2>${L(c.name)}</h2><p>${L(c.blurb)}</p>`), ...ids.map((x, i) => button(label(x), () => (sfx.ui(), done(x)), `btn sl-opt o${i}`)), button(`← ${t('back')}`, () => (sfx.ui(), done(null)), 'btn sl-opt o3'));
+    });
+  }
+
   /** Костёр: укрепить Рух, читать страницы, уйти */
-  rest(o: { hub: boolean; onLevel: () => void }): Promise<'go' | 'home' | 'quit' | 'reset'> {
+  rest(o: { level: string; onLevel: () => void }): Promise<'go' | 'home' | 'quit' | 'reset'> {
     return new Promise((done) => {
       const main = () => {
         const p = this.show('rest');
         const lvl = el('div', 'sl-card', `<h2>${t('souls_rest_title')}</h2><div class="row"><span>${t('souls_level')}</span><b>${levelNo()}</b></div><div class="row"><span>${t('souls_ruh')}</span><b>${save.ruh}</b></div>`);
         const b = el('div', 'sl-btns');
-        b.append(button(t('souls_rest_level'), () => (sfx.ui(), level()), 'btn'), button(`${t('souls_rest_pages')} · ${save.pages.length}`, () => (sfx.ui(), void this.pages(main)), 'btn'));
-        if (!o.hub) b.append(button(t('souls_rest_home'), () => (sfx.ui(), done('home')), 'btn'));
+        b.append(button(t('souls_rest_level'), () => (sfx.ui(), level()), 'btn'), button(`${t('souls_rest_pages')} · ${save.pages.length}`, () => (sfx.ui(), this.shelf(o.level, main)), 'btn'));
+        if (o.level !== 'hub') b.append(button(t(homeOf(o.level) === 'world' ? 'souls_rest_world' : 'souls_rest_home'), () => (sfx.ui(), done('home')), 'btn'));
         // пауза доступна и отсюда: в режиме камеры клавиши Esc нет
         b.append(button(t('souls_pause'), async () => {
           sfx.ui();
-          const r = await this.pause({ inLevel: !o.hub });
+          const r = await this.pause({ level: o.level });
           if (r === 'resume') main();
           else done(r);
         }, 'btn'));
@@ -127,7 +145,7 @@ export class Panels {
         (['hp', 'stamina', 'damage'] as Stat[]).forEach((s) => {
           const x = button(`${t(`souls_st_${s}`)} <b>${save.stats[s]} → ${save.stats[s] + 1}</b>`, async () => {
             sfx.ui();
-            const first = await this.ask(this.pick(), 'souls', t('souls_rest_level'));
+            const first = await this.ask(this.pick(poolFor(o.level)), 'souls', t('souls_rest_level'));
             save.ruh -= first ? Math.ceil(cost / 2) : cost;
             save.stats[s]++;
             store();
@@ -153,26 +171,39 @@ export class Panels {
     });
   }
 
-  private async pages(back: () => void) {
-    const p = this.show('rest pages');
-    const grid = el('div', 'sl-pages');
-    for (const c of Object.values(souls.chapters)) {
-      grid.append(el('h3', '', `${L(c.title)} · ${c.year}`));
-      for (const [id, pg] of Object.entries(c.pages)) {
-        const has = save.pages.includes(id);
-        const b = button(has ? L(pg.title) : '· · ·', async () => {
-          sfx.ui();
-          await this.page(id);
-          void this.pages(back);
-        }, 'btn');
-        b.disabled = !has;
-        grid.append(b);
-      }
+  /** Список крупных кнопок в две колонки и «назад» */
+  private list(head: string, items: { text: string; off?: boolean; go: () => void }[], back: () => void) {
+    const p = this.show('rest pages'), grid = el('div', 'sl-pages', `<h3>${head}</h3>`);
+    for (const i of items) {
+      const b = button(i.text, () => (sfx.ui(), i.go()), 'btn');
+      b.disabled = !!i.off;
+      grid.append(b);
     }
     p.append(grid, button(`← ${t('back')}`, () => (sfx.ui(), back()), 'btn btn-primary'));
   }
 
-  pause(o: { inLevel: boolean }): Promise<'resume' | 'home' | 'quit' | 'reset'> {
+  /** Полка со страницами: (страна →) глава → страница. Каждый шаг помещается на экран — удобно выбирать взглядом */
+  private shelf(level: string, back: () => void) {
+    const has = (ch: string) => Object.keys(souls.chapters[ch].pages).filter((x) => save.pages.includes(x)).length;
+    const chapters = (ids: string[], head: string, up: () => void) => {
+      const again = () => chapters(ids, head, up);
+      this.list(head, ids.map((c) => ({ text: `${L(souls.chapters[c].title)} · ${has(c)} / ${Object.keys(souls.chapters[c].pages).length}`, off: !has(c), go: () => pages(c, again) })), up);
+    };
+    const pages = (c: string, up: () => void) =>
+      this.list(`${L(souls.chapters[c].title)} · ${souls.chapters[c].year}`, Object.entries(souls.chapters[c].pages).map(([id, pg]) => ({ text: save.pages.includes(id) ? L(pg.title) : '· · ·', off: !save.pages.includes(id), go: () => void this.page(id).then(() => pages(c, up)) })), up);
+    const of = (id: string, up: () => void) => {
+      const c = countries.find((x) => x.id === id)!;
+      chapters(Object.keys(c.chapters), L(c.name), up);
+    };
+    const own = countryOf(level);
+    if (own) of(own.id, back);
+    else if (level === 'world') {
+      const all = () => this.list(t('souls_rest_pages'), countries.map((c) => ({ text: L(c.name), go: () => of(c.id, all) })), back);
+      all();
+    } else chapters(MAIN, t('souls_rest_pages'), back);
+  }
+
+  pause(o: { level: string }): Promise<'resume' | 'home' | 'quit' | 'reset'> {
     return new Promise((done) => {
       const draw = () => {
         const p = this.show('pause', (e) => {
@@ -180,7 +211,7 @@ export class Panels {
         });
         const left = el('div', 'sl-btns');
         left.append(button(t('souls_resume'), () => done('resume'), 'btn btn-primary'));
-        if (o.inLevel) left.append(button(t('souls_rest_home'), () => done('home'), 'btn'));
+        if (o.level !== 'hub') left.append(button(t(homeOf(o.level) === 'world' ? 'souls_rest_world' : 'souls_rest_home'), () => done('home'), 'btn'));
         left.append(button(t('souls_quit'), () => done('quit'), 'btn'));
         const row = (label: string, opts: [string, boolean, () => void][]) => {
           const r = el('div', 'sl-set', `<span>${label}</span>`), g = el('div', 'g');
@@ -201,7 +232,7 @@ export class Panels {
             setMusic(m ? 'calm' : 'off');
           }])),
         );
-        const keys = (['move', 'look', 'light', 'heavy', 'roll', 'sprint', 'block', 'parry', 'heal', 'lock', 'interact'] as const).map((k) => `<div><b>${keyName(k)}</b>${t(`souls_c_${k === 'interact' ? 'act' : k}`)}</div>`).join('');
+        const keys = (['move', 'look', 'light', 'heavy', 'roll', 'sprint', 'block', 'parry', 'art', 'heal', 'lock', 'interact'] as const).map((k) => `<div><b>${keyName(k)}</b>${t(`souls_c_${k === 'interact' ? 'act' : k}`)}</div>`).join('');
         right.append(el('div', 'sl-keys', settings.control === 'keyboard' ? keys : `<p>${t('souls_face_help')}</p>`));
         let sure = false;
         const reset = button(t('souls_reset'), () => {

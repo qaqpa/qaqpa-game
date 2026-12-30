@@ -1,6 +1,6 @@
 // Боец: положение, скорость, анимация (походка + действие + плавные переходы) и здоровье. Общая основа героя и врагов.
 import * as THREE from 'three';
-import { CLIPS, sample, type ClipId } from '../actors/clips';
+import { CLIPS, sample, type Clip, type ClipId } from '../actors/clips';
 import { Figure } from '../actors/figure';
 import { KIT, type KitId } from '../actors/looks';
 import { blend, F, gait, gaitRate, POSE_SIZE, STANCE, type Pose, type StanceId } from '../actors/pose';
@@ -59,6 +59,12 @@ export class Fighter {
   lookPitch = 0;
   /** прыжок: высота над землёй */
   air = 0;
+  /** свои варианты анимаций (например, парирование без щита) */
+  alt: Partial<Record<ClipId, Clip>> = {};
+  private leanF = 0;
+  private leanS = 0;
+  private lastV = 0;
+  private lastYaw = 0;
   onStep: ((heavy: boolean) => void) | null = null;
 
   constructor(readonly kit: KitId, m: Materials, scene: THREE.Scene, detail: number, stance: StanceId) {
@@ -184,10 +190,20 @@ export class Fighter {
     if (this.guardPose && this.guardW > 0.01) blend(tmpA, tmpA, this.guardPose, this.guardW, true);
     const p = this.pose;
     if (this.act) {
-      sample(CLIPS[this.act.clip], this.act.t, tmpB);
+      sample(this.alt[this.act.clip] ?? CLIPS[this.act.clip], this.act.t, tmpB);
       if (this.act.upper) blend(p, tmpA, tmpB, 1, true);
       else p.set(tmpB);
     } else p.set(tmpA);
+    // вес тела: наклон при разгоне и торможении, крен в повороте
+    const free = !this.act || this.act.upper, h = Math.max(dt, 1e-3), fv = v * dz;
+    this.leanF = damp(this.leanF, free ? clamp((fv - this.lastV) / h, -14, 14) * 0.016 : 0, 7, dt);
+    this.leanS = damp(this.leanS, free ? clamp((angleDelta(this.lastYaw, this.yaw) / h) * v, -22, 22) * 0.009 : 0, 7, dt);
+    this.lastV = fv;
+    this.lastYaw = this.yaw;
+    p[F.hipR] += this.leanF;
+    p[F.head] -= this.leanF * 0.7;
+    p[F.hipR + 2] -= this.leanS;
+    p[F.head + 2] += this.leanS * 0.6;
     if (this.snapW > 0) {
       const w = this.snapW * this.snapW * (3 - 2 * this.snapW);
       blend(p, p, this.snap, w);

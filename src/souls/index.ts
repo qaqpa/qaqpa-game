@@ -8,8 +8,8 @@ import '@fontsource/alegreya/latin-500.css';
 import './ui/souls.css';
 import { SoulsGame } from './game';
 
-export async function playSouls(onExit: () => void) {
+export async function playSouls(onExit: () => void, at: 'hub' | 'world' = 'hub') {
   const g = new SoulsGame(onExit);
   if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__souls = g;
-  await g.start();
+  await g.start(at);
 }
