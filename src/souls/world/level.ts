@@ -88,6 +88,9 @@ export class Level {
   private owned: { dispose(): void }[] = [];
   private flames!: Flames;
   private lights: THREE.PointLight[] = [];
+  private far: { mesh: THREE.InstancedMesh; at: THREE.Vector3; r: number; max: number; shadow: boolean }[] = [];
+  private near: Fire[] = [];
+  private sortT = 0;
   private gateCollider: Collider | null = null;
   private veil: THREE.Mesh | null = null;
   private emitT = 0;
@@ -119,6 +122,7 @@ export class Level {
         this.dst[j * this.W + i] = w.d;
         this.hgt[j * this.W + i] = def.height(x, z, w.d, w.y);
       }
+    this.soften();
     this.terrain();
     if (def.grass) this.grass(def.grass);
     for (const c of def.campfires) this.campfire(c.id, c.x, c.z);
@@ -126,6 +130,19 @@ export class Level {
     if (def.boss) this.fogGate(def.boss.gate);
     this.finish();
     scene.add(this.root);
+  }
+
+  /** Сгладить крутые склоны за коридором: без этого гребни выходят «пилой» (сетка рельефа крупная) */
+  private soften() {
+    const { W, H, dst } = this;
+    for (let it = 0; it < 3; it++) {
+      const a = this.hgt.slice();
+      for (let j = 1; j < H - 1; j++)
+        for (let i = 1; i < W - 1; i++) {
+          const k = j * W + i, w = smooth(0.3, 3, dst[k]);
+          if (w > 0) this.hgt[k] += ((a[k - 1] + a[k + 1] + a[k - W] + a[k + W]) * 0.17 + (a[k - W - 1] + a[k - W + 1] + a[k + W - 1] + a[k + W + 1]) * 0.08 - a[k]) * w;
+        }
+    }
   }
 
   // ───────── рельеф и ходьба ─────────
@@ -299,12 +316,14 @@ export class Level {
     b.list.push(c.applyMatrix4(mt));
   }
 
-  /** Много копий одного предмета */
   /** отладка: сколько треугольников дали россыпи */
   readonly stats: string[] = [];
 
+  /** Много копий одного предмета */
   scatter(g: THREE.BufferGeometry, mat: THREE.Material, items: { x: number; z: number; y?: number; ry?: number; rx?: number; rz?: number; s?: number | [number, number, number] }[], shadow = true) {
     this.stats.push(`${(g.index ? g.index.count : g.attributes.position.count) / 3}×${items.length}`);
+    g.computeBoundingSphere();
+    const size = g.boundingSphere!.radius;
     // делим по участкам, чтобы невидимое отсекалось
     const cells = new Map<string, typeof items>();
     for (const i of items) {
@@ -320,6 +339,9 @@ export class Level {
         im.setMatrixAt(i, mt.compose(p.set(o.x, this.heightAt(o.x, o.z) + (o.y ?? 0), o.z), q, typeof s === 'number' ? sc.setScalar(s) : sc.set(...s)));
       });
       im.computeBoundingSphere();
+      // мелочь вдали не рисуется: дальность зависит от размера предмета
+      const big = list.reduce((m, o) => Math.max(m, typeof o.s === 'object' ? Math.max(...o.s) : (o.s ?? 1)), 0) * size;
+      this.far.push({ mesh: im, at: im.boundingSphere!.center.clone(), r: im.boundingSphere!.radius, max: big * (this.q.id === 'high' ? 95 : this.q.id === 'mid' ? 70 : 48), shadow });
       im.castShadow = shadow;
       im.receiveShadow = true;
       this.owned.push(im);
@@ -433,10 +455,19 @@ export class Level {
   update(dt: number, t: number, hero: THREE.Vector3, fx: Particles) {
     air.uHero.value.copy(hero);
     this.sky.mesh.position.set(0, 0, 0);
-    // свет достаётся ближайшим кострам
-    const near = this.fires.map((f) => ({ f, d: (f.x - hero.x) ** 2 + (f.z - hero.z) ** 2 - f.power * 30 })).sort((a, b) => a.d - b.d);
+    // свет достаётся ближайшим кострам; список обновляем 5 раз в секунду, а не каждый кадр
+    if ((this.sortT -= dt) <= 0) {
+      this.sortT = 0.2;
+      const rank = (f: Fire) => (f.x - hero.x) ** 2 + (f.z - hero.z) ** 2 - f.power * 30;
+      this.near = [...this.fires].sort((a, b) => rank(a) - rank(b)).slice(0, this.lights.length);
+      for (const f of this.far) {
+        const d = f.at.distanceTo(hero) - f.r;
+        f.mesh.visible = d < f.max;
+        f.mesh.castShadow = f.shadow && d < 42;
+      }
+    }
     this.lights.forEach((l, i) => {
-      const n = near[i]?.f;
+      const n = this.near[i];
       if (!n) {
         l.intensity = 0;
         return;

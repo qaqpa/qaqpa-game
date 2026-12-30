@@ -92,7 +92,7 @@ export class Materials {
         float mx_=max(h_.x,max(h_.y,h_.z))-.35; vec3 w_=max(h_-mx_,0.); w_/=w_.x+w_.y+w_.z;
         vec3 al=A0.rgb*A0.rgb*c0*w_.x+A1.rgb*A1.rgb*c1*w_.y+R.a.rgb*c2*w_.z;
         diffuseColor.rgb*=al*(.6+.8*mac_);
-        vec2 d_=(N0.xy*2.-1.)*w_.x+(N1.xy*2.-1.)*w_.y; tn_=normalize(mix(gn+vec3(d_.x,0.,d_.y),R.n,w_.z));
+        vec2 d_=(N0.xy*2.-1.)*w_.x+(N1.xy*2.-1.)*w_.y; tn_=normalize(mix(gn+vec3(d_.x,0.,d_.y)*mix(.32,.75,near_),R.n,w_.z));
         float hh_=dot(vec3(N0.a,N1.a,R.h),w_); float pud=uWet*smoothstep(.5,.3,hh_+.35*(mac_-.4))*smoothstep(.93,.99,gn.y);
         tr_=mix(A0.a*w_.x+A1.a*w_.y+R.a.a*w_.z,.08,pud); tn_=normalize(mix(tn_,vec3(0.,1.,0.),pud*.9)); diffuseColor.rgb*=mix(1.,.35,pud)*mix(.5,1.,smoothstep(0.,.45,hh_));`,
       rough: `roughnessFactor=clamp(tr_*mix(1.,.8,uWet),.05,1.);`,
@@ -105,7 +105,7 @@ export class Materials {
     const key = `b:${kind}:${new THREE.Color(color).getHexString()}:${new THREE.Color(trim).getHexString()}:${hem}`;
     return this.cached(key, () => {
       const P: Record<typeof kind, { r: number; m: number; h: string; amp: number; c: string }> = {
-        cloth: { r: 0.92, m: 0, amp: 0.0035, h: 'fbm3(p*vec3(9.,2.5,9.))*1.4+.12*sin(p.y*900.)*sin((p.x+p.z)*900.)*near_', c: 'c*=.55+.75*fbm3(p*5.); c=mix(c,vec3(.12,.1,.08),smoothstep(.55,.95,fbm3(p*3.+4.))*.5*smoothstep(1.1,.2,p.y));' },
+        cloth: { r: 0.92, m: 0, amp: 0.0035, h: 'fbm3(p*vec3(9.,2.5,9.))*1.4+.1*sin(p.y*700.)*sin((p.x+p.z)*700.)*fine_', c: 'c*=.55+.75*fbm3(p*5.); c=mix(c,vec3(.12,.1,.08),smoothstep(.55,.95,fbm3(p*3.+4.))*.5*smoothstep(1.1,.2,p.y));' },
         lamellar: { r: 0.42, m: 0.85, amp: 0.011, h: 'lam_(p)', c: 'float l=lam_(p); c*=mix(.18,1.15,smoothstep(.15,.8,l))*(.6+.6*fbm3(p*7.)); c=mix(c,vec3(.13,.06,.03),smoothstep(.5,.8,fbm3(p*11.))*.55);' },
         leather: { r: 0.62, m: 0, amp: 0.004, h: 'fbm3(p*22.)+.5*fbm3(p*70.)', c: 'c*=.5+.9*fbm3(p*8.);' },
         fur: { r: 1, m: 0, amp: 0.016, h: 'fbm3(p*vec3(70.,26.,70.))+.6*fbm3(p*vec3(160.,60.,160.))', c: 'c*=.35+1.2*fbm3(p*vec3(80.,30.,80.));' },
@@ -118,18 +118,20 @@ export class Materials {
       return patch(m, {
         key: `body:${kind}:${hem > 0}`,
         uniforms: { tO: { value: this.ornament }, uTrim: { value: new THREE.Color(trim) }, uHem: { value: hem } },
-        fragPars: `uniform sampler2D tO; uniform vec3 uTrim; uniform float uHem; ${GLSL_NOISE} float near_; float orn_;
-          float lam_(vec3 p){ float row=p.y*26.; float r=floor(row); float a=atan(p.x,p.z)*14.; if(abs(p.x)>.24){ a=p.z*52.; } a+=mod(r,2.)*.5; vec2 f=vec2(fract(a)-.5,fract(row));
-            float e=smoothstep(.5,.4,abs(f.x))*smoothstep(0.,.14,f.y); return e*(.45+.55*(1.-f.y))*(1.-smoothstep(.03,.07,length(vec2(f.x*.55,f.y-.8)))*0.-.0); }
+        fragPars: `uniform sampler2D tO; uniform vec3 uTrim; uniform float uHem; ${GLSL_NOISE} float near_,fine_,px_; float orn_;
+          // пластины доспеха: ширина кромки растёт с расстоянием, поэтому вдали нет мерцающих точек
+          float lam_(vec3 p){ float row=p.y*24.; float r=floor(row); float a=atan(p.x,p.z)*13.; if(abs(p.x)>.24){ a=p.z*48.; } a+=mod(r,2.)*.5; vec2 f=vec2(fract(a)-.5,fract(row)); float w=clamp(px_*26.,0.,.5);
+            float e=smoothstep(.5,.4-w*.6,abs(f.x))*smoothstep(-w*.4,.16+w,f.y); float bev=.5+.5*smoothstep(1.,.25,f.y); float hole=smoothstep(.09,.05,length(vec2(f.x*.9,(f.y-.72)*1.1)))*fine_; return mix(e*bev-hole*.5,.55,smoothstep(.25,.9,px_*24.)); }
           float bh_(vec3 p){ return ${d.h}; }`,
-        color: `near_=smoothstep(9.,3.,distance(vWPos,cameraPosition)); vec3 p=vBind; vec3 c=diffuseColor.rgb; ${d.c}
+        color: `px_=max(length(dFdx(vBind)),length(dFdy(vBind))); near_=smoothstep(.012,.003,px_); fine_=smoothstep(.0028,.0012,px_); vec3 p=vBind; vec3 c=diffuseColor.rgb; ${d.c}
           orn_=0.; ${hem > 0 ? `
           float ang_=atan(p.x,p.z); float hy_=(p.y-uHem)/.085; if(hy_>0.&&hy_<1.) orn_=texture2D(tO,vec2(ang_*2.2,hy_)).r*.9+.1;
           float fr_=abs(p.x-.035); if(p.z>0.&&p.y>uHem&&p.y<1.46&&fr_<.022) orn_=max(orn_,.35+.65*step(.4,fract(p.y*22.)));` : ''}
           c=mix(c,uTrim*(.6+.6*vnoise(p*60.)),orn_*.85); diffuseColor.rgb=c;`,
         rough: `roughnessFactor=clamp(roughnessFactor*(.8+.45*vnoise(vBind*40.))-orn_*.35,.08,1.); metalnessFactor=mix(metalnessFactor,.7,orn_*.7);`,
-        normal: `{ float hh_=bh_(vBind)*${d.amp.toFixed(4)}+orn_*.0015; vec3 dx_=dFdx(-vViewPosition),dy_=dFdy(-vViewPosition); vec3 r1=cross(dy_,normal),r2=cross(normal,dx_); float dt_=dot(dx_,r1)*faceDirection;
-          vec3 g_=sign(dt_)*(dFdx(hh_)*r1+dFdy(hh_)*r2); normal=normalize(abs(dt_)*normal-g_*mix(.35,1.,near_)); }`,
+        // рельеф: высота считается в самой точке и в соседних пикселях — гладко, без блоков 2×2
+        normal: `if(px_<.02){ vec3 dx_=dFdx(-vViewPosition),dy_=dFdy(-vViewPosition); float h0_=bh_(vBind); vec2 dh_=vec2(bh_(vBind+dFdx(vBind)),bh_(vBind+dFdy(vBind)))-h0_; dh_*=${d.amp.toFixed(4)}*mix(.3,1.,near_)*smoothstep(.02,.01,px_);
+          vec3 r1=cross(dy_,normal),r2=cross(normal,dx_); float dt_=dot(dx_,r1)*faceDirection; vec3 g_=sign(dt_)*(dh_.x*r1+dh_.y*r2); normal=normalize(abs(dt_)*normal-g_); }`,
         // «подсветка по краю»: силуэт читается даже в темноте
         emissive: `{ float rim_=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.5); totalEmissiveRadiance+=diffuseColor.rgb*rim_*uFogSun*.35; }`,
       });
@@ -147,19 +149,23 @@ export class Materials {
     return this.cached('crowd', () => patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }), { key: 'crowd' }));
   }
 
-  /** Горный ручей: рябь двух масштабов, пена у берегов */
-  water(): THREE.MeshStandardMaterial {
-    return this.cached('water', () =>
-      patch(new THREE.MeshStandardMaterial({ color: 0x24383c, roughness: 0.06, metalness: 0, transparent: true, opacity: 0.86 }), {
-        key: 'water',
+  /** Вода: ручей (uv вдоль русла) и море (flow = 0). Рябь трёх масштабов без полос, пена у берега, прозрачность по краю */
+  water(tint = 0x1c3a3e, flow = 1): THREE.MeshStandardMaterial {
+    return this.cached(`water${tint}${flow}`, () => {
+      const m = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.08, metalness: 0, transparent: true, opacity: flow ? 0.82 : 0.93, envMapIntensity: 1.5 });
+      return patch(m, {
+        key: `water${flow > 0}`,
         vertPars: 'varying vec2 vWat;',
         vertex: 'vWat=uv;',
-        fragPars: `varying vec2 vWat; ${GLSL_NOISE} float wh_(vec2 p){ float t=uTime; return vnoise(vec3(p.x*3.,p.y*2.+t*2.6,t*.5))*.6+vnoise(vec3(p.x*8.,p.y*5.+t*4.5,t))*.4; }`,
-        color: `vec2 wp_=vec2(vWat.x*3.4,vWat.y*3.); float w0_=wh_(wp_); float sh_=min(vWat.x,1.-vWat.x); float foam_=smoothstep(.2,.03,sh_+(w0_-.5)*.2)+smoothstep(.8,.96,w0_)*.45;
-          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.75,.8,.8),clamp(foam_,0.,1.)*.75); diffuseColor.a*=smoothstep(0.,.1,sh_);`,
-        rough: 'roughnessFactor=mix(roughnessFactor,.8,clamp(foam_,0.,1.));',
-        normal: `{ float e_=.03; vec2 g_=vec2(wh_(wp_+vec2(e_,0.))-w0_,wh_(wp_+vec2(0.,e_))-w0_)/e_; normal=normalize((viewMatrix*vec4(normalize(vec3(-g_.x*.16,1.,-g_.y*.16)),0.)).xyz); }`,
-      }));
+        fragPars: `varying vec2 vWat; ${GLSL_NOISE} float wh_(vec2 p){ float t=uTime; vec2 q=p+.35*vec2(vnoise(vec3(p*.9,t*.3)),vnoise(vec3(p*.9+9.,t*.3)));
+          return vnoise(vec3(q*1.1,t*.55))*.55+vnoise(vec3(q*2.6+3.,t*.9))*.3+vnoise(vec3(q*6.1,t*1.5))*.15; }`,
+        color: `vec2 wp_=${flow ? 'vec2(vWat.x*3.4,vWat.y*3.-uTime*2.2)' : 'vWPos.xz*.55+vec2(uTime*.12,uTime*.3)'}; float w0_=wh_(wp_); float sh_=${flow ? 'min(vWat.x,1.-vWat.x)' : 'vWat.x'};
+          float foam_=smoothstep(${flow ? '.17,.02' : '.12,.0'},sh_+(w0_-.5)*${flow ? '.16' : '.22'})${flow ? '+smoothstep(.72,.9,w0_)*.35' : '+smoothstep(.8,.95,w0_)*.3'}; float far_=smoothstep(.02,.2,length(fwidth(wp_)));
+          diffuseColor.rgb=mix(diffuseColor.rgb*(.7+.6*w0_),vec3(.72,.78,.78),clamp(foam_,0.,1.)*.7); diffuseColor.a*=smoothstep(0.,.07,sh_);`,
+        rough: 'roughnessFactor=mix(roughnessFactor+far_*.18,.85,clamp(foam_,0.,1.));',
+        normal: `{ float e_=.05; vec2 g_=vec2(wh_(wp_+vec2(e_,0.))-w0_,wh_(wp_+vec2(0.,e_))-w0_)/e_*(1.-far_*.8); normal=normalize((viewMatrix*vec4(normalize(vec3(-g_.x*.11,1.,-g_.y*.11)),0.)).xyz); }`,
+      });
+    });
   }
 
   /** Полотно с орнаментом: флаги, ковры, щиты (нужны uv) */

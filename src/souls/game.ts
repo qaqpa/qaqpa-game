@@ -23,6 +23,7 @@ import { air } from './engine/atmosphere';
 import { Materials } from './engine/materials';
 import { Particles } from './engine/particles';
 import { Post } from './engine/post';
+import './engine/shadows';
 import { AutoQuality, guessQuality, QUALITY, type QualityId } from './engine/quality';
 import { fill, SoulsHud } from './ui/hud';
 import { Panels } from './ui/panels';
@@ -34,7 +35,7 @@ import { otrar } from './world/otrar';
 import { steppe } from './world/steppe';
 
 const LEVELS: Record<string, LevelDef> = { hub, otrar, orbulak, steppe };
-const v0 = new THREE.Vector3(), v1 = new THREE.Vector3();
+const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 interface Spot { id: string; pos: THREE.Vector3; r: number; label: string; act: () => void | Promise<void> }
@@ -112,13 +113,14 @@ export class SoulsGame {
 
   private resize = () => {
     const w = window.innerWidth, h = window.innerHeight;
-    // множитель от CSS-пикселей: чёткость ограничена плотностью экрана
-    const k = Math.min(this.q.scale, Math.max(1, window.devicePixelRatio || 1) * Math.min(1, this.q.scale));
+    const k = Math.min(this.q.dpr, Math.max(1, window.devicePixelRatio || 1));
     const W = Math.max(320, Math.round(w * k)), H = Math.max(180, Math.round(h * k));
+    // на обычном экране сцена рисуется пиксель в пиксель, на плотном — чуть мельче экрана
+    const res = (this.qid === 'low' ? this.q.scale : Math.max(this.q.scale, 1 / k)) * this.auto.res;
     this.renderer.setSize(W, H, false);
-    this.post.resize(W, H, this.q);
+    this.post.resize(W, H, this.q, res);
     if (this.level) this.post.setGrade(this.level.def.look.grade);
-    this.fx?.resize(H, this.rig.cam.fov);
+    this.fx?.resize(H * res, this.rig.cam.fov);
     this.rig.resize(w / h);
   };
 
@@ -134,7 +136,7 @@ export class SoulsGame {
     s.mapSize.set(this.q.shadow, this.q.shadow);
     s.map?.dispose();
     s.map = null;
-    const R = this.qid === 'low' ? 15 : 20;
+    const R = this.qid === 'low' ? 17 : 24;
     Object.assign(s.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 130 });
     s.camera.updateProjectionMatrix();
     s.bias = -0.0006;
@@ -237,7 +239,7 @@ export class SoulsGame {
     this.simulate(1 / 60);
     await this.renderer.compileAsync(this.scene, this.rig.cam).catch(() => undefined);
     if (token !== this.tasks || this.disposed) return;
-    this.draw(1 / 60);
+    this.draw();
     this.stopAmbience = ambience({ wind: id === 'steppe' ? 1.2 : id === 'otrar' ? 0.7 : 1, fire: id === 'otrar' ? 1 : id === 'hub' ? 0.4 : 0.2, pitch: id === 'hub' ? 1.3 : 1 });
     setMusic('calm');
     this.loadEl.classList.add('out');
@@ -751,21 +753,26 @@ export class SoulsGame {
     const p = this.player, l = this.level!;
     this.rig.update(dt, p, l, this.battle.shake, p.lock ? Math.max(1, p.lock.scale) : 1);
     // карта теней едет за героем и не «дрожит»: шаг = 1 тексель
-    const s = this.sun, R = (s.shadow.camera.right * 2) / this.q.shadow;
+    const s = this.sun, R = (s.shadow.camera.right * 2) / this.q.shadow, dir = air.uSunDir.value;
     const fwd = this.rig.cam.getWorldDirection(v1).setY(0).normalize();
     v0.copy(p.pos).addScaledVector(fwd, 6);
     if (this.rig.cam.position.distanceTo(p.pos) > 14) v0.copy(this.rig.cam.position).addScaledVector(fwd, 12).setY(p.pos.y);
-    s.target.position.set(Math.round(v0.x / (R * 8)) * R * 8, Math.round(v0.y * 2) / 2, Math.round(v0.z / (R * 8)) * R * 8);
-    s.position.copy(s.target.position).addScaledVector(air.uSunDir.value, 65);
+    // оси карты теней: сдвигаем её целыми текселями, тогда края теней не ползут
+    right.set(dir.z, 0, -dir.x).normalize();
+    up.crossVectors(dir, right);
+    const a = v0.dot(right), b = v0.dot(up);
+    v0.addScaledVector(right, Math.round(a / R) * R - a).addScaledVector(up, Math.round(b / R) * R - b);
+    s.target.position.copy(v0);
+    s.position.copy(v0).addScaledVector(dir, 65);
     s.target.updateMatrixWorld();
   }
 
-  draw(dt: number) {
+  draw() {
     if (!this.level) return;
     this.renderer.info.reset();
     // на слабых устройствах тени обновляются через кадр
     if (this.qid === 'high' || this.frame % 2 === 0) this.renderer.shadowMap.needsUpdate = true;
-    this.post.render(this.scene, this.rig.cam, dt);
+    this.post.render(this.scene, this.rig.cam);
   }
 
   private loop = (now: number) => {
@@ -775,15 +782,18 @@ export class SoulsGame {
     if (!this.level || !this.loadEl.classList.contains('out') || document.hidden) return;
     this.frame++;
     if (save.quality === 'auto' && !this.frozen) {
-      const down = this.auto.tick(real, this.qid);
-      if (down) this.setQuality(down);
+      const next = this.auto.tick(real, this.qid);
+      if (next) {
+        if (next.id !== this.qid) this.setQuality(next.id);
+        else this.resize();
+      }
     }
     const dt = Math.min(real, 1 / 18);
     if (!this.frozen) {
       this.step(dt);
       if (soulsInput.take('pause') && !this.busy && !this.dead) void this.pause();
     }
-    this.draw(dt);
+    this.draw();
   };
 
   /** Шаг игры: стоп-кадр при ударах, замедление, настройка скорости */

@@ -10,6 +10,7 @@ import { ANKLE, ARM_DIR, B, BIND, BONES, createSkeleton, FORE_ARM, PARENT, SHIN,
 const V = THREE.Vector3, Q = THREE.Quaternion;
 type Vec = THREE.Vector3;
 
+const BODY = new THREE.Sphere(new V(0, 0.95, 0), 2.1);
 const PIVOT = new V(0, 0.52, 0);
 const m4 = new THREE.Matrix4();
 const e1 = new THREE.Euler(0, 0, 0, 'YXZ');
@@ -136,8 +137,8 @@ export class Figure {
   private add(m: THREE.Mesh) {
     m.castShadow = true;
     m.receiveShadow = true;
-    // габариты скиннинга меняются — отсечением управляет сама игра (по расстоянию)
-    m.frustumCulled = false;
+    // габариты скиннинга меняются, но воин всегда помещается в эту сферу: камера и карта теней отсекают его сами
+    if (m instanceof THREE.SkinnedMesh) m.boundingSphere = BODY;
     this.meshes.push(m);
   }
 

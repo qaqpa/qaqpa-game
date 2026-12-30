@@ -33,14 +33,14 @@ export const orbulak: LevelDef = {
   look: {
     sky: { top: 0x36567e, horizon: 0xb8bcc0, glow: 0xffd09a, sun: 0xffe6c0, sunSize: 0.0005, clouds: 0.5, cloudDark: 0x5a6676, cloudLit: 0xe4d4c4, stars: 0 },
     sunDir: [-0.62, 0.62, -0.42],
-    sun: { color: 0xffd9a4, power: 5 },
-    env: 1.0,
-    hemi: { sky: 0x90b0d4, ground: 0x5a5a40, power: 1.1 },
+    sun: { color: 0xffdcae, power: 6 },
+    env: 1.25,
+    hemi: { sky: 0xa4c0e0, ground: 0x6a6848, power: 1.5 },
     fogColor: 0x7c8c9c,
     fogSun: 0xe0b080,
     fog: [0.02, 0.09, 2, 0.0042],
     wind: [0.5, 0.8],
-    grade: { exposure: 1.2, shadows: 0x5e7e94, lights: 0xa2967c, saturation: 1.02, contrast: 0.36, bloom: 0.11, rays: 0.85 },
+    grade: { exposure: 1.32, shadows: 0x647e90, lights: 0xa2967c, saturation: 1.02, contrast: 0.36, bloom: 0.11, rays: 0.85 },
     weather: 'dust',
   },
   height: (x, z, d, y) => {
@@ -58,7 +58,7 @@ export const orbulak: LevelDef = {
     return [1 - s, Math.max(s * 1.1, path), smooth(-0.5, 2.5, d) * 0.9 + s * 0.2];
   },
   ground: { surfaces: ['grass', 'ground', 'rock'], tints: [0xb4c09c, 0xc8b8a2, 0xc4beb6], wet: 0.45 },
-  grass: { low: 0x1e3012, high: 0x9cb050, height: 0.5, radius: 34, count: 34000, where: (x, z, d) => smooth(5, 1, d) * (0.55 + 0.45 * smooth(-6, -1.5, d)) * (1 - 0.75 * smooth(15, 9, Math.hypot(x, z - 216))) * smooth(1.3, 2.6, stream(x, z)) * clamp(0.85 + fbm(x * 0.2, z * 0.2, 6) * 1.2, 0, 1) },
+  grass: { low: 0x2a3c16, high: 0xaac05a, height: 0.46, radius: 32, count: 40000, where: (x, z, d) => smooth(5, 1, d) * (0.78 + 0.22 * smooth(-6, -1.5, d)) * (1 - 0.75 * smooth(15, 9, Math.hypot(x, z - 216))) * smooth(1.3, 2.6, stream(x, z)) * clamp(0.85 + fbm(x * 0.2, z * 0.2, 6) * 1.2, 0, 1) },
   start: [0, -3, 0],
   campfires: [{ id: 'orb_mouth', x: -1.5, z: 6 }, { id: 'orb_camp', x: 13, z: 92 }, { id: 'orb_trench', x: -10, z: 150 }],
   pages: [{ id: 'p_orb_1', x: -23, z: 69 }, { id: 'p_orb_2', x: 7.5, z: 68 }, { id: 'p_orb_3', x: 46, z: 114 }, { id: 'p_orb_4', x: -13, z: 154 }],
