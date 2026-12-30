@@ -169,7 +169,7 @@ export class SoulsGame {
     this.hud.setBoss(null);
     this.hud.setPrompt(null);
     const ch = souls.chapters[id];
-    this.loadEl.innerHTML = `<div class="y">${ch ? ch.year : 'QAQPA'}</div><h1>${titleOf(id)}</h1><div class="orn"></div><div class="tip">${t(`souls_load_tip${1 + Math.floor(Math.random() * 7)}` as 'souls_load_tip1')}</div>`;
+    this.loadEl.innerHTML = `<div class="y">${ch ? ch.year : 'QAQPA'}</div><h1>${titleOf(id)}</h1><div class="orn"></div><div class="tip">${t(`souls_load_tip${1 + Math.floor(Math.random() * 8)}` as 'souls_load_tip1')}</div>`;
     this.loadEl.classList.remove('out');
     setMusic('off');
     this.stopAmbience?.();

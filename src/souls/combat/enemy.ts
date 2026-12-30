@@ -22,6 +22,8 @@ export class Enemy extends Fighter {
   private homeYaw = 0;
   awake = false;
   private returning = false;
+  /** сколько секунд герой стоит рядом за спиной незамеченным */
+  private heard = 0;
   private wait = 0.6;
   private side = Math.random() < 0.5 ? 1 : -1;
   private sideT = 0;
@@ -123,7 +125,9 @@ export class Enemy extends Fighter {
     if (!this.awake) {
       this.guardWalk(dt);
       const near = SOULS.enemy.aggro * (this.brain.stance === 'bow' ? 1.35 : 1);
-      if (!this.boss && !p.dead && p.control && (dist < 3.2 || (dist < near && Math.abs(angleDelta(this.yaw, dir)) < 1.35 && b.level.sees(this.pos, p.pos)))) this.wake(b);
+      // со спины слышит не сразу: можно подкрасться; бег выдаёт героя тут же
+      this.heard = dist < SOULS.stealth.hear ? this.heard + dt * (Math.hypot(p.vel.x, p.vel.z) > SOULS.stealth.loud ? 9 : 1) : 0;
+      if (!this.boss && !p.dead && p.control && (this.heard > SOULS.stealth.delay || (dist < near && Math.abs(angleDelta(this.yaw, dir)) < 1.35 && b.level.sees(this.pos, p.pos)))) this.wake(b);
     } else if (this.act) this.perform(dt, b, dist, dir);
     else this.think(dt, b, dist, dir);
 
@@ -340,7 +344,7 @@ export class Enemy extends Fighter {
     const crit = from.act?.clip === 'riposte' || this.stunned || back;
     if (this.stunned && from.act?.clip !== 'riposte') dmg *= 1.4;
     // удар в спину ничего не подозревающему воину
-    if (!this.awake) dmg *= 1.8;
+    if (!this.awake) dmg *= SOULS.stealth.damage;
     else if (back) dmg *= SOULS.backstab;
     if (!art) b.player.gain(crit ? SOULS.art.crit : SOULS.art.hit);
     this.wake(b);

@@ -90,7 +90,7 @@ export class Rig {
     this.y = damp(this.y, p.pos.y, 9, dt);
     const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
     const far = C.dist * (lock ? 1.1 + (bossScale - 1) * 1.1 : 1) + (Math.hypot(p.vel.x, p.vel.z) > 5 ? 0.35 : 0);
-    this.side = damp(this.side, lock ? C.side * 2.3 : C.side, 4, dt);
+    this.side = damp(this.side, lock ? C.side * 3.6 : C.side, 4, dt);
     const side = this.side;
     pivot.set(this.focus.x - cy * side * 0.6, this.y + C.height + (lock ? 0.16 : 0), this.focus.z + sy * side * 0.6);
     want.set(pivot.x - sy * cp * far - cy * side * 0.4, pivot.y + sp * far, pivot.z - cy * cp * far + sy * side * 0.4);

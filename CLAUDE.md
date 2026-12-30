@@ -42,12 +42,13 @@ src/
   game/HallScene.ts       # лобби «Зал славы»; HerdScene.ts — пастух; DuelScene.ts — поединок
   game/stage.ts           # переключение Phaser-сцен (одна активна, остальные спят)
   game/textures.ts        # процедурный пиксель-арт (без файлов-ассетов)
-  souls/                  # 3D-режим «Рух сынағы» (Three.js): Отырар → Орбұлақ → Сабалақ пен Шарыш
+  souls/                  # 3D-режим «Рух сынағы» (Three.js): Томирис → Отырар → Орбұлақ → Сабалақ пен Шарыш + «Всемирная история» (6 стран × 3)
     index.ts, game.ts     #   вход (ленивая загрузка) и главный цикл: уровни, костры, врата, боссы, сюжет
     camera.ts, audio.ts   #   камера от третьего лица; звуки и эмбиент (синтез)
     engine/               #   качество, материалы, небо, туман, постэффекты, частицы — всё процедурное
     actors/               #   воины: SDF-тела, риг, IK-позы, снаряжение, плащ, облики (looks.ts)
-    world/                #   Level + уровни hub, otrar, orbulak, steppe
+    world/                #   Level + уровни hub, otrar, orbulak, steppe; nations.ts — Зал народов;
+                          #   realms.ts — описания 19 уровней, realm.ts их строит (cultures, moods, routes, arch, trees)
     combat/               #   Player, Enemy (и боссы), Battle, приёмы (moves.ts), характеристики (roster.ts)
     ui/                   #   HUD, окна (вопрос, костёр, пауза), сенсорные кнопки, souls.css
   cutscene/               # движок катсцен (DOM), SVG-портреты, SVG-фоны, частицы, заставки
@@ -58,7 +59,7 @@ src/
                           # touchControls.ts (джойстик для телефонов), fullscreen.ts (полный экран, «поверните»)
   audio/                  # синтез SFX (в т.ч. звук печати текста), процедурная музыка (домбра)
   i18n/                   # строки UI: kk.json, ru.json, en.json + t() и L()
-  content/                # главы (orbulak.json, abylai.json, souls.json — 3D-режим), статуи (hall.json), типы и проверка
+  content/                # главы (orbulak.json, abylai.json, souls.json — 3D-режим, world/*.json — страны «Всемирной истории»), статуи (hall.json), типы и проверка
   save/state.ts           # настройки и прогресс (localStorage); save/souls.ts — прогресс 3D-режима
 public/assets/
   portraits/              # картинки-портреты вместо SVG, список в manifest.json: { "abylai": "abylai.webp" }
